@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2744 jobs).
+Build completed successfully (2767 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -88,3 +88,15 @@ Okamoto.assouad_ge_entropy {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {N : ℕ} 
 'Okamoto.Info.avgEnt_mul_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Info.avgEnt_eq_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Info.gap_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.avgEnt_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tendsto_HT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.avgEnt_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.frate_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tendsto_frate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.HT_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tendsto_HT_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.Istar_le_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.Istar_le_hrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Info.AffSys.tendsto_HT_div.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  (S : Okamoto.Info.AffSys ι) :
+  Filter.Tendsto (fun s => S.HT s / Real.log (1 / s)) (nhdsWithin 0 (Set.Ioi 0)) (nhds S.dim)

@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 65 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 74 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 65 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 74 audited declarations.
 
 ## Correspondence with the paper
 
@@ -29,6 +29,11 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | Section 3, grids and information: averaged grid entropy `𝓗_s`, its invariance under affine maps, mutual information and data processing | [GridEntropy](Okamoto/GridEntropy.lean), [EntropyCond](Okamoto/EntropyCond.lean) |
 | Section 3, meshes (3.3): `∫_0^t ⌊(x+b)/t⌋ db = x`, `J_t ≤ J_s + (s/t) log 2`, `J_{Ms} ≤ J_s`, bounds for `𝓗_s - 𝓗_t` | [GridMesh](Okamoto/GridMesh.lean), [GridInfo](Okamoto/GridInfo.lean) |
 | Section 3, mixtures: conditional laws, `𝓗_s` of a mixture, concavity of `𝓗_s - 𝓗_{Ms}` | [GridMix](Okamoto/GridMix.lean) |
+| Section 3, the error flag `|𝓗_s U - 𝓗_s V| ≤ h_3(e/s)` | [GridError](Okamoto/GridError.lean) |
+| Section 3, affine systems, the coded height `T` and `𝓗_s(T) = lim 𝓗_s(T_m)` | [RateSetup](Okamoto/RateSetup.lean) |
+| Theorem 4: the first-letter information `f`, its mesh inequalities and `f(s) → I_* = sup f` | [RateF](Okamoto/RateF.lean) |
+| Theorem 4: (3.4), `𝓗_s(T)/log(1/s) → I_*/χ`, `I_* ≤ χ` | [RateStop](Okamoto/RateStop.lean) |
+| Theorem 4: `I_* ≤ h` by grouping by the exact map | [RateUpper](Okamoto/RateUpper.lean) |
 
 The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates of Theorem 10 are separate [integer interval computations](../checks/).
 

@@ -70,3 +70,13 @@ import Okamoto
 #print axioms Okamoto.Info.avgEnt_mul_bounds
 #print axioms Okamoto.Info.avgEnt_eq_mix
 #print axioms Okamoto.Info.gap_concave
+#print axioms Okamoto.Info.avgEnt_error
+#print axioms Okamoto.Info.AffSys.tendsto_HT
+#print axioms Okamoto.Info.AffSys.avgEnt_succ
+#print axioms Okamoto.Info.AffSys.frate_le_of_le
+#print axioms Okamoto.Info.AffSys.tendsto_frate
+#print axioms Okamoto.Info.AffSys.HT_stop
+#print axioms Okamoto.Info.AffSys.tendsto_HT_div
+#print axioms Okamoto.Info.AffSys.Istar_le_chi
+#print axioms Okamoto.Info.AffSys.Istar_le_hrate
+#check Okamoto.Info.AffSys.tendsto_HT_div
