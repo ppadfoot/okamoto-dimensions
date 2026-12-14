@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 48 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 55 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 48 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 55 audited declarations.
 
 ## Correspondence with the paper
 
@@ -24,6 +24,8 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | Hausdorff dimension bounds from counts and from finite weighted samples | [DimTools](Okamoto/DimTools.lean) |
 | Theorem 16: multiplicities `L_n`, their growth constant `ρ`, the slice bound and a slice of largest dimension | [Slices](Okamoto/Slices.lean), [SliceLower](Okamoto/SliceLower.lean) |
 | Theorem 16: `dim_A G_a = 1 + log ρ / log 3 = 1 + max_y dim_H f_a^{-1}(y)` | [Assouad](Okamoto/Assouad.lean) |
+| Independent letters: product weights, additivity of entropy, conditional counts | [Iid](Okamoto/Iid.lean) |
+| Exact map entropy `h_N`, its subadditivity, and Theorem 16's bound `dim_A G_a ≥ D_B(a) + (χ - h_N/N)/log 3` | [ExactMap](Okamoto/ExactMap.lean) |
 
 The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates of Theorem 10 are separate [integer interval computations](../checks/).
 

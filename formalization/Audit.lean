@@ -52,3 +52,11 @@ import Okamoto
 #print axioms Okamoto.assouad_dim_eq
 #print axioms Okamoto.assouad_slices
 #check Okamoto.assouad_slices
+#print axioms Okamoto.Info.ent_prodW_pair
+#print axioms Okamoto.Info.ent_pr_le_add_log
+#print axioms Okamoto.Info.ent_iid_word
+#print axioms Okamoto.hN_add_le
+#print axioms Okamoto.log_Lmax_ge
+#print axioms Okamoto.lrate_ge
+#print axioms Okamoto.assouad_ge_entropy
+#check Okamoto.assouad_ge_entropy

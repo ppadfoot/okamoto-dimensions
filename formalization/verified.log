@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2645 jobs).
+Build completed successfully (2647 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -69,3 +69,12 @@ Okamoto.assouad_slices {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
     (∀ (y : ℝ), dimH (Okamoto.slice a y) ≤ ENNReal.ofReal (Real.log (Okamoto.rhoA a) / Real.log 3)) ∧
       (∃ y ∈ Okamoto.I, dimH (Okamoto.slice a y) = ENNReal.ofReal (Real.log (Okamoto.rhoA a) / Real.log 3)) ∧
         Filter.Tendsto (fun n => ↑(Okamoto.Lmax a n) ^ (1 / ↑n)) Filter.atTop (nhds (Okamoto.rhoA a))
+'Okamoto.Info.ent_prodW_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_pr_le_add_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_iid_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.hN_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.log_Lmax_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.lrate_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouad_ge_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.assouad_ge_entropy {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {N : ℕ} (hN0 : 0 < N) :
+  Okamoto.boxD a + (Okamoto.chiA a - Okamoto.hN a N / ↑N) / Real.log 3 ≤ Okamoto.assouadDim (Okamoto.graph a)
