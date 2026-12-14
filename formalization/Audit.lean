@@ -124,3 +124,13 @@ import Okamoto
 #check Okamoto.lemma5_lower
 #check Okamoto.box_of_exact
 #check Okamoto.assouad_gt_of_drop
+#print axioms Okamoto.gibbs_identity
+#print axioms Okamoto.ent_pi_le
+#print axioms Okamoto.ent_avg_le
+#print axioms Okamoto.row_term_le
+#print axioms Okamoto.lemma5_upper
+#print axioms Okamoto.gibbs_strict
+#print axioms Okamoto.FP_lt_box
+#print axioms Okamoto.crit
+#check Okamoto.lemma5_upper
+#check Okamoto.crit

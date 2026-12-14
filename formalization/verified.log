@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2787 jobs).
+Build completed successfully (2792 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -161,3 +161,17 @@ Okamoto.box_of_exact {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1)
   (h : ∀ (n : ℕ), 1 ≤ n → ↑n * Okamoto.chiA a ≤ Okamoto.hN a n) : Okamoto.hdim a = Okamoto.boxD a
 Okamoto.assouad_gt_of_drop {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hdrop : Okamoto.hdim a < Okamoto.boxD a) :
   Okamoto.boxD a < Okamoto.assouadDim (Okamoto.graph a)
+'Okamoto.gibbs_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ent_pi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ent_avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.row_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.lemma5_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gibbs_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.FP_lt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.crit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.lemma5_upper {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N) :
+  ∃ P ∈ stdSimplex ℝ (Fin N → Okamoto.Digit),
+    (∀ P' ∈ stdSimplex ℝ (Fin N → Okamoto.Digit), Okamoto.FP a N P' ≤ Okamoto.FP a N P) ∧
+      Okamoto.hdim a ≤ max 1 (Okamoto.FP a N P)
+Okamoto.crit {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
+  Okamoto.hdim a = Okamoto.boxD a ↔ ∀ (n : ℕ), 1 ≤ n → ↑n * Okamoto.chiA a ≤ Okamoto.hN a n
