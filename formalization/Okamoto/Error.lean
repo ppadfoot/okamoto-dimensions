@@ -85,7 +85,7 @@ theorem exists_family (ha : 1/2<a) (ha1 : a<1) (hd : 1≤d) (hd' : d < hdim a) :
   have hb : ∀ᶠ n in atTop, D a n ≤ d + ε := by
     filter_upwards [err_small ha ha1 he,eventually_gt_atTop 0] with n hh hn
     exact (D_bound ha ha1 hn hd (fun k hk hy S L hS => h n k S L hn hk hy hS)).trans
-      (add_le_add_left hh.le _)
+      (add_le_add_right hh.le _)
   have hu := dimension_upper ha ha1 hb
   rw [← hdim_eq ha ha1] at hu
   have hl : ENNReal.ofReal (d+ε) < ENNReal.ofReal (hdim a) :=

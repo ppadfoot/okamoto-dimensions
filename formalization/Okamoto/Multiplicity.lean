@@ -24,7 +24,8 @@ lemma peel (ht : T ⊆ runs S b (m+1)) {A B : ℕ} (hh : (heads S T).card ≤ A)
   apply Finset.card_biUnion_le.trans
   apply (Finset.sum_le_card_nsmul _ _ B (fun w hw =>
     Finset.card_image_le.trans (hf w (Finset.mem_filter.mp hw).1))).trans
-  simpa only [smul_eq_mul] using Nat.mul_le_mul_right B hh
+  rw [smul_eq_mul]
+  exact Nat.mul_le_mul_right B hh
 
 def narrowX (n u : ℕ) (T : Finset Block) :=
   ∀ w ∈ T, ∀ t ∈ T, |H w 0-H t 0| ≤ mesh n^u

@@ -57,7 +57,7 @@ theorem cube : g^3 = 2*g-1 := by
 theorem middleWeight : q = g^3/(4*g-1) := by
   rw [h.cube, h.mid, h.prob]
   have h0 : 4*g-1 ≠ 0 := by linarith [h.lo]
-  field_simp
+  rw [eq_div_iff h0, sub_mul, mul_assoc, div_mul_cancel₀ _ h0]
   ring
 end Parameters
 

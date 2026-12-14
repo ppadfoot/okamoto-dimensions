@@ -62,7 +62,7 @@ lemma col_root : col g F 0 1 = column p := by
     linarith [h.mid]
   have hg' : F (1-g) = p/(1+p) := by
     rw [f.symm,hg]
-    field_simp
+    field_simp; try ring
   have hg2 : F (g^2) = p/(1+p) := by rw [show g^2 = 1-g by linarith [h.eq],hg']
   have h0 := h.pos
   have z : F 0 = 0 := f.left le_rfl
@@ -74,7 +74,7 @@ lemma col_root : col g F 0 1 = column p := by
     f.right (by linarith : 1 ≤ (g+2)*1),f.right (by nlinarith : 1 ≤ g^2+1),
     f.right (by linarith : 1 ≤ (g+1)*1)]
   simp only [z,o,add_zero,mul_zero,sub_zero,hg',hg,hg2,Prod.mk.injEq,true_and,and_true]
-  constructor <;> field_simp
+  constructor <;> (field_simp; try ring)
 
 lemma col_word (w : Word) :
     col g F (point g w 0) (point g w 1) = act p q w (column p) := by

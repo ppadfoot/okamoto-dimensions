@@ -105,7 +105,7 @@ theorem rows_card (ha : 1/2<a) (ha1 : a<1) (hk : k≤n) :
   have hd : ((rows a n k).card:ℝ) ≤ 1/height a n k + 1 := by
     have hc := Nat.cast_le (α:=ℝ) |>.mpr hb
     push_cast at hc
-    exact hc.trans (add_le_add_right (Nat.floor_le (by positivity)) _)
+    exact hc.trans (add_le_add_left (Nat.floor_le (by positivity)) _)
   have he := mul_le_mul_of_nonneg_right hd hr.le
   rw [add_mul,div_mul_cancel₀ _ hr.ne',one_mul] at he
   have hle := (height_le ha ha1 hk).trans

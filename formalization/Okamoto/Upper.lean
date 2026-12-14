@@ -89,7 +89,7 @@ lemma band_cost (ha : 1/2<a) (ha1 : a<1) (hd : 0<δ) (hs : s=d+2*δ) (hN : 0<N)
   have hstage (m : ℕ) (hm : m ∈ Finset.Icc N (A*N)) :
       Wrap s (3*a^N) ((1+5*(3:ℝ)^s)*B^2 * ratio a δ ^ N) (stage a δ m) := by
     obtain ⟨hl,hu⟩ := Finset.mem_Icc.mp hm
-    have hm' : (m:ℝ)+1 ≤ B := le_trans (add_le_add_right (Nat.cast_le.mpr hu) _) hc
+    have hm' : (m:ℝ)+1 ≤ B := le_trans (add_le_add_left (Nat.cast_le.mpr hu) _) hc
     apply (stage_cost ha ha1 hd hs hN hl (hb m hl)).mono (Subset.refl _)
     exact mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hm' _) (by positivity))
       (pow_le_pow_of_le_one hq.le hr.2.le hl) (by positivity) (by positivity)

@@ -80,7 +80,7 @@ lemma Family.fiber_runs (ha : 1/2<a) (ha1 : a<1) (hk : k≤n) (m b j : ℕ) :
     rw [abs_le]
     constructor <;> linarith
   have hc := h.vert_runs (m:=0) (b:=List.replicate b 0) ha ha1 hk (Finset.filter_subset _ _) hy
-  simpa only [pow_zero,mul_one] using hc
+  simpa only [pow_zero,mul_one,add_zero] using hc
 
 lemma Family.repeat_log (ha : 1/2<a) (ha1 : a<1) (hk : k≤n) (hm : 0<m)
     (ht : 0 ≤ theta a (m*n+b) (m*k)) (ht' : theta a (m*n+b) (m*k)<1) :

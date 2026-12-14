@@ -80,7 +80,10 @@ lemma lower_from_balls {s c : ℝ} {K : Set Plane} (hk : IsCompact K)
     change ENNReal.ofReal (EMetric.diam (U i)).toReal ^ s ≤ _
     rw [ENNReal.ofReal_toReal (hu i)]
     rcases (U i).eq_empty_or_nonempty with h0|hne
-    · simp [h0,ENNReal.zero_rpow_of_pos hs']
+    · simp only [h0]
+      change Metric.ediam (∅ : Set Plane) ^ s ≤ _
+      rw [Metric.ediam_empty, ENNReal.zero_rpow_of_pos hs']
+      exact zero_le'
     · exact le_iSup_of_le hne le_rfl
   let d : ℝ≥0 := ⟨s,hs'.le⟩
   have hn : μH[(d:ℝ)] K ≠ 0 :=

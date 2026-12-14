@@ -38,7 +38,7 @@ lemma Hit.active (h : Hit a z m k j) (ha : 1/2<a) (hz : z ∉ stage a δ m) :
   rw [scale_W ha (mem_fiber.mp hw).1] at hv
   have hm := mem_words.mpr (mem_W.mp (mem_fiber.mp hw).1).1
   apply hz
-  exact Or.inl (mem_iUnion₂.mpr ⟨w,hm,hc,Icc_subset_Icc le_rfl (add_le_add_left hr _) hv⟩)
+  exact Or.inl (mem_iUnion₂.mpr ⟨w,hm,hc,Icc_subset_Icc le_rfl (add_le_add_right hr _) hv⟩)
 
 def rate (a : ℝ) (m k j : ℕ) := log (M a m k j) / X m
 lemma Hit.bounds (h : Hit a z m k j) (hm : 0<m) :

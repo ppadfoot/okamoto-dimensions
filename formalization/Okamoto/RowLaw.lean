@@ -93,8 +93,10 @@ lemma part_sum (n : ℕ) (hxy : x ≤ y) :
         (sub_le_sub_right hxy (g^2)) hg.le)) hg.le)).trans_eq
     conv_rhs => rw [signed_eq h f y,signed_eq h f x,h.prob,h.middleWeight,pow_succ]
     have hz := h.Zpos.ne'
-    field_simp
-    ring
+    have e1 : (4*g-1) * (g/(4*g-1)) = g := mul_div_cancel₀ _ hz
+    have e2 : (4*g-1) * (g^3/(4*g-1)) = g^3 := mul_div_cancel₀ _ hz
+    linear_combination (-(4*g-1)^n*(F (y/g) - F (x/g) + F ((y-g^2)/g) - F ((x-g^2)/g))) * e1 +
+      (-(4*g-1)^n*(F ((g-x)/g^3) - F ((g-y)/g^3))) * e2
 
 theorem row_mass (n k j : ℕ) :
     (M g n k j:ℝ) * height g n k ≤ (4*g-1)^n *

@@ -1,6 +1,6 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.19.0 and the Mathlib revision in [lake-manifest.json](lake-manifest.json). The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 34 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 34 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get

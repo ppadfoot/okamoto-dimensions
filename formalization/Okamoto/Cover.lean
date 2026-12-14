@@ -28,7 +28,7 @@ lemma col_H {n : ℕ} {w : Block} (hw : w ∈ words n) {t : ℝ} (ht : t ∈ I) 
   rw [H_eq,mem_words.mp hw,add_mul]
   have h := mesh_pos n
   exact ⟨le_add_of_nonneg_right (mul_nonneg ht.1 h.le),
-    add_le_add_left (by simpa using mul_le_mul_of_nonneg_right ht.2 h.le) _⟩
+    add_le_add_right (by simpa using mul_le_mul_of_nonneg_right ht.2 h.le) _⟩
 
 abbrev Cells (a : ℝ) (n : ℕ) :=
   Σ w : ↥(words n), Fin (⌊scale a w.val / mesh n⌋₊ + 1)
@@ -56,7 +56,7 @@ theorem cells_bound (ha : 1/2 < a) (n : ℕ) :
   rw [Finset.sum_coe_sort (words n) (fun w => (⌊scale a w / mesh n⌋₊:ℝ) + 1)]
   calc
     _ ≤ ∑ w ∈ words n, (scale a w / mesh n + 1) := by
-      exact Finset.sum_le_sum fun w _ => add_le_add_right
+      exact Finset.sum_le_sum fun w _ => add_le_add_left
         (Nat.floor_le (div_nonneg (scale_nonneg a w) (mesh_pos n).le)) _
     _ = (3*(4*a-1))^n + 3^n := by
       rw [Finset.sum_add_distrib,← Finset.sum_div,total_scale ha]

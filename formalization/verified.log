@@ -1,7 +1,6 @@
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-ℹ [2243/2260] Replayed Okamoto.Grid
-info: ././././Okamoto/Grid.lean:36:8: Try this: ring_nf
-Build completed successfully.
+Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Build completed successfully (2600 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,8 +8,8 @@ Build completed successfully.
 'Okamoto.Golden.golden_affinity_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Golden.golden_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.Golden.golden_decay {g : ℝ} (hg : 0 < g) (eq : g ^ 2 + g = 1) (n : ℕ) :
-  let p := g / (4 * g - 1);
-  let q := 1 - 2 * p;
+  have p := g / (4 * g - 1);
+  have q := 1 - 2 * p;
   Okamoto.Golden.total (Okamoto.Golden.affinity (Okamoto.Golden.mass p q) (Okamoto.Golden.len g)) (5 * n) [] ≤
       (1 - g ^ 9 / 128) ^ n ∧
     0 ≤ 1 - g ^ 9 / 128 ∧ 1 - g ^ 9 / 128 < 1
@@ -32,7 +31,7 @@ Okamoto.Golden.golden_decay {g : ℝ} (hg : 0 < g) (eq : g ^ 2 + g = 1) (n : ℕ
 'Okamoto.golden_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.golden_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.golden_exception :
-  let g := (√5 - 1) / 2;
+  have g := (√5 - 1) / 2;
   dimH (Okamoto.graph g) < ENNReal.ofReal (1 + Real.log (4 * g - 1) / Real.log 3) ∧
     Filter.Tendsto (fun r => Real.log ↑(Okamoto.countSquares g r) / -Real.log r) (nhdsWithin 0 (Set.Ioi 0))
       (nhds (1 + Real.log (4 * g - 1) / Real.log 3))

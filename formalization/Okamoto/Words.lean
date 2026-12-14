@@ -9,6 +9,8 @@ def prepend : Digit × Block ↪ Block where
   toFun p := p.1 :: p.2
   inj' := by rintro ⟨i,w⟩ ⟨j,u⟩; simp
 
+@[simp] theorem prepend_apply (p : Digit × Block) : prepend p = p.1 :: p.2 := rfl
+
 def words : ℕ → Finset Block
   | 0 => {[]}
   | n+1 => (Finset.univ ×ˢ words n).map prepend
@@ -17,13 +19,13 @@ def words : ℕ → Finset Block
   induction n generalizing w with
   | zero => simp [words]
   | succ n ih =>
-    cases w <;> simp [words,Finset.mem_map,prepend,ih]
+    cases w <;> simp [words,Finset.mem_map,ih]
 
 theorem sum_words (n : ℕ) (f : Block → ℝ) :
     ∑ w ∈ words (n+1), f w =
       (∑ w ∈ words n, f (0::w)) + (∑ w ∈ words n, f (1::w)) + (∑ w ∈ words n, f (2::w)) := by
   rw [words,Finset.sum_map,Finset.sum_product]
-  simp [Digit,Fin.sum_univ_succ,prepend,add_assoc]
+  simp [Digit,Fin.sum_univ_succ,add_assoc]
 
 @[simp] theorem card_words (n : ℕ) : (words n).card = 3^n := by
   induction n with

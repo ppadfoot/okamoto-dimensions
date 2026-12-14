@@ -88,7 +88,7 @@ lemma cover_cross (ha : 1/2<a) (ha1 : a<1) (hk : k≤m) (hm : 0<m)
     apply iUnion₂_mono
     intro w _
     apply Set.prod_mono
-    · exact Icc_subset_Icc le_rfl (add_le_add_left hh _)
+    · exact Icc_subset_Icc le_rfl (add_le_add_right hh _)
     · apply Icc_subset_Icc le_rfl
       dsimp [p]
       linarith

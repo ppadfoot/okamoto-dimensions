@@ -28,7 +28,7 @@ lemma small_spread {α : Type} (s : Finset α) (f : α → ℕ) (k : ℕ)
   rw [← Finset.card_range (k+1)]
   apply Finset.card_le_card_of_injOn (fun i => f i - f j)
   · intro i hi
-    rw [Finset.mem_range]
+    simp only [Finset.coe_range, Set.mem_Iio]
     have := h i hi j hj
     omega
   · intro i hi l hl he
@@ -97,7 +97,7 @@ lemma has_cover (ha : 0<a) (ha1 : a<1) (n : ℕ) :
   refine ⟨fun i => origin a n (e i),?_⟩
   intro z hz
   obtain ⟨j,hj⟩ := mem_iUnion.mp (graph_cover ha ha1 n hz)
-  exact mem_iUnion.mpr ⟨e.symm j, by simpa only [e.apply_symm_apply] using hj⟩
+  exact mem_iUnion.mpr ⟨e.symm j, by simp only [e.apply_symm_apply]; exact hj⟩
 
 open Classical in
 def countSquares (a r : ℝ) : ℕ :=

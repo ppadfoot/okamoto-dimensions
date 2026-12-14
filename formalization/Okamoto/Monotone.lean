@@ -60,7 +60,8 @@ lemma approx_mono (n : ℕ) : MonotoneOn (approx a n) I := by
       have l2 := mul_nonneg ha.le r
       have l3 := mul_le_mul_of_nonneg_left q hc
       have l4 := mul_nonneg hc r
-      fin_cases i <;> fin_cases j <;> norm_num [vert] at h ⊢ <;> linarith
+      fin_cases i <;> fin_cases j <;> (try (exfalso; revert h; norm_num; done)) <;>
+        norm_num [vert] <;> linarith
     · obtain rfl := Fin.ext h
       have h' := ih hu hv (show u ≤ v by linarith)
       have p := mul_le_mul_of_nonneg_left h' ha.le

@@ -14,7 +14,7 @@ lemma pressure_identity (a : ℝ) (hn : 0<n) (k : ℕ) :
   rw [Real.log_pow,theta,X,boxD]
   have hn' : (n:ℝ) ≠ 0 := by positivity
   field_simp
-  ring
+  try ring
 
 lemma pressure_upper (ha : 1/2<a) (ha1 : a<1) (hk : k≤n) (hn : 0<n)
     (hy : Y a n k<X n) : log (pressure a n k) ≤ boxD a * Y a n k + log 3 := by
