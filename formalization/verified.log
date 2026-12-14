@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2884 jobs).
+Build completed successfully (2886 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -206,3 +206,25 @@ Okamoto.goldA {g : ℝ} (hg : 0 < g) (he : g ^ 2 + g = 1) {u : ℝ} (hu1 : 1 < u
   dimH (Okamoto.slice g (1 / 2)) = ENNReal.ofReal (Real.log u / Real.log 3) ∧
     (∀ (y : ℝ), dimH (Okamoto.slice g y) ≤ ENNReal.ofReal (Real.log u / Real.log 3)) ∧
       Okamoto.assouadDim (Okamoto.graph g) = 1 + Real.log u / Real.log 3
+'Okamoto.ubox_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ubox_gcopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_gcopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.packing_eq_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.frate_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exponent_le_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.hdim_isLUB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Ffun_Istar_eq_hrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.packing_eq_box {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
+  Okamoto.packDim (Okamoto.graph a) = ENNReal.ofReal (Okamoto.fullBox a) ∧
+    Okamoto.ubox (Okamoto.graph a) = ENNReal.ofReal (Okamoto.fullBox a)
+Okamoto.hdim_isLUB {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
+  IsLUB
+    {v |
+      ∃ N,
+        ∃ (hN : 1 ≤ N),
+          ∃ P,
+            ∃ (hP : ∀ (ω : Fin N → Okamoto.Digit), 0 ≤ P ω) (h1 : ∑ ω, P ω = 1),
+              v =
+                Okamoto.Ffun N (Okamoto.Info.ent P id) (Okamoto.blockSys ha12 ha1 hN P hP h1).chi
+                  (Okamoto.blockSys ha12 ha1 hN P hP h1).Istar}
+    (Okamoto.hdim a)

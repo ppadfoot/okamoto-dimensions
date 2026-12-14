@@ -155,3 +155,13 @@ import Okamoto
 #print axioms Okamoto.goldA
 #check Okamoto.assouad_le_half
 #check Okamoto.goldA
+#print axioms Okamoto.ubox_graph
+#print axioms Okamoto.ubox_gcopy
+#print axioms Okamoto.exists_gcopy
+#print axioms Okamoto.packing_eq_box
+#print axioms Okamoto.frate_unif
+#print axioms Okamoto.exponent_le_F
+#print axioms Okamoto.hdim_isLUB
+#print axioms Okamoto.Ffun_Istar_eq_hrate
+#check Okamoto.packing_eq_box
+#check Okamoto.hdim_isLUB
