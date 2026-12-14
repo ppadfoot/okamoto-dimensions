@@ -134,3 +134,13 @@ import Okamoto
 #print axioms Okamoto.crit
 #check Okamoto.lemma5_upper
 #check Okamoto.crit
+#print axioms Okamoto.Pt_sub_struct
+#print axioms Okamoto.overlap_integral
+#print axioms Okamoto.drop_integral
+#print axioms Okamoto.box_of_rat
+#print axioms Okamoto.box_of_transcendental
+#print axioms Okamoto.discontinuous_of_drop
+#print axioms Okamoto.cor8
+#print axioms Okamoto.golden_discontinuous
+#check Okamoto.drop_integral
+#check Okamoto.cor8

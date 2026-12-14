@@ -12,4 +12,4 @@ import Okamoto.ExactMap
 import Okamoto.GridMix
 import Okamoto.RateUpper
 import Okamoto.RateMain
-import Okamoto.Crit
+import Okamoto.Cor8

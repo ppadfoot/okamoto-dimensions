@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2792 jobs).
+Build completed successfully (2882 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -175,3 +175,17 @@ Okamoto.lemma5_upper {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {N : ℕ} (hN : 
       Okamoto.hdim a ≤ max 1 (Okamoto.FP a N P)
 Okamoto.crit {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
   Okamoto.hdim a = Okamoto.boxD a ↔ ∀ (n : ℕ), 1 ≤ n → ↑n * Okamoto.chiA a ≤ Okamoto.hN a n
+'Okamoto.Pt_sub_struct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.overlap_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.drop_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.box_of_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.box_of_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.discontinuous_of_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.cor8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.golden_discontinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.drop_integral {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hdrop : Okamoto.hdim a < Okamoto.boxD a) :
+  IsIntegral ℤ (2 * a)
+Okamoto.cor8 :
+  LowerSemicontinuousOn Okamoto.hdim (Set.Ioo 0 1) ∧
+    (∀ a ∈ Set.Ioo 0 1, ¬ContinuousAt Okamoto.hdim a ↔ Okamoto.hdim a < Okamoto.fullBox a) ∧
+      {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a}.Countable
