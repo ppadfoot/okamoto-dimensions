@@ -13,3 +13,4 @@ import Okamoto.GridMix
 import Okamoto.RateUpper
 import Okamoto.RateMain
 import Okamoto.Cor8
+import Okamoto.GoldA

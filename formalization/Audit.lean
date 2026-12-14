@@ -144,3 +144,14 @@ import Okamoto
 #print axioms Okamoto.golden_discontinuous
 #check Okamoto.drop_integral
 #check Okamoto.cor8
+#print axioms Okamoto.assouad_le_half
+#print axioms Okamoto.fn_strictMono
+#print axioms Okamoto.mcount_succ
+#print axioms Okamoto.slice_dim_ge_of_counts
+#print axioms Okamoto.exists_u
+#print axioms Okamoto.gold_upper
+#print axioms Okamoto.gold_lower
+#print axioms Okamoto.lrate_gold
+#print axioms Okamoto.goldA
+#check Okamoto.assouad_le_half
+#check Okamoto.goldA

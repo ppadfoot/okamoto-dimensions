@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 127 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 136 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 127 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 136 audited declarations.
 
 ## Correspondence with the paper
 
@@ -49,6 +49,8 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | **Theorem 6**: `dim_H G_a = D_B(a)` iff `h_N ≥ Nχ` for every `N ≥ 1` (strict Gibbs inequality) | [Crit](Okamoto/Crit.lean) |
 | **Corollary 7**: an exact overlap gives an integer polynomial with unit leading coefficient at `z = 2a`; a strict drop makes `2a` an algebraic integer; rational and transcendental parameters keep the box formula | [AlgPoly](Okamoto/AlgPoly.lean), [Alg](Okamoto/Alg.lean) |
 | **Corollary 8**: lower semicontinuity, the discontinuities are exactly the strict drops, they form a countable set, and the golden parameter is a discontinuity | [Cor8](Okamoto/Cor8.lean) |
+| **Theorem 16** for `0 < a ≤ 1/2`: a staircase count gives `dim_A G_a = 1`; below `1/2` the function is strictly increasing and every level set is a point, at `1/2` the middle third is a level set of dimension one | [AssouadLow](Okamoto/AssouadLow.lean) |
+| **Corollary 17**: the three-branch multiplicity recursion, `L_n ≤ 20uⁿ`, `m_n(1/2) ≥ u^{n-2}` with `u³ = u² + 2`, so `dim_H f_g^{-1}(1/2) = max_y dim_H f_g^{-1}(y) = log u/log 3` and `dim_A G_g = 1 + log u/log 3` | [GoldA](Okamoto/GoldA.lean) |
 
 The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates of Theorem 10 are separate [integer interval computations](../checks/).
 

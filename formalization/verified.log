@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2882 jobs).
+Build completed successfully (2884 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -189,3 +189,20 @@ Okamoto.cor8 :
   LowerSemicontinuousOn Okamoto.hdim (Set.Ioo 0 1) ∧
     (∀ a ∈ Set.Ioo 0 1, ¬ContinuousAt Okamoto.hdim a ↔ Okamoto.hdim a < Okamoto.fullBox a) ∧
       {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a}.Countable
+'Okamoto.assouad_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.fn_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.mcount_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.slice_dim_ge_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gold_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.lrate_gold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.goldA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.assouad_le_half {a : ℝ} (ha : 0 < a) (hm : a ≤ 1 / 2) :
+  Okamoto.assouadDim (Okamoto.graph a) = 1 ∧
+    (a < 1 / 2 → ∀ (y : ℝ), dimH (Okamoto.slice a y) = 0) ∧
+      (a = 1 / 2 → (∀ (y : ℝ), dimH (Okamoto.slice a y) ≤ 1) ∧ dimH (Okamoto.slice a (1 / 2)) = 1)
+Okamoto.goldA {g : ℝ} (hg : 0 < g) (he : g ^ 2 + g = 1) {u : ℝ} (hu1 : 1 < u) (hu : u ^ 3 = u ^ 2 + 2) :
+  dimH (Okamoto.slice g (1 / 2)) = ENNReal.ofReal (Real.log u / Real.log 3) ∧
+    (∀ (y : ℝ), dimH (Okamoto.slice g y) ≤ ENNReal.ofReal (Real.log u / Real.log 3)) ∧
+      Okamoto.assouadDim (Okamoto.graph g) = 1 + Real.log u / Real.log 3
