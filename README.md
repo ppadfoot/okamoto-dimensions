@@ -4,7 +4,7 @@ Contact email <yuzhakovtimofei@gmail.com>
 
 **Timofei Iuzhakov** · Preprint v1.0.0 · 14 December 2026
 
-[Read the paper (PDF)](iuzhakov-okamoto-dimensions.pdf) · [LaTeX source](iuzhakov-okamoto-dimensions.tex) · [Lean 4 proofs](formalization/Okamoto/Limit.lean) · [Proof guide](formalization/README.md) · [Numerical certificates](checks/) · [BibTeX](CITATION.bib) · [Author website](https://ppadfoot.github.io/)
+[Article and abstract](https://ppadfoot.github.io/okamoto-dimensions/) · [Read the paper (PDF)](https://ppadfoot.github.io/okamoto-dimensions/iuzhakov-okamoto-dimensions.pdf) · [LaTeX source](iuzhakov-okamoto-dimensions.tex) · [Lean 4 proofs](formalization/Okamoto/Limit.lean) · [Proof guide](formalization/README.md) · [Numerical certificates](checks/) · [BibTeX](CITATION.bib) · [Author website](https://ppadfoot.github.io/)
 
 ## Does the Hausdorff dimension of Okamoto’s graph always equal its box dimension?
 
