@@ -165,3 +165,11 @@ import Okamoto
 #print axioms Okamoto.Ffun_Istar_eq_hrate
 #check Okamoto.packing_eq_box
 #check Okamoto.hdim_isLUB
+#print axioms Okamoto.UN_error
+#print axioms Okamoto.frate_ge_emap
+#print axioms Okamoto.norm_ge_one
+#print axioms Okamoto.conj_bound
+#print axioms Okamoto.spacing
+#print axioms Okamoto.gold_count
+#print axioms Okamoto.gold_error
+#check Okamoto.gold_error

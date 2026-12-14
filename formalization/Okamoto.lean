@@ -16,3 +16,4 @@ import Okamoto.Cor8
 import Okamoto.GoldA
 import Okamoto.Packing
 import Okamoto.Supremum
+import Okamoto.GoldError

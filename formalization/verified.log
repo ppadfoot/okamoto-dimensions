@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2886 jobs).
+Build completed successfully (2890 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -228,3 +228,13 @@ Okamoto.hdim_isLUB {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
                 Okamoto.Ffun N (Okamoto.Info.ent P id) (Okamoto.blockSys ha12 ha1 hN P hP h1).chi
                   (Okamoto.blockSys ha12 ha1 hN P hP h1).Istar}
     (Okamoto.hdim a)
+'Okamoto.UN_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.frate_ge_emap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.norm_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.conj_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gold_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gold_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.gold_error {g : ℝ} (hg : 0 < g) (he : g ^ 2 + g = 1) {N : ℕ} (hN : 1 ≤ N) :
+  0 ≤ Okamoto.UN g N - Okamoto.hdim g ∧
+    Okamoto.UN g N - Okamoto.hdim g ≤ Real.log (9 * (↑N + 1)) / (↑N * Real.log (1 / g))
