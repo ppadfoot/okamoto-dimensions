@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2647 jobs).
+Build completed successfully (2744 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,3 +78,13 @@ Okamoto.assouad_slices {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
 'Okamoto.assouad_ge_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.assouad_ge_entropy {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {N : ℕ} (hN0 : 0 < N) :
   Okamoto.boxD a + (Okamoto.chiA a - Okamoto.hN a N / ↑N) / Real.log 3 ≤ Okamoto.assouadDim (Okamoto.graph a)
+'Okamoto.Info.minfo_comp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.avgEnt_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.integral_floor_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.Jinfo_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.Jinfo_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.avgEnt_le_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.avgEnt_le_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.avgEnt_mul_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.avgEnt_eq_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.gap_concave' depends on axioms: [propext, Classical.choice, Quot.sound]

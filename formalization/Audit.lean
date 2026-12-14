@@ -60,3 +60,13 @@ import Okamoto
 #print axioms Okamoto.lrate_ge
 #print axioms Okamoto.assouad_ge_entropy
 #check Okamoto.assouad_ge_entropy
+#print axioms Okamoto.Info.minfo_comp_le
+#print axioms Okamoto.Info.avgEnt_affine
+#print axioms Okamoto.Info.integral_floor_shift
+#print axioms Okamoto.Info.Jinfo_le_of_le
+#print axioms Okamoto.Info.Jinfo_mul_le
+#print axioms Okamoto.Info.avgEnt_le_coarse
+#print axioms Okamoto.Info.avgEnt_le_fine
+#print axioms Okamoto.Info.avgEnt_mul_bounds
+#print axioms Okamoto.Info.avgEnt_eq_mix
+#print axioms Okamoto.Info.gap_concave
