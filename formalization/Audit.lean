@@ -99,3 +99,18 @@ import Okamoto
 #print axioms Okamoto.Info.pair_ineq
 #check Okamoto.Info.AffSys.deficit
 #check Okamoto.Info.pair_ineq
+#print axioms Okamoto.Info.avgEnt_mix_concave
+#print axioms Okamoto.Info.ent_floor_le
+#print axioms Okamoto.Info.iid_chebyshev
+#print axioms Okamoto.Info.telescope_bound
+#print axioms Okamoto.Info.AffSys.ent_blockC_le
+#print axioms Okamoto.Info.AffSys.card_sums_le
+#print axioms Okamoto.Info.AffSys.deficit_finite
+#print axioms Okamoto.Info.AffSys.tele_finite
+#print axioms Okamoto.Info.AffSys.tele_limit
+#print axioms Okamoto.Info.AffSys.En_tele_le
+#print axioms Okamoto.Info.AffSys.Istar_eq_min
+#print axioms Okamoto.Info.AffSys.tendsto_HT_div_min
+#print axioms Okamoto.Info.AffSys.tendsto_frate_min
+#check Okamoto.Info.AffSys.Istar_eq_min
+#check Okamoto.Info.AffSys.tendsto_HT_div_min

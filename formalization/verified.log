@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2777 jobs).
+Build completed successfully (2782 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -126,3 +126,21 @@ Okamoto.Info.pair_ineq.{u_1} {Ω : Type u_1} [Fintype Ω] [DecidableEq Ω] {P A 
   (hD : ∀ j < J, η * Okamoto.Info.pairExc P A (Okamoto.Info.labS P A ρ k j) (Okamoto.Info.scl ρ j / (16 * ↑k)) ≤ D j) :
   ↑k * (Okamoto.Info.ent P A - Okamoto.Info.ent P fun ω => ⌊A ω / ρ⌋) ≤
     Real.log ↑T.card + ↑k * (3 + ↑k * Real.log 5) / η * ∑ j ∈ Finset.range J, D j
+'Okamoto.Info.avgEnt_mix_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.iid_chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.telescope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.ent_blockC_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.card_sums_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.deficit_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tele_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tele_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.En_tele_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.Istar_eq_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tendsto_HT_div_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tendsto_frate_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Info.AffSys.Istar_eq_min.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  (S : Okamoto.Info.AffSys ι) : S.Istar = min S.chi S.hrate
+Okamoto.Info.AffSys.tendsto_HT_div_min.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  (S : Okamoto.Info.AffSys ι) :
+  Filter.Tendsto (fun s => S.HT s / Real.log (1 / s)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (min S.chi S.hrate / S.chi))

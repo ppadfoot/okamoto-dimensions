@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 91 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 104 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 91 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 104 audited declarations.
 
 ## Correspondence with the paper
 
@@ -38,6 +38,10 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | Theorem 4, (3.6): coarse bit information `D_t(U,v) ≤ (v/t) log 2`, the gain of a bit in `𝓖_{s/M,Ms}` | [Gain](Okamoto/Gain.lean) |
 | Theorem 4, (3.8): `𝓖_{s/M,Ms}` depends only on the law and is concave in it; the cost of a pair `G(s,A+U) - G(s,U) ≥ η e` | [PairCost](Okamoto/PairCost.lean) |
 | Theorem 4, (3.7): adaptive cells, independent copies, `h₂(q) ≤ 3√q`, the cost of one stage given the sum, and the chain rule over the stages | [PairTools](Okamoto/PairTools.lean), [PairStage](Okamoto/PairStage.lean), [PairRefine](Okamoto/PairRefine.lean), [PairChain](Okamoto/PairChain.lean) |
+| Theorem 4, the telescoping sum: concavity of `𝓗_s` in the law, fixed against shifted grids, Chebyshev's bound, the cancellation of `2l` pairs | [TeleTools](Okamoto/TeleTools.lean) |
+| Theorem 4: block letter counts fix the slope, carry `≤ N m log(b+1)` nats, and give `|kF| ≤ (k+1)^{N m^b}`; the deficit at finite depth | [TeleBlocks](Okamoto/TeleBlocks.lean) |
+| Theorem 4, (3.9): the telescoping inequality at finite depth and after the depth limit | [TeleIneq](Okamoto/TeleIneq.lean), [TeleLimit](Okamoto/TeleLimit.lean) |
+| **Theorem 4**: `I_* = min(χ, h)`, `f(s) → min(χ, h)` and `𝓗_s(T)/log(1/s) → min(χ, h)/χ` | [RateMain](Okamoto/RateMain.lean) |
 
 The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates of Theorem 10 are separate [integer interval computations](../checks/).
 
@@ -47,4 +51,4 @@ The Lean proof specializes to the Okamoto system. For the upper bound it constru
 
 For Theorem 16 the Assouad dimension is defined by covering numbers with closed squares, as in the paper. The upper bound covers a ball by at most four columns and uses the multiplicity bound `L_n`; the lower bound counts squares over the `L_n` descendants of an all-left column. A slice of largest dimension is obtained from record lengths of `L_n e^{-sn}` and a limit height, using the mass distribution principle with finite samples.
 
-The formalization of the remaining results (general planar systems, the entropy-rate theorem, the criterion, the Pisot family, exact dimensions of measures, restrictions and permutations) is in progress.
+The entropy-rate theorem (Theorem 4) is proved in full for an arbitrary affine system with positive probabilities. The formalization of the remaining results (general planar systems, the criterion, the Pisot family, exact dimensions of measures, restrictions and permutations) is in progress.

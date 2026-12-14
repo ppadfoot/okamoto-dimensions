@@ -11,4 +11,4 @@ import Okamoto.Assouad
 import Okamoto.ExactMap
 import Okamoto.GridMix
 import Okamoto.RateUpper
-import Okamoto.PairChain
+import Okamoto.RateMain
