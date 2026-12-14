@@ -80,3 +80,22 @@ import Okamoto
 #print axioms Okamoto.Info.AffSys.Istar_le_chi
 #print axioms Okamoto.Info.AffSys.Istar_le_hrate
 #check Okamoto.Info.AffSys.tendsto_HT_div
+#print axioms Okamoto.Info.avgEnt_addBit
+#print axioms Okamoto.Info.phiF_lower
+#print axioms Okamoto.Info.phiF_upper
+#print axioms Okamoto.Info.bitD_two_le
+#print axioms Okamoto.Info.bitD_eq_Jinfo
+#print axioms Okamoto.Info.deficit_double
+#print axioms Okamoto.Info.AffSys.deficit
+#print axioms Okamoto.Info.bitD_coarse_le
+#print axioms Okamoto.Info.gain_finite
+#print axioms Okamoto.Info.Gm_mix_concave
+#print axioms Okamoto.Info.pair_cost
+#print axioms Okamoto.Info.binEnt_le
+#print axioms Okamoto.Info.ent_iid_map
+#print axioms Okamoto.Info.stage_bound
+#print axioms Okamoto.Info.exc_le_pairExc
+#print axioms Okamoto.Info.labS_width
+#print axioms Okamoto.Info.pair_ineq
+#check Okamoto.Info.AffSys.deficit
+#check Okamoto.Info.pair_ineq

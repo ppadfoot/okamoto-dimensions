@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 74 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 91 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 74 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 91 audited declarations.
 
 ## Correspondence with the paper
 
@@ -34,6 +34,10 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | Theorem 4: the first-letter information `f`, its mesh inequalities and `f(s) → I_* = sup f` | [RateF](Okamoto/RateF.lean) |
 | Theorem 4: (3.4), `𝓗_s(T)/log(1/s) → I_*/χ`, `I_* ≤ χ` | [RateStop](Okamoto/RateStop.lean) |
 | Theorem 4: `I_* ≤ h` by grouping by the exact map | [RateUpper](Okamoto/RateUpper.lean) |
+| Theorem 4, the deficit: a fair bit gives `𝓗_v(U+vB) = log 2 + 𝓗_{2v}(U)`, the Hellinger bounds `L/4 ≤ I ≤ L`, `D_{2v}(U,2v) ≤ 16 D_v(U,v)`, and (3.5) `D_v(T,v) ≥ δ > 0` when `d < 1` | [BitInfo](Okamoto/BitInfo.lean), [Hellinger](Okamoto/Hellinger.lean), [Deficit](Okamoto/Deficit.lean) |
+| Theorem 4, (3.6): coarse bit information `D_t(U,v) ≤ (v/t) log 2`, the gain of a bit in `𝓖_{s/M,Ms}` | [Gain](Okamoto/Gain.lean) |
+| Theorem 4, (3.8): `𝓖_{s/M,Ms}` depends only on the law and is concave in it; the cost of a pair `G(s,A+U) - G(s,U) ≥ η e` | [PairCost](Okamoto/PairCost.lean) |
+| Theorem 4, (3.7): adaptive cells, independent copies, `h₂(q) ≤ 3√q`, the cost of one stage given the sum, and the chain rule over the stages | [PairTools](Okamoto/PairTools.lean), [PairStage](Okamoto/PairStage.lean), [PairRefine](Okamoto/PairRefine.lean), [PairChain](Okamoto/PairChain.lean) |
 
 The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates of Theorem 10 are separate [integer interval computations](../checks/).
 

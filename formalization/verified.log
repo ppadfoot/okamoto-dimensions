@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2767 jobs).
+Build completed successfully (2777 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -100,3 +100,29 @@ Okamoto.assouad_ge_entropy {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {N : ℕ} 
 Okamoto.Info.AffSys.tendsto_HT_div.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   (S : Okamoto.Info.AffSys ι) :
   Filter.Tendsto (fun s => S.HT s / Real.log (1 / s)) (nhdsWithin 0 (Set.Ioi 0)) (nhds S.dim)
+'Okamoto.Info.avgEnt_addBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.phiF_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.phiF_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.bitD_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.bitD_eq_Jinfo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.deficit_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.bitD_coarse_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.gain_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.Gm_mix_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.binEnt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_iid_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.stage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.exc_le_pairExc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.labS_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.pair_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Info.AffSys.deficit.{u_2} {ι : Type u_2} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Okamoto.Info.AffSys ι)
+  (hd : S.dim < 1) : ∃ δ > 0, ∀ v > 0, δ ≤ S.gdef v
+Okamoto.Info.pair_ineq.{u_1} {Ω : Type u_1} [Fintype Ω] [DecidableEq Ω] {P A : Ω → ℝ} {ρ : ℝ} {k : ℕ}
+  (hP : ∀ (ω : Ω), 0 ≤ P ω) (h1 : ∑ ω, P ω = 1) (hρ : 0 < ρ) (hk : 1 ≤ k) (J : ℕ)
+  (hJ : ∀ (ω ω' : Ω), A ω ≠ A ω' → Okamoto.Info.scl ρ J ≤ |A ω - A ω'|) (T : Finset ℝ)
+  (hT : ∀ (w : Fin k → Ω), (∀ (i : Fin k), 0 < P (w i)) → ∑ i, A (w i) ∈ T) {η : ℝ} (hη : 0 < η) (D : ℕ → ℝ)
+  (hD : ∀ j < J, η * Okamoto.Info.pairExc P A (Okamoto.Info.labS P A ρ k j) (Okamoto.Info.scl ρ j / (16 * ↑k)) ≤ D j) :
+  ↑k * (Okamoto.Info.ent P A - Okamoto.Info.ent P fun ω => ⌊A ω / ρ⌋) ≤
+    Real.log ↑T.card + ↑k * (3 + ↑k * Real.log 5) / η * ∑ j ∈ Finset.range J, D j
