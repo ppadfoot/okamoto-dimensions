@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2600 jobs).
+Build completed successfully (2645 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -50,3 +50,22 @@ Okamoto.okamoto_dimension {a : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) :
 'Okamoto.dimension_lower_semicontinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.continuous_at_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.discontinuity_implies_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_le_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_pr_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_submod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_le_log_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ent_mix_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.le_dimH_of_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimH_le_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.total_le_Lmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.slice_dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_slice_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouad_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouad_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouad_dim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouad_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.assouad_slices {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
+  Okamoto.assouadDim (Okamoto.graph a) = 1 + Real.log (Okamoto.rhoA a) / Real.log 3 ∧
+    (∀ (y : ℝ), dimH (Okamoto.slice a y) ≤ ENNReal.ofReal (Real.log (Okamoto.rhoA a) / Real.log 3)) ∧
+      (∃ y ∈ Okamoto.I, dimH (Okamoto.slice a y) = ENNReal.ofReal (Real.log (Okamoto.rhoA a) / Real.log 3)) ∧
+        Filter.Tendsto (fun n => ↑(Okamoto.Lmax a n) ^ (1 / ↑n)) Filter.atTop (nhds (Okamoto.rhoA a))

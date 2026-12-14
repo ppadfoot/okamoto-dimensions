@@ -94,7 +94,7 @@ The paper distinguishes the full graph from the measure obtained by sampling tim
 
 ## Lean 4 formalization
 
-The [counting limit and finite error](formalization/Okamoto/Limit.lean), [strict golden gap](formalization/Okamoto/Exception.lean), [box dimension](formalization/Okamoto/Continuity.lean) and [lower semicontinuity](formalization/Okamoto/Stability.lean) are formalized. The expanded results on entropy, Pisot numbers, measures and slices have proofs in the paper. See the [proof guide](formalization/README.md) and the [axiom audit](formalization/verified.log).
+The [counting limit and finite error](formalization/Okamoto/Limit.lean), [strict golden gap](formalization/Okamoto/Exception.lean), [box dimension](formalization/Okamoto/Continuity.lean), [lower semicontinuity](formalization/Okamoto/Stability.lean) and the [Assouad dimension and largest slice](formalization/Okamoto/Assouad.lean) of Theorem 16 are formalized. The formalization of the remaining results (entropy, Pisot numbers, measures and restrictions) is in progress. See the [proof guide](formalization/README.md) and the [axiom audit](formalization/verified.log).
 
 ~~~sh
 cd formalization

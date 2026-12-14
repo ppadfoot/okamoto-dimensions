@@ -6,3 +6,5 @@ import Okamoto.Gap
 import Okamoto.Exception
 import Okamoto.Limit
 import Okamoto.Continuity
+import Okamoto.Entropy
+import Okamoto.Assouad

@@ -37,3 +37,18 @@ import Okamoto
 #print axioms Okamoto.dimension_lower_semicontinuous
 #print axioms Okamoto.continuous_at_equality
 #print axioms Okamoto.discontinuity_implies_drop
+#print axioms Okamoto.Info.ent_le_cross
+#print axioms Okamoto.Info.ent_pr_le
+#print axioms Okamoto.Info.ent_submod
+#print axioms Okamoto.Info.ent_le_log_card
+#print axioms Okamoto.Info.ent_mix_ge
+#print axioms Okamoto.le_dimH_of_samples
+#print axioms Okamoto.dimH_le_of_counts
+#print axioms Okamoto.total_le_Lmax
+#print axioms Okamoto.slice_dim_le
+#print axioms Okamoto.exists_slice_dim
+#print axioms Okamoto.assouad_upper
+#print axioms Okamoto.assouad_lower
+#print axioms Okamoto.assouad_dim_eq
+#print axioms Okamoto.assouad_slices
+#check Okamoto.assouad_slices
