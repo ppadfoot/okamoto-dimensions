@@ -114,3 +114,13 @@ import Okamoto
 #print axioms Okamoto.Info.AffSys.tendsto_frate_min
 #check Okamoto.Info.AffSys.Istar_eq_min
 #check Okamoto.Info.AffSys.tendsto_HT_div_min
+#print axioms Okamoto.gibbs_rows
+#print axioms Okamoto.HT_le_rows
+#print axioms Okamoto.info_lower_finite
+#print axioms Okamoto.info_lower
+#print axioms Okamoto.lemma5_lower
+#print axioms Okamoto.box_of_exact
+#print axioms Okamoto.assouad_gt_of_drop
+#check Okamoto.lemma5_lower
+#check Okamoto.box_of_exact
+#check Okamoto.assouad_gt_of_drop

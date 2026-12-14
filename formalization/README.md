@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 104 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 111 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 104 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 111 audited declarations.
 
 ## Correspondence with the paper
 
@@ -42,6 +42,9 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | Theorem 4: block letter counts fix the slope, carry `≤ N m log(b+1)` nats, and give `|kF| ≤ (k+1)^{N m^b}`; the deficit at finite depth | [TeleBlocks](Okamoto/TeleBlocks.lean) |
 | Theorem 4, (3.9): the telescoping inequality at finite depth and after the depth limit | [TeleIneq](Okamoto/TeleIneq.lean), [TeleLimit](Okamoto/TeleLimit.lean) |
 | **Theorem 4**: `I_* = min(χ, h)`, `f(s) → min(χ, h)` and `𝓗_s(T)/log(1/s) → min(χ, h)/χ` | [RateMain](Okamoto/RateMain.lean) |
+| Section 4: the block system of a law on words, and the Gibbs inequality on a type, `H(W)/X + (1/Y-1/X)H(J) ≤ log Σ_j M_j^{Y/X}/Y` | [BlockSys](Okamoto/BlockSys.lean) |
+| Lemma 5, lower bound: the grid bound `𝓗_s(T) ≤ H(K,J) + E log(2e^{-S}/s+2)`, typical types, and `F(P, I_*) ≤ dim_H G_a`, `I_* ≤ Y` | [InfoGrid](Okamoto/InfoGrid.lean), [InfoLower](Okamoto/InfoLower.lean), [InfoLemma5](Okamoto/InfoLemma5.lean) |
+| Theorem 6, converse: `h_N ≥ Nχ` for all `N` gives `dim_H G_a = D_B(a)`; Theorem 16: a strict drop gives `dim_A G_a > D_B(a)` | [CritIf](Okamoto/CritIf.lean) |
 
 The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates of Theorem 10 are separate [integer interval computations](../checks/).
 

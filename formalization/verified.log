@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2782 jobs).
+Build completed successfully (2787 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -144,3 +144,20 @@ Okamoto.Info.AffSys.Istar_eq_min.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq
 Okamoto.Info.AffSys.tendsto_HT_div_min.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   (S : Okamoto.Info.AffSys ι) :
   Filter.Tendsto (fun s => S.HT s / Real.log (1 / s)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (min S.chi S.hrate / S.chi))
+'Okamoto.gibbs_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.HT_le_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.info_lower_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.info_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.lemma5_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.box_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouad_gt_of_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.lemma5_lower {a : ℝ} {N : ℕ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hN : 1 ≤ N) {P : (Fin N → Okamoto.Digit) → ℝ}
+  (hP : ∀ (ω : Fin N → Okamoto.Digit), 0 ≤ P ω) (h1 : ∑ ω, P ω = 1) [Nonempty (Okamoto.BAlph P)] :
+  (Okamoto.blockSys ha12 ha1 hN P hP h1).Istar ≤ (Okamoto.blockSys ha12 ha1 hN P hP h1).chi ∧
+    Okamoto.Ffun N (Okamoto.Info.ent P id) (Okamoto.blockSys ha12 ha1 hN P hP h1).chi
+        (Okamoto.blockSys ha12 ha1 hN P hP h1).Istar ≤
+      Okamoto.hdim a
+Okamoto.box_of_exact {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1)
+  (h : ∀ (n : ℕ), 1 ≤ n → ↑n * Okamoto.chiA a ≤ Okamoto.hN a n) : Okamoto.hdim a = Okamoto.boxD a
+Okamoto.assouad_gt_of_drop {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hdrop : Okamoto.hdim a < Okamoto.boxD a) :
+  Okamoto.boxD a < Okamoto.assouadDim (Okamoto.graph a)
