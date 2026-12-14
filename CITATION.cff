@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the Okamoto preprint using the preferred citation below."
+title: "Dimensions of Okamoto graphs, their natural measures and level sets"
+authors:
+  - family-names: "Iuzhakov"
+    given-names: "Timofei"
+    email: "yuzhakovtimofei@gmail.com"
+version: "1.0.0"
+date-released: "2026-12-14"
+url: "https://github.com/ppadfoot/okamoto-dimensions"
+repository-code: "https://github.com/ppadfoot/okamoto-dimensions"
+keywords:
+  - Okamoto function
+  - Hausdorff dimension
+  - Assouad dimension
+  - self-affine graphs
+  - exact overlaps
+  - Pisot numbers
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Iuzhakov"
+      given-names: "Timofei"
+      email: "yuzhakovtimofei@gmail.com"
+  title: "Dimensions of Okamoto graphs, their natural measures and level sets"
+  version: "1.0.0"
+  year: 2026
+  month: 12
+  date-released: "2026-12-14"
+  url: "https://github.com/ppadfoot/okamoto-dimensions"
+  notes: "Preprint, version 1.0.0."

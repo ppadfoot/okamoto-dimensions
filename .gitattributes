@@ -1,0 +1,13 @@
+# Count the Lean 4 proof sources in the repository language statistics.
+*.lean linguist-language=Lean linguist-detectable
+# The manuscript, citation metadata and verification wrapper accompany the proof.
+*.tex -linguist-detectable
+*.bib -linguist-detectable
+formalization/verify.sh -linguist-detectable
+checks/*.py -linguist-detectable
+
+# The static paper pages are documentation.
+index.html linguist-documentation
+paper.css linguist-documentation
+curve.svg linguist-documentation
+sitemap.xml linguist-documentation

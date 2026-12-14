@@ -1,0 +1,10 @@
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+/iuzhakov-okamoto-dimensions.log
+__pycache__/
+*.pyc
+/formalization/.lake/
+.DS_Store

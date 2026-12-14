@@ -1,0 +1,53 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+ℹ [2243/2260] Replayed Okamoto.Grid
+info: ././././Okamoto/Grid.lean:36:8: Try this: ring_nf
+Build completed successfully.
+'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.matrix_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.golden_affinity_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.golden_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Golden.golden_decay {g : ℝ} (hg : 0 < g) (eq : g ^ 2 + g = 1) (n : ℕ) :
+  let p := g / (4 * g - 1);
+  let q := 1 - 2 * p;
+  Okamoto.Golden.total (Okamoto.Golden.affinity (Okamoto.Golden.mass p q) (Okamoto.Golden.len g)) (5 * n) [] ≤
+      (1 - g ^ 9 / 128) ^ n ∧
+    0 ≤ 1 - g ^ 9 / 128 ∧ 1 - g ^ 9 / 128 < 1
+'Okamoto.graph_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_dim_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_dim_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.cylinder_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_dim_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.box_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.D_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.golden_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.golden_row_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.golden_D_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.cover_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimension_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.golden_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.golden_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.golden_exception :
+  let g := (√5 - 1) / 2;
+  dimH (Okamoto.graph g) < ENNReal.ofReal (1 + Real.log (4 * g - 1) / Real.log 3) ∧
+    Filter.Tendsto (fun r => Real.log ↑(Okamoto.countSquares g r) / -Real.log r) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (1 + Real.log (4 * g - 1) / Real.log 3))
+'Okamoto.lower_from_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Family.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Family.dim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Family.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimension_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.okamoto_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.okamoto_dimension {a : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) :
+  Filter.Tendsto (fun n => ENNReal.ofReal (Okamoto.D a n)) Filter.atTop (nhds (dimH (Okamoto.graph a))) ∧
+    ∀ (n : ℕ),
+      0 < n → Okamoto.D a n ≤ (dimH (Okamoto.graph a)).toReal + Real.log (32 * (2 * ↑n + 1)) / (↑n * Real.log (1 / a))
+'Okamoto.all_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimension_lower_semicontinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.continuous_at_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.discontinuity_implies_drop' depends on axioms: [propext, Classical.choice, Quot.sound]

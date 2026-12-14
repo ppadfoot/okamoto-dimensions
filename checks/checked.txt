@@ -1,0 +1,2 @@
+Signed-branch CDF agrees on all 47355 masses and 6765 lengths.
+Exact CDF endpoint evaluations: 20297

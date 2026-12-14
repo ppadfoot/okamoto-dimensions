@@ -1,0 +1,43 @@
+{
+  "title": "Dimensions of Okamoto graphs, their natural measures and level sets",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Iuzhakov, Timofei"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-14",
+  "description": "<p>We determine the Hausdorff dimension of Okamoto’s graph for every parameter by a limit of finite counts. Equality with the box dimension is equivalent to a family of finite entropy inequalities. The set of strict drops is countably infinite. It contains the golden parameter and every root in (1/2, 1) of a + a² + ⋯ + aᵐ = 1 for m ≥ 2. We determine the exact dimensions of the natural graph and height measures, the largest level set dimension in the nonmonotone range and the dimension spectra of restrictions to compact sets of positive length.</p>",
+  "language": "eng",
+  "keywords": [
+    "Okamoto function",
+    "Hausdorff dimension",
+    "Assouad dimension",
+    "self-affine graphs",
+    "exact overlaps",
+    "Pisot numbers",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ppadfoot/okamoto-dimensions",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24990650",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25134079",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

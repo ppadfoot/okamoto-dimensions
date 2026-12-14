@@ -1,0 +1,1026 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\definecolor{navy}{RGB}{24,50,73}
+\definecolor{sea}{RGB}{0,101,99}
+\definecolor{muted}{RGB}{69,91,107}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+ pdftitle={Dimensions of Okamoto graphs, their natural measures and level sets},
+ pdfauthor={Timofei Iuzhakov}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\sffamily\footnotesize TIMOFEI IUZHAKOV}
+\fancyhead[R]{\color{sea}\sffamily\footnotesize DIMENSION OF OKAMOTO GRAPHS}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize 14 December 2026}
+\fancyfoot[R]{\color{navy}\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.04}
+\setlength{\parskip}{1.8pt}
+\setlength{\parindent}{1.2em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\BB}{\dim_{\mathrm B}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\I}{\mathrm I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hdr}[1]{\par\medskip\noindent{\color{navy}\bfseries #1}\enspace}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{navy}#1}{#1}}}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{empty}
+\noindent\textcolor{sea}{\sffamily\small FRACTAL GEOMETRY\hfill 14 DECEMBER 2026}
+\par\vspace{11pt}
+{\raggedright\noindent\color{navy}\LARGE\bfseries Dimensions of Okamoto graphs, their natural\\[3pt]measures and level sets\par}
+\medskip
+\noindent{\large Timofei Iuzhakov}\par
+\smallskip
+\noindent\href{mailto:yuzhakovtimofei@gmail.com}{\small yuzhakovtimofei@gmail.com}\hfill{\small\color{muted}Preprint 1.0.0}
+\par\smallskip\noindent\href{https://github.com/ppadfoot/okamoto-dimensions}{\small github.com/ppadfoot/okamoto-dimensions}
+\par\bigskip
+\noindent\textbf{Abstract.}
+We determine the Hausdorff dimension of Okamoto's graph at every parameter by a limit of finite counts. Equality with the box dimension is equivalent to a family of finite entropy inequalities. A strict drop requires $2a$ to be an algebraic integer. We prove strict drops at every root in $(1/2,1)$ of $a+\cdots+a^m=1$ for $m\ge2$, and give a two-sided error bound there. At $g=(\sqrt5-1)/2$ a seven-state recursion proves a strict drop and gives certified bounds
+\[
+ 1.342796<\HH G_g<1.3487<1.3520<\BB G_g.
+\]
+We determine the exact dimensions of the natural graph and height measures, and all triples of Hausdorff and lower and upper box dimensions obtained on compact sets of positive length. The Assouad dimension is one plus the largest Hausdorff dimension of a horizontal slice in the nonmonotone range. At $g$ a largest slice occurs at height $1/2$ and has dimension $\log u/\log3$, where $u>1$ satisfies $u^3=u^2+2$. The proofs include a planar counting theorem for diagonal and anti-diagonal systems with overlaps and a self-contained derivation of the entropy-rate formula on the line.
+
+\sect{The question and the answer}
+Fix $0<a<1$. Write $G_a$ for the attractor in the unit square of $(x,y)\mapsto ((x+i)/3,V_i(y))$ for $i=0,1,2$, where
+\[
+  V_0(y)=ay,\quad V_1(y)=a+(1-2a)y,\quad V_2(y)=1-a+ay.
+\]
+It is the graph of Okamoto's continuous function \cite{O}. Indeed, substitution on the three subintervals preserves the endpoints $0,1$, agrees at the joins and contracts the uniform norm. The graph projects onto the entire unit interval on both axes. We use closed balls in the maximum norm and half-open cells for grids. If $a\le 1/2$ the function is nondecreasing by iteration from the identity. Its graph is rectifiable and has dimension one.
+
+For $1/2<a<1$ put $c=2a-1$ and $Z=2a+c=4a-1$. The box dimension is
+\begin{equation}\label{box}
+ D_{\rm B}(a)=1+\frac{\log Z}{\log 3}.
+\end{equation}
+Indeed, over a ternary interval of depth $n$ indexed by $w$, the oscillation is the absolute slope $r_w$ of $V_w=V_{w_1}\circ\cdots\circ V_{w_n}$. The sum of oscillations is $Z^n$. Counting squares of side $3^{-n}$ gives a number comparable to $3^n(1+Z^n)$, since each square meets at most three columns.
+
+McCollum~\cite[Theorem 5]{Mc} claimed $\HH G_a=D_{\rm B}(a)$ throughout $(1/2,1)$. Allaart~\cite{A} identified a gap in the argument and suggested that the two dimensions might differ at some parameters. Prokaj and B\'ar\'any~\cite[Theorem 1.1]{PB} proved equality outside a set of Hausdorff dimension zero. Ma{\l}ysz~\cite[Remark 7.7(iii)]{M} describes the all-parameter question for Okamoto graphs as a special case of a wider problem on affine interpolation. We give a counterexample to universal equality and a formula that covers the exceptional parameters.
+
+\hdr{Finite data.}
+Use natural logarithms. For $0\le k\le n$ let $\mathcal W_{n,k}$ consist of the words with $k$ middle digits. Set
+\[
+ R=a^{n-k}c^k,\quad X=n\log 3,\quad Y=-\log R,\quad
+ M_j=\#\left\{w\in\mathcal W_{n,k}:
+ \left\lfloor\frac{\min V_w([0,1])}{R}\right\rfloor=j\right\}.
+\]
+Thus $Y,R,M_j$ depend on $(n,k)$. Put
+\begin{equation}\label{eq:finite}
+ D_n(a)=\max\left(\{1\}\cup
+  \left\{\frac{\log\sum_{j:M_j>0}M_j^{Y/X}}{Y}:0\le k\le n,\ Y<X\right\}\right).
+\end{equation}
+\begin{thm}\label{main}
+For every $1/2<a<1$, $\HH G_a=\lim_{n\to\infty}D_n(a)$.
+The limit uses only compositions, counts and real arithmetic. It has no separation hypothesis. Moreover
+\[
+ D_n(a)\le \HH G_a+\frac{\log(32(2n+1))}{n\log(1/a)}.
+\]
+This estimate is one-sided. Sections~\ref{sec:effective} and~\ref{sec:pisot} give two-sided approximations at the golden parameter and an infinite family of exceptions.
+\end{thm}
+The familiar expression \eqref{box} holds at every transcendental and every rational parameter in this range. A strict drop requires $2a$ to be an algebraic integer. We prove strict drops at every root in $(1/2,1)$ of $a+\cdots+a^m=1$ for $m\ge2$, and give a two-sided error bound there. Every strict drop gives a discontinuity of the Hausdorff dimension as a function of $a$. These additional conclusions follow in Sections~\ref{sec:criterion} and~\ref{sec:pisot}. We prove the golden exception in Section~\ref{sec:gold} independently of the exact overlaps theorem.
+
+\hdr{Method.}
+The use of strip returns to estimate square masses in the Takagi problem \cite{T} and comparisons of two scales in the complex Weierstrass problem \cite{CW} motivate the argument here. A strip may capture exponentially many codes with the same height. We retain its multiplicity and compare the information of a single projected measure at the two side lengths. Iterating the comparison over a finite sequence of scales rules out any persistent excess. No uniform bound on the number of returns is needed.
+
+\hdr{Logical dependencies.}
+Sections~\ref{planar} and~\ref{sec:gold} suffice for the counting limit and the strict golden counterexample. Section~\ref{overlap} proves the entropy-rate identity in full. Only its elementary grid estimates are needed for the numerical bounds. The exact dimension of the graph measure is treated separately in Section~\ref{sec:measure}. Section~\ref{sec:slices} determines the Assouad dimension. Section~\ref{sec:sets} treats restrictions, strict growth and permutations of the branches.
+
+\sect{A planar counting principle}\label{planar}
+Let $K$ be the attractor of a finite nonempty family of planar affine contractions whose linear parts have exactly one nonzero entry in each row and column. The entries may have either sign. By translating and uniformly rescaling a sufficiently large square, we may assume that all maps send $[0,1]^2$ into itself. This is possible since the maximum modulus of the entries is strictly below one.
+
+At word length $n$, partition the words into types. A type specifies the coordinate permutation, the two signs and the two side lengths of the image rectangle. One may subdivide further provided the total number of types is polynomial in $n$. The basic number is polynomial since each side length is a product of $n$ factors from a fixed finite set. Put $r=e^{-X}\le R=e^{-Y}$ for the short and long lengths of a type $\tau$. The corresponding output coordinates are the fast and slow axes, respectively. Break ties in a fixed order. Both $X$ and $Y$ are between positive constant multiples of $n$.
+
+For each rectangle take the two minima of its coordinate intervals. Divide the fast minimum by $r$ and the slow minimum by $R$, then take floors to obtain $(i,j)$. Denote by $N_j$ the number of \emph{distinct} occupied fast indices in row $j$. Repeated words in the same cell count only once. Define
+\begin{equation}\label{eq:sum}
+ \theta=Y/X,\qquad Z_\tau=\sum_{j:N_j>0}N_j^\theta,\qquad
+ P_n=\max_{\tau}\frac{\log Z_\tau}{Y_\tau}.
+\end{equation}
+\begin{thm}\label{carpet}
+For every system as above, $\HH K=\lim_n P_n$. Moreover $P_n\le \HH K+O(\log(n+1)/n)$. There are homogeneous diagonal subsystems of iterates, with pairwise separated rectangles, carrying uniform Bernoulli measures of lower Hausdorff dimension arbitrarily close to $\HH K$.
+\end{thm}
+Here lower Hausdorff dimension of a measure means the infimum of dimensions of positive-mass Borel sets. The counting rule groups translations at the actual side lengths. This differs from a rule grouping only identical similarities. For related results under weak separation see B\'ar\'any and David \cite{BD}. The dimension formula without exact overlaps in coordinate systems with different contractions is studied by Rapaport \cite{R}. Neither result is used below.
+
+\subsection{Repeating a finite selection}
+Fix one type. Classify its rows by $2^h\le N_j<2^{h+1}$. There are $O(n+1)$ classes. One class accounts for at least $Z_\tau/(C(n+1))$ of the sum. Within this class retain the most numerous residue class of $j$ modulo four. In each retained row choose the most numerous residue class of $i$ modulo four and keep exactly $L=\lceil 2^h/4\rceil$ of these indices. Choose one word for each retained cell. With $B$ retained rows,
+\begin{equation}\label{eq:BL}
+ B L^\theta\ge Z_\tau/(C'(n+1)).
+\end{equation}
+Rectangles in distinct retained rows have slow gaps of at least $2R$. Within a row they have fast gaps of at least $2r$. If the type interchanges the axes, append the same one original axis-interchanging symbol to each selected word, composing on the right. The rectangles shrink inside the old ones, and their linear parts become diagonal. The contraction exponents $X',Y'$ along the original fast and slow axes are $X+O(1),Y+O(1)$.
+
+For the uniform independent concatenation of the $BL$ blocks consider a ball of radius $e^{-t}/3$ in the maximum norm. Through the first $\min(k,m)$ choices, where
+$k=\lfloor t/X'\rfloor$, $m=\lfloor t/Y'\rfloor$, there is at most one possible block at each step. After a fixed history the two gaps have been scaled by the corresponding products of contractions. When $m>k$, through the next $m-k$ choices at most one row is possible \emph{for each history} and at most $L$ columns in that row. Thus its mass is at most
+\[
+ (BL)^{-\min(k,m)}B^{-(m-k)_+}.
+\]
+This bound does not require the maps in a row to agree in the slow coordinate. If $X'\ge Y'$, the resulting exponent is $\log L/X'+\log B/Y'$. If the order reverses, then $|X-Y|=O(1)$ and the exponent $\log(BL)/Y'$ differs from $\log L/X+\log B/Y$ by $O(1/n)$. As $\log(BL)=O(n)$, the mass distribution principle and \eqref{eq:BL} give
+\begin{equation}\label{eq:lower}
+ \HH K\ge P_n-O(\log(n+1)/n).
+\end{equation}
+\hdr{Finite-cover version.}
+If $BL=1$, the dimension bound for this selection follows from nonnegativity. Otherwise the exponent is positive. For the dimension inequality one may use just one point of $K$ in each cylinder at a common finite depth, with equal weights including multiplicity. For a finite open ball cover choose the depth larger than all the integers $k,m$ required by its radii. The same count shows that the sum of radius powers for the displayed exponent is bounded below by a positive constant independent of the cover. An arbitrary countable small-diameter cover can be enlarged to open balls, inflating radii by at most a fixed factor plus arbitrarily small summable power costs, then reduced to a finite subcover by compactness. This proves \eqref{eq:lower} directly.
+
+\subsection{The upper bound uses a finite tree}
+We give the finite argument because it avoids constructing a limiting Frostman measure.
+
+\begin{lem}\label{tree}
+If $0<s<\HH K$, there is $C$ independent of $D$ such that at every integer depth $D$ there is a finitely supported probability $\mu$ on $K$ with
+$\mu(B(z,r))\le C r^s$ for $2^{-D}\le r\le 1$.
+\end{lem}
+\begin{proof}
+Partition the square dyadically, assigning boundary points consistently. At level $D$ assign to each occupied square the weight $2^{-Ds}$ and to each empty square zero. Moving up, assign the lesser of the side length to the power $s$ and the sum of child weights. At each node its weight is the cost of a finite cover of its part of $K$ by nodes of its subtree, by induction. Root weights have a positive lower bound. Otherwise these covers have both cost and maximal side tending to zero, contrary to $s<\HH K$. Distribute the root mass downwards without exceeding child weights, place each leaf mass at a point of $K$ there and normalize. A ball meets at most sixteen squares of side between $r$ and $2r$. This proves the claim.
+\end{proof}
+
+Suppose that $\limsup P_n<s<\HH K$ and fix $\gamma>0$ with $P_n\le s-2\gamma$ eventually. Fix $0<\alpha\le\beta$ bounding the negative log moduli of all nonzero entries. Along any address both coordinate exponents and their minimum $Y$ increase at each step by amounts in $[\alpha,\beta]$, even under permutations. We shall consider a finite range $n_0\le n\le n_1$, with $n_0$ sufficiently large independently of $n_1$. Use Lemma~\ref{tree} with $2^{-D}\le e^{-\beta n_1}$.
+
+For a type let $\pi$ project onto its slow axis, $\nu=\pi_*\mu$, and put $I_y(t)=-\log\nu(B(y,e^{-t}))$ at atoms $y=\pi z$. Let $E_j$ be the union of the rectangles in row $j$, projecting inside $J_j=[jR,(j+2)R]$. There is one atom $z$ of $\mu$ for which, throughout our range and in every type and row containing $z$,
+\begin{align}
+ sX&\le \log N_j+I_y(X)+A\log n,\label{fine}\\
+ I_y(Y-\log3)&\le\log Z_\tau-\theta\log N_j+A\log n,\label{coarse}\\
+ X-Y&>2\beta.\label{axis}
+\end{align}
+Here $A$ exceeds the degree of the type count by three.
+
+Indeed, exchange two finite sums to get
+\[
+ \sum_{z\in E_j}\mu\{z\}\nu(B(\pi z,r))
+ =\sum_u\nu\{u\}\mu(E_j\cap\pi^{-1}B(u,r))
+ \le C' N_j r^s\,\nu((J_j)_r),
+\]
+where the sums range over the respective supports and $(J_j)_r$ is the $r$-neighbourhood. For each fast index the slice fits in a square of side $2r$. Divide by $n^A N_j r^s$ and sum in $j$, using bounded multiplicity of $(J_j)_r$. The total mass violating \eqref{fine} is $O(n^{-A})$ per type. If \eqref{coarse} fails anywhere in a row then $\mu(E_j)\le\nu(J_j)<n^{-A}N_j^\theta/Z_\tau$ since $B(y,3R)$ contains $J_j$. Again the sum is at most $n^{-A}$. Finally $N_j\le e^X$ gives $\sum_j N_j\le e^{X-Y}Z_\tau$. For $X-Y\le2\beta$ each occupied cell fits in a ball of radius $O_\beta(r)$, so its entire type has mass $O_\beta(e^{P_nY-sX})$. The sum of the three bounds over lengths and types is less than one for sufficiently large $n_0$, uniformly in $n_1$.
+
+Choose any address of this atom. By \eqref{axis} its slow projection stays fixed in the range. Define
+\[
+ b_n=I_y(Y_n-\log3)/Y_n .
+\]
+Since there are at most $e^Y$ rows and $N_j\le e^X$, we have $Z_\tau\le e^{2Y}$. Thus $0\le b_n\le3$ by \eqref{coarse}. Multiplying \eqref{fine} by $\theta$ and adding \eqref{coarse} cancels $\log N_j$ and yields
+\[
+ I_y(X_n)/X_n\ \ge\ b_n+\gamma
+\]
+for large $n_0$. Take the first $m>n$ with $Y_m\ge X_n+\log3$. Then $Y_m\le X_n+\log3+\beta$. By monotonicity of $I_y$, for large $n_0$,
+\[
+ b_m\ge \frac{X_n}{X_n+\log3+\beta}(b_n+\gamma)
+       \ge b_n+\gamma/2 .
+\]
+This construction needs only $m\le C_0 n$ for a fixed integer $C_0>(\beta+\log3+\beta)/\alpha+1$. Choose $L>6/\gamma$ integral and $n_1=C_0^L n_0$ at the outset. Iterating $L$ times gives $b_m>3$, a contradiction. This proves $\HH K=\limsup_n P_n$ by \eqref{eq:lower}, including dimension zero by nonnegativity.
+
+\subsection{Why the limit exists}
+Fix the selection in \eqref{eq:BL} for a maximizing type at length $n$, with diagonal block length $n'\in\{n,n+1\}$. For $N=hn'+b$, $0\le b<n'$, concatenate $h$ such blocks and append one fixed suffix of length $b$. There are $(BL)^h$ distinct occupied cells in the basic type. At the first differing block the gap in at least one coordinate is at least twice the corresponding final side length. If the partition was further subdivided, pass to a type containing at least $(BL)^h/\operatorname{poly}(N)$ selected words.
+
+If $X'>Y'$, the order is unchanged for large $h$. In a fixed final slow row the number of selected words is at most $L^h$. For each prefix only one next row can meet the requirement on the final slow minimum, since distinct next rows are separated by at least twice the final slow length. If $b_j$ counts these selected words in row $j$, the sum defining $Z_\tau$ at length $N$ is at least
+\[
+ \sum_{j:b_j>0} b_j^{\theta_N}
+ \ge (L^h)^{\theta_N-1}(BL)^h/\operatorname{poly}(N).
+\]
+The exponents in the type are $hX'+O_n(1),hY'+O_n(1)$. Thus $\liminf_N P_N\ge\log B/Y'+\log L/X'$. If $X'\le Y'$, use $\sum b_j^{\theta_N}\ge(\sum b_j)^{\theta_N}$ in the final ordering. This gives $\liminf_N P_N\ge\log(BL)/\max(X',Y')$. In this case $|X-Y|=O(1)$. Either way \eqref{eq:BL} yields
+$\liminf_N P_N\ge P_n-O(\log(n+1)/n)$.
+Letting $n$ run through a limsup sequence proves Theorem~\ref{carpet}, including the approximation by the measures constructed above.
+
+For $G_a$, take types indexed by $k$ (the sign is fixed by its parity). The horizontal minimum is an integer multiple of $3^{-n}$, different for every word. When the horizontal axis is strictly faster this gives exactly the counts $M_j$. When it is strictly slower the row counts are all one and the quotient is at most one. For equal sides $\theta=1$ and $\sum_j N_j\le3^n$ in either ordering, again giving at most one. Since the horizontal projection has dimension one, this proves the limit in Theorem~\ref{main}. To see its explicit error, there are at most $2n+1$ dyadic classes since $M_j\le3^n$. In the chosen class we keep at least one quarter of the rows, with $M_j<8L$ there. Thus $Z_\tau\le32(2n+1) B L^\theta$. No symbol is appended and $Y\ge n\log(1/a)$, giving the stated bound.
+
+\sect{The entropy of exact coincidences}\label{overlap}
+This section supplies the entire entropy argument used later. For the entropy-rate formula see OpenAI \cite{OA} and Kittle and Kogler \cite{KK}. We use the idea of comparing sums with pairs from \cite{OA}. Here each parent chooses a deterministic centre. A single telescoping estimate then handles all finer scales at once. The proof uses finite probability distributions, elementary real limits and averages of step functions.
+
+For a finite variable $U$ use $H(U)=-\sum p\log p$ with $0\log0=0$. Conditional entropy averages this expression over the conditioning atoms. We use $I(U;V)=H(U)-H(U\mid V)$. The chain rule follows by factoring a joint probability into marginal and conditional factors. Concavity of $-x\log x$ shows that conditioning reduces entropy on average. These imply the data-processing inequalities used below. Entropy is at most the log of the number of values by concavity of $\log$.
+
+Let $\phi_i(x)=u_i+\lambda_i x$ be a finite list sending $[0,1]$ into itself, $0<r_i=|\lambda_i|<1$, with probabilities $p_i>0$. Use independent letters with these probabilities. Let $G_n$ be the exact composed affine map (first letter outermost), and put
+\[
+  \chi=\sum_i p_i\log(1/r_i),\quad
+  h=\inf_{n\ge1} H(G_n)/n,\quad T_m=G_m(0).
+\]
+The infimum is the limit by subadditivity. Indeed, splitting into independent blocks gives $H(G_{qn+r})\le qH(G_n)+H(G_r)$ for $0\le r<n$, with $G_0$ the identity.
+For a bounded finite variable $U$ define its averaged grid entropy
+\[
+ \mathcal H_s(U)=\frac1s\int_0^s H(\lfloor(U+b)/s\rfloor)\,db,\qquad s>0.
+\]
+Only finite sums of lengths times values are required. The notation $\mathcal H_s(T)$ means $\lim_m\mathcal H_s(T_m)$, whose existence is justified just below. In other expressions with $T$ we likewise take the limit after applying the indicated independent finite mixture or affine change. Equivalently $T$ is the infinite coded height.
+\begin{thm}\label{rate}
+Put $f(s)=\mathcal H_s(T)-\sum_i p_i\mathcal H_{s/r_i}(T)$. Then
+\[
+ \lim_{s\downarrow0} f(s)=\sup_{s>0} f(s)=\min(\chi,h),\qquad
+ \lim_{s\downarrow0}\frac{\mathcal H_s(T)}{\log(1/s)}
+    =\frac{\min(\chi,h)}{\chi}.
+\]
+\end{thm}
+
+\subsection{Grids and information}
+Translation of $U$ preserves the shift average. Reflection does too, since the exceptional shifts putting a point on a boundary have zero length. Scaling by $c\ne0$ changes the mesh to $s/|c|$. If $|U-V|\le e<s$, the two labels differ on average with probability at most $e/s$ and can differ only by one step. Conditioning on the error flag bounds their entropy difference by $h_2(t)+t\log2$ with $t$ the actual averaged error and $h_2$ binary entropy, by concavity. Since $|T_m-T_l|\le(\max r_i)^m$ for $l\ge m$ under the common prefix coupling, the prescribed limits exist.
+
+For a finite mixture with label $C$, the difference between $\mathcal H_s$ of the mixture and the average of its component entropies is the shift average $J_s$ of the mutual information between $C$ and the grid label. It lies in $[0,H(C)]$. For $s<t$,
+\begin{equation}\label{meshes}
+ J_t\le J_s+(s/t)\log2,\qquad J_{Ms}\le J_s\quad(M\ge1\text{ integral}).
+\end{equation}
+For the first inequality compare independent shifts. Given a fine cell the coarse label is fixed unless a boundary cuts that cell, which occurs for fraction $s/t$ of coarse shifts and leaves at most two labels. The chain rule gives the bound. For the second, average nested grids with common shift uniform over a coarse period. In particular
+\[
+ \mathcal G_{s,t}(U)=\mathcal H_s(U)-\mathcal H_t(U)
+\]
+is concave in the law of $U$ and lies in $[0,\log M]$ when $t=Ms$. For arbitrary $s\le t$ the corresponding bounds are $-\log2$ and $\log(2+t/s)$ by intersection counts. All comparisons pass to the limits above.
+
+For the first-letter mixture $J_s=f(s)$. By \eqref{meshes}, $\liminf_{s\downarrow0} f(s)\ge f(t)$ for every fixed $t$, proving convergence to $I_*=\sup f$. Put $d=I_*/\chi$. Let $S_j$ be the negative log absolute slope of $G_j$, with $S_0=0$. For $s<t$ stop at the first $j$ with $S_j\ge\log(t/s)$. This is a finite tree of bounded depth. Expanding the identity for $f$ until this crossing gives
+\[
+ \mathcal H_s(T)=\mathbb E\left[\sum_{i<j} f(se^{S_i})
+                                +\mathcal H_{se^{S_j}}(T)\right].
+\]
+The mean of $S_j$ equals $\chi\mathbb E j$, by summing the expected increments on the events of reaching each step, and the overshoot is bounded by $D=\max_i\log(1/r_i)$. Thus for all $s<t$,
+\begin{equation}\label{stop}
+ \mathcal H_s(T)-\mathcal H_t(T)\le d\log(t/s)+dD+\log 2 .
+\end{equation}
+For any $\eps>0$ choose $t$ so small that all terms $f(se^{S_i})$ before the crossing are at least $I_*-\eps$. The same identity gives the matching asymptotic lower bound. This proves the second limit with value $d$, so $d\le1$ by the support bound. At fixed depth $n$ we also have
+\[
+ \mathcal H_s(T)-\mathbb E\mathcal H_{se^{S_n}}(T)
+   =\sum_{j=0}^{n-1}\mathbb E f(se^{S_j})\le H(G_n)
+\]
+by grouping by the exact map. Taking $s\downarrow0$ gives $I_*\le h$.
+
+\subsection{A pair increases information in a fixed range of scales}
+Assume henceforth $d<1$. For an independent fair bit $B$ put
+$D_s(U,v)=\mathcal H_s(U+vB)-\mathcal H_s(U)$. This is $J_s$ for the bit. We claim there is $\delta>0$ with
+\begin{equation}\label{deficit}
+ D_v(T,v)\ge\delta\qquad(v>0).
+\end{equation}
+For any finite $U$,
+\[
+ D_v(U,v)=\log2-\mathcal G_{v,2v}(U).
+\]
+Indeed if $p_j$ are the probabilities on the fine grid, the mixture has entries $(p_j+p_{j-1})/2$. Its even and odd labels have total mass $1/2$ each. Conditioned on parity they give the two ways of pairing adjacent cells. Averaging the shift gives $\mathcal H_{2v}(U)$ for the mean conditional entropy.
+
+Also $D_{2v}(U,2v)\le16D_v(U,v)$. By \eqref{meshes} it suffices to bound $D_v(U,2v)$. For two finite distributions $P,Q$, information in the fair choice between them lies between $L(P,Q)/4$ and $L(P,Q)$, where $L(P,Q)=\sum_j(\sqrt{P_j}-\sqrt{Q_j})^2$. Indeed each contribution for entries $x,y$ lies between $(x-y)^2/(4(x+y))$ and $(x-y)^2/(2(x+y))$, omitting $x+y=0$. The lower bound follows from $-h_2''\ge4$ and the upper from $\log u\le u-1$. Compare a grid vector to its translate by two labels through the intermediate translate by one, using $(x+y)^2\le2x^2+2y^2$ on the differences of square roots. Average in the shift to conclude.
+
+If \eqref{deficit} failed, take $v$ along a sequence with $D_v(T,v)\to0$. For each fixed $m$ the preceding inequality and telescoping give $\mathcal G_{v,2^m v}(T)\to m\log2$. This contradicts \eqref{stop} for sufficiently large fixed $m$.
+
+Fix an integer $k\ge1$. Choose a power of two $M=2^l>16k$ so large that $(16k+1)\log2/M\le\delta/2$. Write
+\[
+ G(s,U)=\mathcal G_{s/M,Ms}(U),\qquad G(s)=G(s,T).
+\]
+For $s/(16k)\le v\le s$ and $U$ any nonsingular affine rescaling of $T$, including reflections,
+\begin{equation}\label{gain}
+ G(s,U+vB)-G(s,U)\ge \delta/2 .
+\end{equation}
+By scaling, $D_v(U,v)\ge\delta$. For a negative multiplier replace the bit by $1-B$ and translate to remove the change of sign. By \eqref{meshes}, $D_{s/M}(U,v)\ge\delta-(16k/M)\log2$. The coarse information $D_{Ms}(U,v)$ is at most $(v/(Ms))\log2$ by revealing $U$, since only a fraction $v/(Ms)$ of shifts separate the two points. Subtract. By concavity of $G$ and translation invariance, convolution with any independent finite law gives a nonnegative gain.
+\subsection{Deterministic refinement after observing a sum}
+For a finite variable $A$ supported on $F$, let $kF$ be the set of sums of $k$ points of $F$. Write $H_s^0(A)=H(\lfloor A/s\rfloor)$. Let $U$ be an independent nonsingular affine rescaling of $T$, meaning that the affine multiplier is nonzero. We prove that for $\rho>0$, $s_j=2^{-j}\rho$ and all sufficiently large finite $J$,
+\begin{equation}\label{pair}
+ k\big(H(A)-H_\rho^0(A)\big)
+ \le \log|kF|+C_k\sum_{j=0}^{J-1}\big[G(s_j,A+U)-G(s_j,U)\big],
+\end{equation}
+where $C_k$ may depend on $\delta$. No estimate on the smallest spacing of $F$ occurs in $C_k$.
+
+Start with cells of width $\rho$. At stage $j$ the current cells have width at most $s=s_j$. In each positive-mass cell choose a point $z$ in the conditional support of this cell minimizing the conditional probability of $|A-z|\ge s/(16k)$. Intersect the parent with the five intervals separated by cuts at $z\pm s/4$ and $z\pm 3s/4$, assigning endpoints consistently. Each child has width at most $s/2$, since the parent lies inside $[z-s,z+s]$. A label other than that of the central child requires distance at least $s/4$.
+
+Draw a parent with its true mass and two independent conditional points $A,A'$ in it. Put $e_j=\Pr(|A-A'|\ge s/(16k))$. The mean exceptional probability about the chosen centres is at most $e_j$, by averaging the centre over the second point. This coupling is symmetric with the original marginals. Thus $A$ has the same law as the result of choosing one of the two points by a fair bit. Concavity and \eqref{gain} give
+\begin{equation}\label{paircost}
+ G(s,A+U)-G(s,U)\ge (\delta/2)e_j.
+\end{equation}
+
+Take $k$ independent copies $A_i$ and reveal their exact sum $Y$. Given their tuple of parent labels, before revealing $Y$, they are independent. Write $z_i$ for their centres. An exception means $|A_i-z_i|\ge s/(16k)$. Use $t$ for the sum of these probabilities conditional on the parents alone. Let $E$ be the event of at least two exceptions. Its conditional probability $q$ is at most both $t^2$ and $t$. The event $B_0=\{|Y-\sum z_i|\ge s/8\}$ is known from the sum and parents, and has probability at most $t$. Outside $E\cup B_0$ all child labels are central. Indeed, one displacement of size at least $s/4$ could be cancelled by less than $s/16$ from the others. Therefore the conditional entropy of the tuple of children given the sum and these parents is at most
+\[
+ h_2(q)+(q+t)k\log5\le (3+2k\log5)t,
+\]
+since the flag of $E$ costs at most $h_2(q)$ on average given the sum and the parents. Here we use $h_2(q)\le3\sqrt q$, which follows from $-q\log q\le 2\sqrt q/e$ and $-(1-q)\log(1-q)\le q$. Averaging the parents gives at most $(3+2k\log5)k e_j$. Once $s_J$ is below every nonzero spacing in $F$, final labels determine the points. Let $P_j$ be the tuple of full cell labels at stage $j$, including the parent history. The chain rule and the independence of the copies before the sum is observed give
+\[
+ k\big(H(A)-H_\rho^0(A)\big)=H(Y\mid P_0)
+       +\sum_{j=0}^{J-1}H(P_{j+1}\mid Y,P_j).
+\]
+Here $P_J$ determines the tuple of points and hence its sum, while $H(Y\mid P_0)\le\log|kF|$. This gives \eqref{pair} by \eqref{paircost}, with $C_k=2k(3+2k\log5)/\delta$.
+
+\subsection{One telescoping sum completes the proof}
+Suppose $I_*<\min(\chi,h)$. Thus $d<1$. Choose $\tau>\chi$ with $d\tau<h$. For an alphabet of size $m$ choose a fixed block length $b$ so large that
+\[
+ h-\frac{m\log(b+1)}{b}>d\tau.
+\]
+Use $n$ a multiple of $b$. Reveal the letter counts in each consecutive $b$-block, calling this finite information $C$. Given $C$ all signed block slopes are fixed. Let $A$ have the conditional law of $G_n(0)$ and let $R$ be the resulting signed slope. In what follows $\mathbb E_C$ averages quantities computed under these conditional laws. Set $\rho=e^{-n\tau}$. We have
+\begin{align*}
+ \mathbb E_C H(A)&=H(G_n\mid C)\ge nh-(n/b)m\log(b+1),\\
+ \mathbb E_C H_\rho^0(A)&\le\mathcal H_\rho(T)+\log2=d\tau n+o(n).
+\end{align*}
+For the second bound, fixed and shifted grids differ in entropy by at most $\log2$. Adding the independent $RT$ can only increase averaged entropy by concavity and translation invariance. Mixing over $C$ gives the original height law. Consequently $\mathbb E_C[H(A)-H_\rho^0(A)]\ge c n$ for some $c>0$ and all large $n$.
+
+For each conditional support $F$, $|kF|\le(k+1)^{(n/b)m^b}$. In each block position a sum of $k$ translations is specified by the counts of at most $m^b$ words, and the preceding multipliers are fixed. Choose $k$ once with $m^b\log(k+1)/b<kc/2$. At each fixed $C$ use $k$ independent copies from that same conditional law. Apply \eqref{pair} with $U=RT'$ for an independent copy $T'$ of $T$, choosing a common $J$ large enough for the finitely many conditional supports. Mixing the laws of $A+RT'$ over $C$ gives the original output law. Thus $\mathbb E_C G(s,A+RT')\le G(s,T)$ by concavity, yielding
+\begin{equation}\label{contr}
+ 0<c'n\le \sum_{j=0}^{J-1}\big[G(s_j)-\mathbb E G(s_j e^{S_n})\big],
+ \qquad c'=kc/(2C_k).
+\end{equation}
+Here $e^{S_n}=1/|R|$ and the expectation on the right is unconditional.
+
+Recall that $M=2^l$ in \eqref{gain} was fixed independently of $n,J$. Expand the right side of \eqref{contr} one symbol at a time using the definition of $f$. It is exactly
+\[
+ \sum_{i=0}^{n-1}\mathbb E\sum_{j=0}^{J-1}
+ \left[f(2^{-j-l}\rho e^{S_i})-f(2^{-j+l}\rho e^{S_i})\right].
+\]
+For each path and $i$ the inner sum cancels except for at most $2l$ terms at each end with opposite signs and equal counts, including when $J<2l$. Its absolute value is at most $2l I_*$, independently of $J$. On $S_n\le n(\chi+\tau)/2$ all arguments are at most $M e^{-n(\tau-\chi)/2}$. The inner sum is then $o(1)$ uniformly, since $f(s)\to I_*$. The complementary probability is $O(1/n)$ by the variance bound for the sum of independent bounded increments. Hence the display is $o(n)$, contradicting \eqref{contr}. This proves Theorem~\ref{rate}.
+
+\hdr{What the cancellation removes.}
+Even if the last two distinct translations are much closer than any exponential in $n$, their separation affects only $J$. The estimate uses the two ends of the sum and is uniform in this depth.
+
+\sect{Information carried by the vertical coordinate}\label{sec:criterion}
+We return to Okamoto graphs with $a>1/2$. Let $N\ge1$ and let $P$ be any law of a word $W$ of length $N$. Put
+\[
+ X=N\log 3,\quad Y=\mathbb E[-\log r_W],\quad H=H(W),\quad H_e=H(V_W).
+\]
+Here $H$ denotes Shannon entropy in nats. In $H_e$ we identify words giving exactly the same affine map, including its sign. Apply the grid notation of Section~\ref{overlap} to the positive-probability blocks with vertical maps $V_W$. Thus $T$ denotes the vertical output, $I_*=\sup_{s>0} f(s)$ the first-block information and $Y$ the mean contraction exponent. Put
+\[
+ F(P,e)=H/X+(1/Y-1/X)_+\min(e,Y),\qquad
+ U_N=\max\{1,\max_P F(P,H_e)\}.
+\]
+\begin{lem}\label{infobounds}
+For every $N$ and $P$,
+\[
+ I_*\le Y,\qquad F(P,I_*)\le \HH G_a\le U_N .
+\]
+\end{lem}
+\begin{proof}
+For fixed $a$ the grouping into exact maps is fixed. Thus $H_e$ is continuous in $P$ even on the boundary of the simplex, and the maximum defining $U_N$ exists. For length $l$ and fixed type let $X_l=l\log 3$, $Y_l=-\log R$, $J$ the row index. When $Y_l<X_l$, the elementary Gibbs identity gives
+\begin{equation}\label{gibbs}
+ \frac{\log\sum_j M_j^{Y_l/X_l}}{Y_l}
+ =\max_Q\left\{\frac{H_Q(W)}{X_l}
+       +\left(\frac1{Y_l}-\frac1{X_l}\right)H_Q(J)\right\},
+\end{equation}
+where $Q$ ranges over laws on the type. Indeed the conditional entropy within a row is at most $\log M_j$, attained by uniform weights. Optimizing row probabilities gives weights proportional to $M_j^{Y_l/X_l}$.
+
+For the upper bound split the maximizing word into $m=\lfloor l/N\rfloor$ full blocks and a remainder. Let $P$ be the average of the $m$ marginal laws. Entropy subadditivity and concavity give
+\[
+ H_Q(W)\le mH+O_N(1),\qquad
+ H_Q(J)\le\min\{mH_e+O_N(1),Y_l+O(1)\}.
+\]
+Indeed $J$ is determined by the list of exact block maps and the remainder, and there are at most $1+e^{Y_l}$ rows. Moreover $Y_l=mY+O_N(1)$. Substitution in \eqref{gibbs} and Theorem~\ref{main} give the upper bound by compactness, including the boundary $Y=X$.
+
+\hdr{Lower bound from finite grids.}
+Here we complete Lemma~\ref{infobounds} without any local dimension theorem. For the block system write $I_*=\sup f(s)$ as in Section~\ref{overlap}, with $\chi=Y$ in that notation. We need only the elementary grid limit with value $I_*/Y$ proved before \eqref{deficit}, so $I_*\le Y$. If $Y\ge X$ then $F(P,I_*)\le1$. Suppose $Y<X$.
+
+Take $m$ independent $N$-blocks. Write $K$ for the total middle-digit count, $S$ for the sum of their negative log contractions, $J$ for the row of this random word of length $mN$. Then $S$ is determined by $K$, and $\mathbb E|S-mY|=O(\sqrt m)$ by variance. Given $K,J$, the full vertical output lies in an interval of length $2e^{-S}$. At grid width $e^{-mY}$ its conditional entropy is at most $\log4+(mY-S)_+$ for every shift. One can first use any finite continuation and then let its length tend to infinity. Thus
+\[
+ H(J\mid K)\ge\mathcal H_{e^{-mY}}(T)-H(K)-O(\sqrt m)
+              =m I_*+o(m).
+\]
+Also $H(W_1,\ldots,W_m\mid K)=mH-H(K)$ and $H(K)\le\log(mN+1)$.
+Apply \eqref{gibbs} to the conditional laws on types with $|S-mY|\le m^{3/4}$. For large $m$ these types have $S<mX$, and the discarded probability is $O(m^{-1/2})$ by the variance bound. Each conditional entropy is $O(m)$, and on the chosen types $1/S=1/(mY)+o(1/m)$ uniformly. Averaging the resulting inequalities and using Theorem~\ref{main} gives
+\[
+ \HH G_a\ge H/X+(1/Y-1/X)I_*.
+\]
+\end{proof}
+
+In fact the separated selections of Section~\ref{planar} yield
+\begin{equation}\label{supremum}
+ \HH G_a=\sup_{N,P} F(P,I_*).
+\end{equation}
+For $Y<X$ a uniform law on the selected $BL$ words has $H=\log(BL)$ and $I_*\ge\log B$. Indeed, a sufficiently fine shifted grid distinguishes the $B$ rows by their gaps, so $f(s)\ge\log B$. Thus $F(P,I_*)\ge \log B/Y+\log L/X$. Approximate Theorem~\ref{main} by the selections when the dimension exceeds one. Dimension one is covered by the uniform ternary law, for which $H=X$. By Theorem~\ref{rate}, $I_*$ in \eqref{supremum} may equivalently be replaced with the exact map entropy rate, as $F$ already caps the input at $Y$.
+
+\subsection{Which parameters retain the box formula?}
+Set $\mathbf p=(a,c,a)/Z$ and $\chi=-\sum_i p_i\log r_i=H(\mathbf p)-\log Z<\log 3$. For independent letters of law $\mathbf p$, let $h_N$ be the entropy of the composed vertical affine map at length $N$.
+\begin{thm}\label{crit}
+For $1/2<a<1$,
+\[
+ \HH G_a=D_{\rm B}(a)\quad\Longleftrightarrow\quad
+ h_N\ge N\chi\quad\text{for every }N\ge1 .
+\]
+In particular a single strict reverse inequality certifies a drop.
+\end{thm}
+\begin{proof}
+For any $N$-block distribution $P$ with $Y<X$,
+\[
+ F(P,H_e)\le 1+(H-Y)/X
+   =D_{\rm B}(a)-D_{\rm KL}(P\Vert\mathbf p^{\otimes N})/X ,
+\]
+where $D_{\rm KL}$ is relative entropy. For $Y\ge X$ the value is at most one. Since the maximum is attained by continuity, equality $\HH G_a=D_{\rm B}(a)$ in conjunction with Lemma~\ref{infobounds} forces the maximizing law to be $\mathbf p^{\otimes N}$ and its exact entropy to be at least $N\chi$.
+
+Conversely assume $h_N\ge N\chi$ for every $N$. Apply Theorem~\ref{rate} to the three letters of law $\mathbf p$. It gives $I_*=\chi$. With $N=1$ the lower bound in Lemma~\ref{infobounds} becomes
+\[
+ \HH G_a\ge F(\mathbf p,\chi)=1+(H(\mathbf p)-\chi)/\log3=D_{\rm B}(a).
+\]
+The reverse inequality follows from box counting.
+\end{proof}
+\begin{cor}\label{alg}
+A strict drop implies that $2a$ is an algebraic integer. In particular every rational or transcendental $a$ in $(1/2,1)$ has the box formula.
+\end{cor}
+\begin{proof}
+If all maps of each fixed length are distinct then $h_N=NH(\mathbf p)>N\chi$. Suppose two different words of length $N$ yield the same map. Their number $k$ of middle symbols is the same since $c<a$. Conjugate using $y\mapsto(2y-1)/(1-a)$. The outer maps become $y\mapsto ay\pm1$ and the middle map becomes $y\mapsto(1-2a)y$. The translations have the form
+\[
+ \sum_{j=0}^{N-k-1}\sigma_j a^j(1-2a)^{b_j},\qquad \sigma_j\in\{-1,1\},
+\]
+where $b_j$ counts preceding middle symbols and is nondecreasing. These pairs determine the word, including its trailing middle symbols. Take the last differing index $s$. With $z=2a$ the polynomial
+\[
+ \sum_{j=0}^s 2^{s-j}z^j
+ \left(\sigma_j(1-z)^{b_j}-\sigma'_j(1-z)^{b'_j}\right)
+\]
+vanishes. Its top degree comes solely from $j=s$ by monotonicity. The leading coefficient is $\pm1$ for unequal final counts and $\pm2$ for equal final counts. In the latter case all coefficients are even. This gives a monic integer equation after a possible division and sign change. A rational algebraic integer cannot lie strictly between one and two.
+\end{proof}
+
+\subsection{Continuity, packing dimension and exceptional graphs}
+\begin{cor}\label{topology}
+The function $a\mapsto\HH G_a$ is lower semicontinuous on $(0,1)$. Its discontinuities are exactly the parameters where $\HH G_a<\BB G_a$. This set is at most countable. It contains $g$ by the next section and is infinite by Theorem~\ref{pisot}. Packing dimension equals box dimension everywhere.
+\end{cor}
+\begin{proof}
+For lower semicontinuity the case of dimension one follows from horizontal projection. Otherwise take a maximizing type at a large $n$ in \eqref{eq:finite}, with $Y<X$. Use its separated selection of $B$ rows and $L$ columns as in Section~\ref{planar}. Retain the same words and grouping for nearby parameters $a'$. Their finitely many strict gaps persist by continuity of the rectangles. The slow exponent $Y(a')$ varies continuously and remains below $X$. The ball argument still applies, with a possibly smaller constant in the radius, giving $\HH G_{a'}\ge\log B/Y(a')+\log L/X$. Taking a lower limit and sending $n$ to infinity proves the claim.
+
+The continuous box formula, extended by one for $a\le1/2$, bounds the dimension from above. Equality thus gives continuity. At a strict drop, approach by parameters of equality, which include the rationals by Corollary~\ref{alg}. Countability follows from Corollary~\ref{alg}. For packing dimension use its countable-cover description by upper box dimensions. The closures of the covering pieces have the same upper box dimensions as the pieces. One closure contains a relatively open graph patch by Baire's theorem. Such a patch contains a full ternary copy, bi-Lipschitz to $G_a$ for $a>1/2$. This gives the lower bound. For $a\le1/2$ use rectifiability and projection.
+\end{proof}
+
+\sect{A strict drop at the golden parameter}\label{sec:gold}
+Here $a=g=(\sqrt5-1)/2$, $g^2=1-g$, $c=g^3$, $\lambda=-\log g$, and $\mathbf p=(p,q,p)$ with $p=g/Z$, $q=g^3/Z$. An exact overlap already occurs among outer words, $V_{022}=V_{200}$, by $g+g^2=1$. The argument below proves a persistent loss across scales. It does not invoke Theorem~\ref{crit}.
+
+\subsection{Seven measures suffice}
+Interval masses at the golden parameter can be constructed using continuous distribution functions alone. Start with the uniform distribution function on $[0,1]$, extended by $0$ and $1$ to the left and right. Iterate the operator
+\[
+ (\mathcal L F)(x)=p F(x/g)+q(1-F((g-x)/g^3))+p F((x-g^2)/g).
+\]
+This is the distribution function after one random signed branch. The square of the operator contracts the uniform distance. Indeed, $\|\mathcal L^2F-\mathcal L^2G\|_\infty\le(1-p^2)\|F-G\|_\infty$. The all-left and all-right two-letter images are disjoint since $2g^2<1$. At every $x$ at least one such term is fixed independently of the input. The geometric series bound makes the iterates uniformly Cauchy, with unique continuous fixed point $F$. It is symmetric by reflection. Set $\nu([l,r])=F(r)-F(l)$, so endpoints have zero mass. This agrees with the coded height law, since applying any length-$n$ word to a point of the unit interval instead of zero moves the output by at most $g^n$. In particular the finite prefix grid probabilities converge at every fixed shift. Symmetry gives
+\[
+ \nu=pL_*\nu+qM_*\nu+pR_*\nu,\qquad
+ L(y)=gy,\quad M(y)=g^2+g^3y,\quad R(y)=g^2+gy.
+\]
+Indeed $V_1(y)=M(1-y)$. The three summands still give the joint masses with each original first digit.
+
+Use the interval partition maps $A(y)=gy$ and $B(y)=g+g^2y$, with costs one and two. Endpoints are immaterial. On $[0,1]$ set
+$\nu_i(E)=\nu(d_i+g^{h_i}E)$, $0\le i\le6$, where the pairs $(d_i,h_i)$ in order are
+\[
+ (0,0),\quad(-1-g,-2),\quad(-g,0),\quad(g,0),\quad
+ (0,-2),\quad(g^2,0),\quad(0,-1).
+\]
+Write $v(E)=(\nu_i(E))_{i=0}^6$ as a column. Then $v(AE)=\mathsf A v(E)$, $v(BE)=\mathsf B v(E)$ with the following actions, displayed as tuples.
+\begin{align*}
+ \mathsf A(u,v,w,d,e,f,h)&=(pu+qv+pw,0,0,pf,h,pd+qe+pu,u),\\
+ \mathsf B(u,v,w,d,e,f,h)&=(p^2(d+u)+pq e,u,p(pu+qv+pw),0,0,0,0).
+\end{align*}
+For verification the inverse images of $AE$ under $L,M,R$ are $E,-1-g+g^{-2}E,-g+E$. For $g^2+gE$ they are $g+E,g^{-2}E,E$. On $g+gE$ only the right branch contributes, giving $p\nu(g^2+E)$. For $BE$ only the right branch contributes, giving $p\nu(g^2+gE)$, while $\nu(-g+BE)=p\nu(AE)$. The remaining entries follow by substitution and support. Symmetry gives $\nu_2([0,1])=\nu_3([0,1])$ and $\nu_5([0,1])=1-\nu_2([0,1])$. Since $\nu_3([0,1])=p\nu_5([0,1])$, the mass column is
+\[
+ m=v([0,1])=(1,1,p/(1+p),p/(1+p),1,1/(1+p),1).
+\]
+The matrices are nonnegative. On every positive-mass partition cylinder the normalized restriction of $\nu$, pulled back by the cylinder map, is a convex combination of $\rho_i=\nu_i/m_i$. Indeed its unnormalized coefficients come from the first row of the corresponding matrix product. The same closure holds starting with any such mixture.
+
+\subsection{An analytic obstruction to equality}
+Let $\calP_s$ be the partition into cylinders of $A,B$ stopped when the sum of costs first reaches or exceeds the positive integer $s$. Every length is $g^s$ or $g^{s+1}$. There exist $s$ and $\eta<1$ such that for every mixture $\rho$ of the $\rho_i$,
+\begin{equation}\label{aff}
+ \sum_{I\in\calP_s}\sqrt{\rho(I)|I|}\le\eta .
+\end{equation}
+There is a five-letter witness. Take $s=9$ and $I_0=ABBBB[0,1]$, of length $g^9$. Then
+\begin{equation}\label{witness}
+   \mathsf A\mathsf B^4 m\le \tfrac34 g^9 m
+\end{equation}
+entry by entry. Here is a rational verification. Squaring gives $0.618<g<0.6181$, whence $p<0.42$, $q<0.161$ and $p/(1+p)<0.3$. Use these upper bounds in the nonnegative recursion. After four $\mathsf B$ steps only the first three entries can be nonzero. They are below $0.00164,0.00925,0.01572$, respectively, by four substitutions. The next $\mathsf A$ step gives entries below $0.009,0.0007,0.00164$ at indices $0,5,6$ and zero elsewhere. Now $m_5>0.7$ and $g^9>0.013$. This proves \eqref{witness}. For every mixture $\rho$, the identity
+\[
+  1-\sum_I\sqrt{\rho(I)|I|}=\tfrac12\sum_I(\sqrt{\rho(I)}-\sqrt{|I|})^2
+\]
+gives \eqref{aff} with $\eta=1-g^9/128<1$ by keeping just $I_0$ and using $\sqrt{3/4}\le7/8$. The identical estimate holds for the full five-letter partition since it too contains $I_0$. This version admits the direct finite recursion verified in Lean. Each block consumes at most ten cost units.
+
+
+Starting afresh after each such partition and using closure of the conditional laws gives, for $0<\theta<1$,
+\begin{equation}\label{decay}
+ \sum_{I\in\calP_m}\nu(I)^\theta |I|^{1-\theta}
+ \le \eta^{2\min(\theta,1-\theta)\lfloor m/(s+1)\rfloor}.
+\end{equation}
+Indeed, for $\theta=1/2$ each completed partition multiplies the bound by $\eta$, and $\lfloor m/(s+1)\rfloor$ partitions have total cost at most $m$. Refinement can only decrease the sum by Cauchy--Schwarz. H\"older interpolation with the sums at exponents zero and one proves the general bound.
+
+Fix a type $(n,k)$ contributing to the inner maximum in \eqref{eq:finite}, so $(n+2k)\lambda<n\log3$. Put $t=k/n$, $m=n+2k$, $R=g^m$, $Y=m\lambda$, and $\theta=Y/(n\log3)<1$. Each word has probability $R/Z^n$. All words in row $j$ have vertical outputs in $J_j=[jR,(j+2)R]$. Hence
+\[
+ M_j R/Z^n\le \nu(J_j).
+\]
+Each $I\in\calP_m$ has length in $[gR,R]$ and meets at most four such intervals. By subadditivity of the power $\theta$,
+\[
+ \sum_j M_j^\theta\le (Z^n/R)^\theta\cdot 4(gR)^{\theta-1}
+             \sum_{I\in\calP_m}\nu(I)^\theta |I|^{1-\theta}.
+\]
+It follows uniformly over these $k$ that
+\begin{equation}\label{firstbound}
+ \frac{\log\sum_j M_j^\theta}{Y}
+ \le D_{\rm B}(g)+\frac{2\min(\theta,1-\theta)\log\eta}{(s+1)\lambda}+O(1/n).
+\end{equation}
+A second estimate uses only the number of words. There are at most $2/R$ rows and
+$\binom nk 2^{n-k}\le 2^k(5/2)^n$ words, by the binomial theorem applied to $(2+1/2)^n$. Thus by concavity
+\begin{equation}\label{secondbound}
+ \frac{\log\sum_j M_j^\theta}{Y}
+ \le 1-\theta+\frac{\log(5/2)+t\log2}{\log3}+O(1/n).
+\end{equation}
+For a proof without numerical logarithms, replace this word count by $3^n$ to get the simpler bound $2-\theta+O(1/n)$. If $\theta\ge3/4$ this is at most $5/4+O(1/n)$, strictly below $D_{\rm B}(g)$ in the limit since $Z^4>3$ by $g>0.618$. Otherwise $\min(\theta,1-\theta)\ge1/4$ since $g^4<1/3$. Now \eqref{firstbound} gives a fixed positive loss. This proves the following conclusion.
+\begin{thm}\label{gap}
+$\HH G_g<\BB G_g$. In particular the exceptional parameter set for the Hausdorff dimension is nonempty.
+\end{thm}
+The argument uses rational comparisons and requires neither the certificates in Section~\ref{sec:effective} nor the entropy criterion. As a consequence, for Lebesgue-almost every height the horizontal slice has Hausdorff dimension at most $\HH G_g-1<\log Z/\log3$. Indeed for $d>\HH G_g$ take covers with diameter sums of order $d$ less than $2^{-l}$ at mesh $2^{-l}$. Integrating the order $d-1$ sums for the induced slice covers costs at most $2^{-l}$ by the length of each vertical projection. Sum over $l$ and let $d\downarrow\HH G_g$.
+\sect{Certified bounds at the golden parameter}\label{sec:effective}
+\begin{thm}\label{num}
+For $g=(\sqrt5-1)/2$,
+\[
+ 1.34257<\HH G_g<1.3487<1.3520<\BB G_g.
+\]
+At each $N\ge1$ the finite maximum defined in Section~\ref{sec:criterion} satisfies
+\[
+ 0\le U_N-\HH G_g\le \frac{\log(9(N+1))}{N\lambda}.
+\]
+\end{thm}
+\begin{proof}
+\textit{Upper certificate.} Use $s=18$, with $6765$ stopping intervals. For $I\in\calP_{18}$ put $Y_i(I)=\rho_i(I)$ and $R_I=\sum_i u_iY_i(I)$, with
+\[
+ u=10^{-5}(56472,327,20359,15360,0,7482,0).
+\]
+The following finite inequalities are certified by the accompanying integer arithmetic program.
+\[
+ R_I>0,\qquad C_i:=\sum_I Y_i(I)\sqrt{|I|/R_I}<0.962
+       \quad(0\le i\le6).
+\]
+For a mixture with weights $v_i$, Cauchy--Schwarz bounds the square of the affinity in \eqref{aff} by $(\sum_i v_i C_i)(\sum_i u_i C_i)$. Thus take $\eta=0.962$. Let $\theta_0=61/100$ and $t_0=(\theta_0\log3/\lambda-1)/2$. For $\theta_0\le\theta<1$ use \eqref{secondbound}, whose right side decreases in $t$ since $2\lambda>\log2$. Otherwise use \eqref{firstbound}, where $\min(\theta,1-\theta)\ge0.39$ since $\lambda/\log3>0.39$. The respective bounds in the limit are
+\[
+ 1-\theta_0+\frac{\log(5/2)+t_0\log2}{\log3}<1.34791,\qquad
+ D_{\rm B}(g)+\frac{0.78\log(0.962)}{19\lambda}<1.34870.
+\]
+
+
+\textit{Lower certificate.} Use the partition consisting of $B[0,1]$ and $AI$ for $I\in\calP_{18}$. On the first cell only the right branch has positive mass. On $AI$ the joint masses with each of the three first symbols are
+\[
+ (t_0,t_1,t_2)=(p\nu_0(I),q\nu_1(I),p\nu_2(I)).
+\]
+The first-symbol conditional entropy given this partition is
+\[
+ E=\sum_I\sum_{i:t_i>0}t_i\log\frac{t_0+t_1+t_2}{t_i}<0.400933531.
+\]
+Fine grids determine this partition except within one mesh of its finitely many endpoints, of total mass tending to zero by continuity of $F$. The conditional entropy of the partition given a grid label therefore tends uniformly to zero. By the chain rule, $I_*\ge H(\mathbf p)-E$. With $\chi=(1+2q)\lambda$ Lemma~\ref{infobounds} gives
+\[
+ \HH G_g\ \ge\ \frac{H(\mathbf p)-E}{\chi}+\frac{E}{\log3}>1.34257.
+\]
+The program \texttt{certificate.py} evaluates the two recursions on the stopped tree with outward rounding on a grid of step $10^{-32}$. It also checks total masses and lengths. It uses integer square roots and rescales positive logarithm arguments by powers of two. For the rescaled value $x$ it checks $0\le z=(x-1)/(x+1)\le0.34$ and uses
+\[
+ 0\le\log x-2\sum_{j=0}^{23}\frac{z^{2j+1}}{2j+1}
+ \le 2z^{49}/(1-z^2).
+\]
+The text file \texttt{certified.txt} lists the resulting enclosures.
+
+As a check, \texttt{crosscheck.py} independently computes all $7\cdot6765$ interval masses in $\mathbb Q(g)$ using the original signed branches. For $F(x)=\nu(( -\infty,x])$ it uses
+\[
+ F(x)=p F(x/g)+q(1-F((g-x)/g^3))+p F((x-g^2)/g).
+\]
+The boundary values at $g^2$ and $g$ are $p/(1+p)$ and $1/(1+p)$. The code verifies termination on these endpoints and inclusion of every exact result in its interval.
+
+\textit{Arbitrary precision.} Write $\beta=1/g$. For any $N$-block law and any vertical output $T$, at most $9(N+1)$ distinct maps $V_W$ can have images containing $T$. To see this, fix the absolute slope $g^\ell$ where $\ell=N+2k$, $0\le k\le N$. Every translation belongs to $\Z[g]$. Its conjugate under $g\mapsto-\beta$ has modulus at most
+\[
+ \beta^2\sum_{j=0}^{\ell-1}\beta^j\le \beta^3\beta^\ell.
+\]
+Indeed each letter contributes a translation of conjugate modulus at most $\beta^2$, multiplied by a distinct preceding power up to sign. The norm of a nonzero difference of translations is a nonzero integer. Thus distinct translations are separated by at least $g^\ell/(2\beta^3)>g^\ell/9$. The cost $\ell$ fixes $k$ and the sign $(-1)^k$.
+
+For a point or a grid cell of width $s\le g^{3N}/20$, the possible translations at fixed $\ell$ lie in an interval of length at most $g^\ell+s\le(21/20)g^\ell$, because the sign is fixed. Ten distinct translations would require at least nine spacings, whereas $(21/20)2\beta^3<9$ by $\beta=(1+\sqrt5)/2$. There are at most nine translations for each of the $N+1$ possible costs. Thus $I_*\ge H_e-\log(9(N+1))$, since the exact map is a function of $W$ and its conditional entropy given the grid is bounded by this log count. Apply Lemma~\ref{infobounds} to a maximizing law, using $Y\ge N\lambda$, to get the second assertion.
+\end{proof}
+
+
+\hdr{Evaluating the finite maximum.}
+For each distinct map $v$ let $b_v$ be its multiplicity and $k_v$ its number of middle letters. At fixed map probabilities $s_v$, uniform conditional weights within maps maximize $H$. Thus use the finite simplex with
+\[
+  H_e=H(s),\quad H=H(s)+\sum_v s_v\log b_v,\quad
+  Y=\lambda\left(N+2\sum_v s_v k_v\right).
+\]
+Keep the cap $\min(H_e,Y)$ when evaluating $F$. A rational simplex grid gives certified evaluation by uniform continuity. For $d$ outcomes two laws at total variation distance $e\le1/2$ have entropy difference at most $h_2(e)+e\log d$, by coupling them to agree with probability $1-e$ and revealing the disagreement flag. The other sums are linear and $Y\ge N\lambda$. Enumerating maps uses arithmetic in $\mathbb Q(g)$. The resulting algorithm can require very large $N$.
+\sect{An infinite family of strict drops}\label{sec:pisot}
+Call a real algebraic integer $\beta>1$ a Pisot number if all its other conjugates have modulus less than one. The following criterion gives infinitely many explicit exceptions and a two-sided computation at every one of them.
+\begin{thm}\label{pisot}
+Suppose $\beta$ is Pisot and $a=\beta^{-u}$, $2a-1=\beta^{-v}$ for positive integers $u<v$. Then
+\[
+  \HH G_a<\BB G_a,\qquad
+  0\le U_N-\HH G_a\le
+  \frac{\log\big(C_\beta(N+1)\big)}{Nu\log\beta}.
+\]
+An effective constant $C_\beta$ is given below. In particular every root $a_m\in(1/2,1)$ of
+\[
+ a_m+a_m^2+\cdots+a_m^m=1,\qquad m=2,3,\ldots,
+\]
+is an exception. The discontinuity set of the graph dimension is countably infinite and accumulates at $1/2$.
+\end{thm}
+
+\subsection{Integer coordinates after rescaling}
+We have $\beta^v-2\beta^{v-u}+1=0$. Hence $\beta^{-1}\in\Z[\beta]$ and $\beta$ is a unit. Also $\beta<2$, so it has at least one other conjugate. For a word $w$, let $l(w)$ be its total cost, using $u$ on the outer letters and $v$ on the middle letter. Its slope is $\pm\beta^{-l(w)}$. If $t_w=V_w(0)$, then $\beta^{l(w)}t_w\in\Z[\beta]$. For each nonidentity embedding $\sigma$ set
+\[
+ B_\sigma=1+\frac{\max_i|\sigma(V_i(0))|}{1-|\sigma(\beta)|},
+ \qquad \Delta=\prod_{\sigma\ne{\rm id}}(2B_\sigma)^{-1}.
+\]
+Both complex embeddings in each conjugate pair are counted. The element $\beta^{l(w)}t_w$ has $\sigma$-modulus at most $B_\sigma$, by expanding the translation into letter translations times distinct positive powers of $\sigma(\beta)$ up to signs. The product over the embeddings of a nonzero element of $\Z[\beta]$ is a nonzero integer, as seen from the matrix of multiplication in the power basis. Distinct translations of cost $l$ therefore differ by at least $\Delta\beta^{-l}$.
+
+Take $C_\beta=1+2/\Delta$. A height grid cell of width at most $\beta^{-vN}$ meets the images of at most $C_\beta(N+1)$ exact maps of length $N$. The cost $l=uN+(v-u)k$ determines $k$ and hence the sign $(-1)^k$. For each of the $N+1$ costs the admissible translations therefore lie in an interval of length at most $2\beta^{-l}$. At each such mesh the conditional entropy of $V_W$ given the shifted cell is bounded by the log count. The cell depends on $W$ only through $V_W$ and an independent tail. Averaging the shift and passing to the limit bounds $H_e-I_*$ by the same logarithm. Lemma~\ref{infobounds} gives the claimed error, using $Y\ge Nu\log\beta$.
+
+Let $\nu$ be the height law with probabilities $\mathbf p=(a,2a-1,a)/Z$. It has full support $[0,1]$ since any nonempty relatively open interval contains a cylinder interval. It has no atoms. Indeed, if the largest atom has mass $b>0$, stationarity forces every first inverse to exist at its location and to lead to another atom of mass $b$. Such a maximum exists if there is any atom. Iterating would put the point in both extreme constant-letter intervals of every depth, which is impossible.
+
+\subsection{Full entropy would give a constant density on an interval}
+Suppose $\HH G_a=\BB G_a$. We show directly that the entropy $H_n$ of $\nu$ on the dyadic grid of mesh $2^{-n}$ is $n\log2-o(n)$. We need only the necessity part of Theorem~\ref{crit}, which uses the upper bound in Lemma~\ref{infobounds} and gives $h_N\ge N\chi$. Take
+\[
+ N=\left\lfloor(n\log2-n^{3/4})/\chi\right\rfloor .
+\]
+Write $M=V_W$ for the random prefix map of length $N$ and $D$ for the dyadic cell of the output. The event $E=\{l(W)\log\beta\le n\log2\}$ has complementary probability $O(n^{-1/2})$ by the variance bound. On $E$ the mesh is at most $\beta^{-l}$ at each admitted cost, so the preceding spacing argument leaves at most $C_\beta(N+1)$ possible exact maps given the cell. On $E^c$ there are at most $3^N$. Revealing the flag gives
+\[
+ H(M\mid D)\le\log2+\log(C_\beta(N+1))+\Pr(E^c) N\log3=o(N).
+\]
+Thus $H_n\ge h_N-o(N)\ge n\log2-o(n)$. This proof of strict drop avoids the inverse entropy argument of Section~\ref{overlap}.
+
+For any fixed $j$, the nonnegative deficits $j\log2-H_{n+j}+H_n$ have average tending to zero as $n$ tends to infinity by telescoping. This deficit is the average, over parents of depth $n$, of the entropy deficit of their conditional $2^j$-vectors. On the finite simplex the unique maximizer of entropy is the uniform vector. By compactness, choose $n_j\to\infty$ and a positive-mass dyadic parent $I_j$ of depth $n_j$ whose conditional vector differs in total variation from uniform by at most $1/j$. Thus the normalized restriction to this parent rescaled to $[0,1]$ converges weakly to length, by uniform continuity of continuous test functions.
+
+Choose $k_j$ with $1\le\beta^{k_j}|I_j|<\beta$. Expand $\nu$ over the words first reaching cost $k_j$. Each has cost $k_j+e$ with $0\le e<v$. Keep the words meeting $I_j$ and take $t_*$ to be the translation of any one of them. In coordinates $z=\beta^{k_j}(y-t_*)$, the contributing images are given by
+\[
+  z=b_w+\alpha_w x,\qquad b_w=\beta^{k_j}(t_w-t_*),
+  \qquad \alpha_w=\pm\beta^{-e}.
+\]
+There are only finitely many possible pairs over all $j$. Indeed $|b_w|\le\beta+2$, $b_w\in\Z[\beta]$, and all its other conjugates are bounded by
+$2 B_\sigma\max_{0\le e<v}|\sigma(\beta)|^{-e}$.
+A bounded box in all embeddings contains finitely many elements of $\Z[\beta]$ by inversion of the Vandermonde matrix of the power basis.
+
+The transformed parent intervals have bounded endpoints and lengths in $[1,\beta)$. Pass to a subsequence on which they converge to a nondegenerate interval $I$. In these coordinates the normalized restrictions converge to normalized length on $I$. Inside each transformed parent they are the restrictions of nonnegative linear combinations of a fixed finite list of measures $(b+\alpha x)_*\nu$. For each such measure $\mu_i$ with positive mass in the interior, fix a compact subinterval $K_i\subset\operatorname{int} I$ of positive mass. Eventually $K_i$ is contained in the moving parent, so its coefficient is at most $1/\mu_i(K_i)$ by positivity and normalization. Pass to limits for these finitely many coefficients. Other measures vanish throughout the interior. Testing against continuous functions supported there yields
+\begin{equation}\label{flat}
+ \frac{dy}{|I|}=\sum_i q_i (b_i+\alpha_i x)_*\nu
+ \quad\text{on }\operatorname{int} I,\qquad q_i>0,
+\end{equation}
+where the pushforward notation refers to the displayed affine function. We have combined identical pairs and omitted zero limiting coefficients. In particular $b_i,\alpha_i$ belong to $\mathbb Q(\beta)$.
+
+\subsection{An arithmetic obstruction to the constant density}
+Fix $x\in\mathbb Q(\beta)\cap[0,1]$. The set of points reachable by admissible inverse letters from $x$ is finite. At the real embedding they stay in $[0,1]$. At every other embedding each inverse letter is a strict contraction with a bounded translation. A common positive integer denominator $D$ with $Dx\in\Z[\beta]$ works throughout since the inverse maps have coefficients in $\Z[\beta]$. Apply the same bounded-box argument.
+
+On this finite set let $A$ count one-step inverse paths, with rows indexed by starting points and columns by destinations. Its row sums are at most three. It cannot have eigenvalue $Z=4\beta^{-u}-1$. Otherwise its integer characteristic polynomial also vanishes at $4\sigma(\beta)^{-u}-1$ for every other embedding. Those numbers have modulus greater than three, contradicting the maximum row sum bound.
+
+We claim that either the ratios $\nu(B(x,r))/r$ are unbounded as $r\downarrow0$, or they tend to zero. Suppose they are bounded. For a word of length $n$ whose interval contains $x$ and whose cost is $l$, its probability is $\beta^{-l}/Z^n$ and its whole image lies in $B(x,\beta^{-l})$. Summing the probabilities of the disjoint symbolic cylinders of that cost gives an upper bound $C Z^n$ on their number. Summing over costs gives
+\[
+ (A^n\mathbf1)_x\le C((v-u)n+1)Z^n .
+\]
+Every other row has the same bound up to a constant by reachability from $x$. Thus for $0<t<1/Z$ the series $\sum_{n\ge0} t^n A^n\mathbf1$ converges and equals $(\mathrm{Id}-tA)^{-1}\mathbf1$. The inverse remains bounded at $1/Z$ by the eigenvalue exclusion. Positivity gives
+$\sum_n Z^{-n}(A^n\mathbf1)_x<\infty$.
+
+Choose $\delta>0$ less than the distance of each state to each first-letter interval missing it, ignoring empty lists. In computing $\nu(B(x,r))$ by stationarity, as long as the pulled-back radius is below $\delta$, only admissible letters can contribute. Stop a branch when the radius first reaches $\delta$. For a terminal word of cost $l$, $\beta^{-l}\le r/\delta$ and its length is at least $\log(\delta/r)/(v\log\beta)$. Bounding terminal masses by one yields
+\[
+ \frac{\nu(B(x,r))}{r}
+ \le\delta^{-1}\!\!\sum_{n\ge\log(\delta/r)/(v\log\beta)}
+                Z^{-n}(A^n\mathbf1)_x\ \longrightarrow\ 0 .
+\]
+This proves the claim without any irreducibility requirement.
+
+Now take a rational interior point of $I$ in \eqref{flat}. The bounded density on the left bounds the density ratios of every summand there by positivity. Its inverse point lies in $\mathbb Q(\beta)$, so the ratios for that summand tend to zero by the claim, or trivially if the point is outside its support. Summing contradicts the positive constant on the left. This proves strict drop.
+
+\hdr{The explicit sequence.}
+For $\beta=1/a_m$ we have $\beta^m=\beta^{m-1}+\cdots+1$ and $\beta^{m+1}-2\beta^m+1=0$, so $u=1$, $v=m+1$. Here is an elementary check of the Pisot property. Any root $z$ of the first polynomial with $|z|\ge1$ has $|z|\le\beta$ by the triangle inequality and strict decrease of $\sum_{i=1}^m r^{-i}$. Also $|2-z|=|z|^{-m}$. For $1<r<\beta$ the strictly concave function $2-r-r^{-m}$ is positive, since it vanishes at the endpoints. Hence $|2-z|\ge 2-|z|$ rules out the open annulus. At either endpoint equality forces the positive real point, and $1$ is not a root of the first polynomial. This proves the assertion. The $a_m$ decrease strictly to $1/2$ by the geometric series. Together with Corollary~\ref{topology} this completes Theorem~\ref{pisot}.
+
+\subsection{Effective bounds without commensurable contraction ratios}\label{sec:split}
+The next estimate also covers parameters for which the two log contractions have irrational ratio. It controls ambiguity in factoring an exact product into two maps.
+
+\begin{thm}\label{split}
+Let $a\in(1/2,1)$ be an algebraic integer of degree $d$. Suppose that at every embedding $\sigma$ of $\mathbb Q(a)$ the two moduli
+$|\sigma(a)|,|1-2\sigma(a)|$ are either both at most one or both at least one. Set
+\[
+ T=\max_{\sigma,i}\{1,|\sigma(V_i(0))|\},\qquad C=(1+4T)^d.
+\]
+Then for every $N\ge1$,
+\[
+ 0\le U_N-\HH G_a\le
+ \frac{\log C+(d+1)\log(2(N+1))}{N\log(1/a)} .
+\]
+\end{thm}
+\begin{proof}
+We count pairs of exact maps, allowing any multiplicity of their symbolic representations. Given a product $P\circ Q$ of two length-$L$ maps, also fix the middle count of $P$. This fixes both signed slopes, since the total slope is known. Write $b_P,b_Q$ for the translations and $\lambda_P$ for the first slope. Relative to one reference factorization with these data, possible differences satisfy
+\[
+ \delta=b_Q-b_{Q'}=(b_{P'}-b_P)/\lambda_P\in\Z[a].
+\]
+The first expression proves integrality and gives $|\sigma(\delta)|\le 2LT$ at each contracting embedding. For an expanding embedding write $P=V_{i_1}\circ\cdots\circ V_{i_L}$ and denote the letter slopes by $\lambda_i$. Then
+\[
+ \sigma(b_P/\lambda_P)=\sum_{j=1}^L
+  \frac{\sigma(V_{i_j}(0))}{\sigma(\lambda_{i_j})\cdots\sigma(\lambda_{i_L})}.
+\]
+Thus the second expression gives the same bound, also when a modulus equals one.
+
+There are at most $(1+4LT)^d$ choices of $\delta$. Indeed the maximum of the conjugate moduli of a nonzero difference is at least one by the integer norm. In the real vector space of embeddings of dimension $d$ (one complex coordinate per conjugate pair), the open balls of radius $1/2$ in the maximum modulus norm are disjoint and lie inside the ball of radius $2LT+1/2$. Compare volumes. Each $\delta$ determines the pair, hence the number of possible pairs given the product is at most $C(L+1)^{d+1}$ including the first count.
+
+For any law on $N$-blocks let $e_j$ be the exact entropy of the product of $2^j$ independent blocks. The two halves are independent, so
+\[
+ e_{j+1}\ge 2e_j-\log C-(d+1)\log(2^jN+1).
+\]
+Divide by $2^{j+1}$ and sum. The limit of $e_j/2^j$ is the exact entropy rate $h$ per block, by subadditivity over arbitrary block lengths (split into fixed groups and a remainder). Since $\sum_{j\ge0} j\,2^{-j-1}=1$, we obtain
+$H_e-h\le\log C+(d+1)\log(2(N+1))$.
+Theorem~\ref{rate} gives $I_*=\min(Y,h)$. The dependence of $F$ on the entropy argument is Lipschitz with constant at most $1/Y$, and $Y\ge N\log(1/a)$. Lemma~\ref{infobounds} proves the assertion.
+\end{proof}
+For example let $a$ be the unique real root of $f(x)=x^3+x-1$. Then $1/2<a<1$. The polynomial has no rational root, and both complex conjugates of $a$ have modulus $a^{-1/2}>1$ by the product of the roots. At either such embedding $|1-2\sigma(a)|\ge2|\sigma(a)|-1>1$. The absolute norms of $a$ and $2a-1$ are $1$ and $3$ respectively, the latter by $-8f(1/2)=3$. Hence no positive powers coincide. Nevertheless $V_{0202}=V_{2000}$, since both slopes are $a^4$ and $(1-a)(a+a^3)=1-a$. This illustrates the estimate for incommensurable log contractions with an exact overlap. The overlap alone does not establish a strict drop.
+
+\sect{Exact dimensions of graph and height measures}\label{sec:measure}
+We give an elementary proof for block laws of the corresponding case of the projection entropy formula of Feng and Hu \cite{FH}. In addition to Theorem~\ref{rate}, the proof uses bounded finite-word averages and a prediction inequality.
+\begin{thm}\label{measure}
+For $1/2<a<1$, the pushforward of independent $N$-blocks of law $P$ under ternary coding followed by $x\mapsto(x,f_a(x))$ has exact dimension $F(P,I_*)$ in the notation of Section~\ref{sec:criterion}.
+\end{thm}
+\begin{proof}
+Ignore zero probability blocks. Write $\nu$ for the law of the vertical output $T$, and $T_{j+1}$ for the output from block $j+1$ onwards. For fixed $b\ge0,u>0$, set $j=\lfloor bn\rfloor$. We prove
+\begin{equation}\label{tail}
+ \frac{-\log\nu(B(T_{j+1},e^{-nu}))}{n}\ \longrightarrow\ u\,I_*/Y
+ \quad\text{almost surely}.
+\end{equation}
+We use two elementary facts. Events of summable probabilities occur only finitely often almost surely, by the union bound on their tails. Averages of any bounded function of a fixed number of consecutive independent blocks on a segment of length proportional to $n$ converge to their mean, even for these moving starts. Split into residue classes modulo the function's window length. In each class, the fourth moment of a sum of $m$ centred terms is $O(m^2)$ since only terms with repeated indices survive. Markov's inequality and summability prove the assertion. This argument also applies to sums over successive disjoint groups of a fixed length.
+
+\hdr{Upper bound on the exponent.}
+For a grid of width $e^{-nu}$ there are $O(e^{nu})$ cells, so the probability of landing in a cell of mass below $e^{-n(u+\eps)}$ is summable. The ball contains that cell. For the other bound fix an integer $l\ge1$ and use $\lceil n(u+\eps)/(lY)\rceil$ successive groups of $l$ blocks starting after $j$. Their total contraction is eventually strictly less than $e^{-nu}$ by the preceding averaging fact. All sequences with the same list of exact group maps land in the ball. The negative log probability of this list divided by $n$ tends to $(u+\eps)H(G_l)/(lY)$, now using $G_l$ for $l$ blocks. Take the infimum in $l$ and send $\eps\downarrow0$. This gives the upper bound by Theorem~\ref{rate}.
+
+\hdr{Lower bound on the exponent.}
+Fix $\eps>0$. There is a finite partition $\mathcal D$ of the line by intervals, with boundaries of zero $\nu$-mass, and strictly positive probability vectors $q_D$ on the block alphabet such that
+\[
+ \mathbb E[-\log q_{\mathcal D(T)}(W_1)]\le H-I_*+\eps.
+\]
+Indeed choose a grid with first-block information at least $I_*-\eps/2$ by the shift average defining $f$ (ignore the countably many shifts through atoms and extend the outer cells). On positive-mass cells take the conditional vectors mixed with a sufficiently small uniform component. Take the uniform vector on each null cell, so that prediction is defined even for candidate inverses outside the support. To justify the use of the infinite output here, the finite approximants converge uniformly. A shift avoiding atoms gives convergence of all the finitely many label probabilities. Their entropies are bounded at fixed mesh, so averaging gives the same limit. Equivalently use the error-flag estimate of Section~\ref{overlap} with the infinite tail.
+
+Take $0<\eta<u$ and $m=\lfloor n(u-\eta)/Y\rfloor$. Observe the grid label $Z$ of $T_{j+1}$ at mesh $e^{-nu}$. For a candidate word $w$ of the next $m$ blocks and observed label $z$, invert the first $i-1$ maps of $w$ on the left endpoint of cell $z$, obtaining $x_i$. Then
+\[
+ Q_z(w)=\prod_{i=1}^{m}q_{\mathcal D(x_i)}(w_i)
+\]
+is a probability distribution for each $z$, by summing backwards. Along the actual word $W$ the error $|x_i-T_{j+i}|$ is eventually at most $e^{-n\eta/2}$ uniformly, since the total log contraction of these $m$ blocks is at most $n(u-\eta/2)$ eventually. Consequently
+\[
+ \limsup_n -m^{-1}\log Q_Z(W)\le H-I_*+\eps .
+\]
+For detail, fix a lookahead $L$. Outside the event that the image interval of the next $L$ blocks touches a partition boundary, its label is determined by those blocks, with a positive margin uniform over the finitely many such intervals. On the remaining event bound the cost by $\max_{D,w}(-\log q_D(w))$. These finite-word upper bounds have means tending to the displayed expected cost, since the probability of the boundary event is at most $\nu((\partial\mathcal D)_{r_*^L})\to0$, where $r_*<1$ is the largest block contraction. Apply the averaging fact for each $L$, then send $L$ to infinity.
+
+For the actual pair $(W,Z)$, the probability of
+$\Pr(W\mid Z)< e^{-n\eps}Q_Z(W)$ is at most $e^{-n\eps}$ by summing over words for each label. Outside this summable exception,
+\[
+ \Pr(Z)\le e^{n\eps}\Pr(W)/Q_Z(W)
+\]
+where probabilities denote the masses at the observed values. Since $-m^{-1}\log\Pr(W)\to H$, the observed cell has lower exponent at least $(u-\eta)(I_*-\eps)/Y-\eps$. The same holds for the ball after letting $\eps\downarrow0$. Indeed the union of cells of mass less than $e^{-n\eps}$ times the mass of either neighbour has probability at most $2e^{-n\eps}$, and the ball meets at most these three cells. Send $\eta\downarrow0$ as well to obtain \eqref{tail}. Monotonicity and a countable set of rational $u$ extend the conclusion to radii $\exp(-nu+o(n))$ with any real $u$, using $u_+$ for $u\le0$. For the graph calculation we intersect only countably many full-probability events, using $b=0,1,1-1/k$ with integers $k\ge2$, positive rational $u,\eta,\eps$ as applicable and integer window lengths.
+
+\hdr{Passage to the graph.}
+Let $S_j$ be the sum of the negative log vertical contractions in the first $j$ blocks. At a sampled point consider the square of radius $e^{-nX}$. Its contribution from the first $n$ blocks matching is exactly
+\[
+ \left(\prod_{i=1}^n P(W_i)\right)\nu(B(T_{n+1},e^{-nX+S_n})).
+\]
+This uses the horizontal width $e^{-nX}$ of the prefix interval. Conversely for $j=\lfloor(1-\delta)n\rfloor$, $0<\delta<1$, the square eventually lies horizontally inside the $j$-prefix interval, almost surely, except for a deterministic code where the theorem is immediate. Failure requires the next $n-j$ blocks all to be the all-zero word or all to be the all-two word, up to null endpoints. Its probability is exponentially small. Thus the same expression with the product stopped at $j$, the tail at $j+1$ and radius $e^{-nX+S_j}$ is an upper bound. By \eqref{tail} and the averaging fact the exponents divided by $nX$ tend to
+\[
+ \frac{bH+(X-bY)_+ I_*/Y}{X},\qquad b=1,\ 1-\delta,
+\]
+respectively. Let $\delta\downarrow0$ through a sequence and sandwich intermediate radii. This proves exact dimensionality.
+\end{proof}
+
+
+\subsection{The uniform source and the dimension of its image}
+Write $d_G(a)$ for the dimension of the image of normalized length under $x\mapsto(x,f_a(x))$, and $d_V(a)$ for that under $x\mapsto f_a(x)$. For $a\ne1/2$ put
+\[
+  Y_0=-\tfrac13\log(a^2|1-2a|),\qquad
+  h_0=\inf_{n\ge1}\frac{H(V_{W_1}\circ\cdots\circ V_{W_n})}{n}
+\]
+for independent uniform digits. All dimensions of measures below are exact, meaning that $\log\mu(B(z,r))/\log r$ has the asserted limit at almost every $z$.
+\begin{cor}\label{natural}
+For $0<a<1$, $a\ne1/2$,
+\[
+ \boxed{\quad d_V(a)=\min(1,h_0/Y_0),\qquad
+ d_G(a)=1+(1-Y_0/\log3)_+\,d_V(a).\quad}
+\]
+At $a=1/2$ the pair $(d_V,d_G)$ is $(0,1)$. Below $1/2$, and also above $1/2$ whenever $2a$ is not an algebraic integer, $h_0=\log3$.
+For $a>1/2$, $d_G(a)>1$ exactly when $a^2(2a-1)>1/27$.
+\end{cor}
+\begin{proof}
+For $a>1/2$ use \eqref{tail} with $b=0$ and Theorems~\ref{rate} and~\ref{measure}. The vertical information is positive since the measures conditional on the two outer digits have different means, hence differ on some finite interval partition with null boundaries. Fine grids determine this partition up to a probability tending to zero. This also proves the stated threshold. The proof of Corollary~\ref{alg} excludes coincidences if $2a$ is not an algebraic integer. Below $1/2$ the images have disjoint interiors, so the exact maps are distinct and $Y_0\ge\log3$ by the arithmetic--geometric mean inequality. The proof of \eqref{tail} and the passage to the graph apply unchanged. At $1/2$ almost every address eventually enters an open constant interval, giving both assertions directly.
+\end{proof}
+For $a>1/2$ one always has
+\begin{equation}\label{nat}
+ d_G(a)\le 1+\left(1+\frac{\log(a^2c)}{3\log3}\right)_+ <D_{\rm B}(a).
+\end{equation}
+The strict bound uses $a\ne c$ and $Z>1$. Thus the graph and its natural measure have different dimensions whenever the box formula holds in this range. They also differ at $g$.
+
+\hdr{Evaluation for algebraic inputs.}
+For a fixed algebraic $a\ne1/2$ the two measure dimensions can be enclosed to any prescribed accuracy. The upper bounds for $\min(h_0,Y_0)$ use $Y_0$ and the finite entropy quotients, with exact comparisons of algebraic maps. For lower bounds take $f(2^{-j})$ in Theorem~\ref{rate}. For each fixed mesh the grid integrals of the finite approximants are finite sums with algebraic breakpoints. Writing $r_*=\max_i|V'_i|$, the coded point and its depth-$m$ approximation differ by at most $r_*^m$. At mesh $s$ with $\delta=r_*^m/s<1/2$, their averaged grid entropies differ by at most $h_2(\delta)+\delta\log2$, by the error-flag argument of Section~\ref{overlap}. Apply this to each term of $f$. Increasing the precision and enumerating the meshes and lengths together gives converging enclosures. The same argument applies to algebraic block probabilities. For transcendental $a$ the explicit no-coincidence formula applies.
+
+\subsection{Two-sided information at the golden parameter}\label{sec:predict}
+\begin{cor}\label{natgold}
+At $a=g$ one has
+\[
+ \begin{split}
+ 0.9288099&<d_V(g)<0.9288114,\\
+ 1.2507510&<d_G(g)<1.2507514,\\
+ 1.342796&<\HH G_g<1.3487.
+ \end{split}
+\]
+\end{cor}
+\begin{proof}
+The seven-measure identities apply to any symmetric positive probabilities $(p,q,p)$ with $2p+q=1$. The contraction argument uses only $p>0$, and the matrix identities follow with these same weights. For a stopping word $v$ of $\calP_{18}$ write $M_v$ for the ordered product of $\mathsf A,\mathsf B$, and put
+\[
+ t_{i\ell}(v)=p_i (M_v)_{i\ell} m_\ell,\qquad
+ t_i(v)=\sum_\ell t_{i\ell}(v)\qquad(0\le i\le2,\ 0\le\ell\le6).
+\]
+On the interval $Av[0,1]$ these are the joint masses of the original digit and a terminal state, and their row sums. Indeed, conditional on that interval, the output can be generated by picking $(i,\ell)$ in proportion to these masses and then applying $Av$ to a sample of $\rho_\ell$. This follows by applying the recursion to every Borel subset. Conditional on the state and interval, the height is independent of $i$. On $B[0,1]$ the digit is determined up to null endpoints.
+
+Let $E(t)=\sum_{i:t_i>0}t_i\log(\sum_j t_j/t_i)$, including $E(0)=0$. With $H=H(p,q,p)$ one obtains
+\[
+ \sum_{v,\ell} E\big((t_{i\ell}(v))_i\big)\le H-I_*
+ \le\sum_v E\big((t_i(v))_i\big).
+\]
+The left inequality holds for every grid by conditioning also on the interval and state. For the right inequality sufficiently fine grids recover the interval with vanishing error. The program \texttt{measure\_bounds.py} uses the interval arithmetic of Section~\ref{sec:effective} and evaluates these bounds. At $p=1/3$ they enclose $I_*$ in $[0.7449238942,0.7449249796]$. Substitution with $Y=5\lambda/3$ gives the first two claims using the unrounded intervals. At $p=53/125$, $Y=(1+2q)\lambda$, the graph measure dimension lies in $[1.3427964336,1.3427965066]$. Apply Lemma~\ref{infobounds} and Theorem~\ref{num}.
+\end{proof}
+
+
+\sect{Assouad dimension and the largest level set}\label{sec:slices}
+For a bounded set $K$, let $N_r(K)$ be its covering number by squares of side $r$ in the maximum norm, or by intervals of that length on a line. The Assouad dimension $\dim_{\rm A} K$ is the infimum of $s$ for which
+$N_r(K\cap B(z,R))\le C(R/r)^s$ uniformly in $z\in K$ and $0<r<R\le1$.
+Write $f_a$ for Okamoto's function and put
+\[
+ m_n(y)=\#\{w: |w|=n,\ y\in V_w([0,1])\},\quad
+ L_n=\max_{y\in[0,1]}m_n(y),\qquad \rho=\inf_{n\ge1} L_n^{1/n}.
+\]
+The maxima use closed intervals and count each word. Given exact endpoint comparisons, they can be computed by sorting. Set $m_0(y)=1$ on $[0,1]$.
+\begin{thm}\label{assouad}
+For $1/2<a<1$,
+\[
+ \dim_{\rm A}G_a=1+\max_{y\in[0,1]}\HH f_a^{-1}(y)
+       =1+\frac{\log\rho}{\log3},\qquad
+ \rho=\lim_n L_n^{1/n}.
+\]
+For every $N\ge1$, with the notation of Theorem~\ref{crit},
+\[
+ \dim_{\rm A}G_a\ge D_{\rm B}(a)+\frac{\chi-h_N/N}{\log3}.
+\]
+In particular $\HH G_a<\BB G_a$ implies $\dim_{\rm A} G_a>\BB G_a$.
+For $0<a\le1/2$ the Assouad dimension of the graph is one. The largest level dimension is zero below $1/2$ and one at $1/2$.
+\end{thm}
+\begin{proof}
+Splitting a word gives $L_{n+k}\le L_nL_k$. Division into fixed length blocks and a remainder proves the limit. In particular for each $b>\rho$ there is $C_b$ with $L_n\le C_b b^n$. The depth-$n$ columns for a fixed height give the slice upper bound.
+
+For attainment put $\ell=\log\rho$. Since $\int m_n(y)\,dy=Z^n$, we have $\ell>0$. Take $s_j\uparrow\ell$ from below. Choose $n_j\ge j$ at which $L_n e^{-s_j n}$ sets a new record, possible since $L_n\ge e^{\ell n}$. Give the words at a maximizing height $y_j$ equal mass and extend each to an infinite code at that height. Every prefix of length $k\le n_j$ has mass at most
+$L_{n_j-k}/L_{n_j}\le e^{-s_j k}$. Pass to a subsequence on which the heights and all prefix masses converge. The consistent limiting masses define a probability on codes, for instance by recursively splitting the unit interval in these proportions. Positive prefixes have closed vertical intervals containing the limiting height $y$. Almost every code therefore has height $y$. A horizontal interval of length $3^{-k}$ meets at most three prefix intervals. Its mass is at most $3e^{-\ell k}$, giving the lower bound by summing over covers.
+
+For the local upper bound choose $m,n$ with
+$R\le 3^{-m}<3R$ and $3^{-m-n}\le r<3^{-m-n+1}$. A square of radius $R$ meets at most four depth-$m$ columns. In such a column with word $u$, count squares of side $r$ in each of the $3^n$ subcolumns. The cost is at most a constant times $3^n$ plus a constant times $r^{-1}$ times the sum of vertical lengths clipped to the height window. This sum is at most $2R L_n$, by integrating the multiplicity after inverting $V_u$. Hence the cost is $O(3^n L_n)$. Use $b>\rho$ and let $b\downarrow\rho$.
+
+Conversely, fix $n$ and a height realizing $L_n$. Take the all-left column of depth $m$, with width $R=3^{-m}$, choosing $m$ so large that $a^m c^n\ge 2R$. The $L_n$ indicated descendants have height intervals through the same level $a^m y$, each of length at least $2R$. A ball of radius $R$ centred at any point in this column at that level captures a vertical projection of length at least $R$ in each descendant. At scale $r=R3^{-n}$ each covering square meets at most three subcolumns. Thus the cost is at least $3^n L_n/3$.
+
+Under the law $\mathbf p$ in Theorem~\ref{crit}, every word $W$ giving the same exact map $F$ has a vertical interval containing $F(0)$. Thus each such class has at most $L_n$ words. With $n=qN$, subadditivity of exact entropies gives
+\[
+ \log L_{qN}\ge H(W\mid V_W)=qNH(\mathbf p)-h_{qN}\ge qNH(\mathbf p)-qh_N .
+\]
+Divide by $qN$, let $q\to\infty$ and use $H(\mathbf p)=\chi+\log Z$ to obtain the asserted inequality. A strict drop gives $h_N<N\chi$ for some $N$ by Theorem~\ref{crit}. For $a\le1/2$ monotonicity bounds the number of grid squares inside a square of radius $R$ by $O(1+R/r)$, by counting horizontal and vertical steps. Below $1/2$ every ternary interval has positive oscillation, giving strict increase. At $1/2$ there is a constant middle interval.
+\end{proof}
+
+\begin{cor}\label{goldA}
+Let $u>1$ solve $u^3=u^2+2$. Then
+\[
+ \HH f_g^{-1}(1/2)=\max_y\HH f_g^{-1}(y)=\frac{\log u}{\log3},
+ \qquad \dim_{\rm A}G_g=1+\frac{\log u}{\log3}.
+\]
+\end{cor}
+\begin{proof}
+Put $C=[g^2,g]$. Outside $C$ only one inverse is available. At each endpoint of $C$ there are two branches to $0,1$ and one to the opposite endpoint, giving $m_n=1+2n$. For $y=g^2+g^3t$ in the interior, the middle inverse gives $1-t$. The two outer inverses give $g+g^2t$ and $g^2t$, strictly outside $C$, and after one further forced step give $gt$ and $g^2+gt$ in some order.
+
+If $t$ is in the interior of $C$, the latter points are outside $C$ and one more forced step sends both to $t$. Thus for $n\ge3$,
+\[
+ m_n(y)=m_{n-1}(1-t)+2m_{n-3}(t).
+\]
+If $t\notin C$, the middle path needs at least two steps before any new choice. At most one of $gt,g^2+gt$ belongs to $C$, since their distance exceeds its length. Hence $m_n(y)\le 2L_{n-2}+L_{n-3}$. If $t\in\partial C$, the middle path and one of the two outer paths reach endpoints of $C$ and the remaining path reaches an endpoint of $C$ after the third step. The cost is $O(n+1)$. Now $2u^{-2}+u^{-3}<1$ since $u^3-2u-1=(u-1)^2$. Induction, absorbing the linear boundary costs, gives $L_n\le C_0 u^n$. At $y=1/2$ we have $t=1/2$, so the equality recurrence with initial values $1,3,5$ implies $m_n(1/2)\ge c_0u^n$ by induction. The prefix mass argument of Theorem~\ref{assouad} now works at this fixed height with bound $(C_0/c_0)u^{-k}$.
+\end{proof}
+
+
+\sect{Intervals, positive length and null sets}\label{sec:sets}
+Write $D=\HH G_a$, $G(E)=\{(x,f_a(x)):x\in E\}$, and $V(E)=f_a(E)$.
+\begin{thm}\label{ranges}
+Every nondegenerate interval $J\subset[0,1]$ has $\HH G(J)=D$ and the same box, packing and Assouad dimensions as the full graph. The image $V(J)$ is a nondegenerate interval except when $a=1/2$ and $f_a$ is constant on $J$.
+
+For every Lebesgue measurable $E\subset[0,1]$ of positive length, normalized length on $E$ induces exact dimensional measures of dimensions $d_G(a)$ and $d_V(a)$ on the graph and image. The complete ranges of the two set dimensions, taken separately, are
+\[
+ \{\HH G(E): |E|>0\}=[d_G(a),D],\qquad
+ \{\HH V(E): |E|>0\}=[d_V(a),1].
+\]
+Compact sets suffice for both ranges. Each minimum is also attained on a set of full length. There exists a compact length-zero set $F$ of Hausdorff dimension one with $\HH G(F)=d_G(a)$. All graph assertions here concerning dimensions of sets and measures persist after adding a Lipschitz function of $x$.
+\end{thm}
+\begin{proof}
+A nondegenerate interval contains a full ternary subinterval. Its graph is an invertible affine copy for $a\ne1/2$. For $a=1/2$ use monotonicity and projection. The image assertion follows by continuity and the oscillation on each ternary column. The shear $(x,y)\mapsto(x,y+b(x))$ is bi-Lipschitz for Lipschitz $b$, which proves the perturbation assertion.
+
+We give details for restriction of a measure, since collisions of different heights need no special treatment. Let $\mu$ be the full image or graph law and $\sigma$ the law from unnormalized length on $E$. Replacing $E$ by a Borel representative changes neither measure. We have $\sigma\le\mu$. On a dyadic grid of side $2^{-n}$ write $Q^*$ for the union of a cell $Q$ and its neighbours, including diagonals. The $\sigma$-mass of cells where $\sigma(Q)<e^{-\eps n}\mu(Q^*)$ is at most $3^2 e^{-\eps n}$. At almost every sample, eventually
+\[
+ \mu(B(z,2^{-n}))\ge\sigma(B(z,2^{-n}))\ge
+ \sigma(Q)\ge e^{-\eps n}\mu(B(z,2^{-n})),
+\]
+using half-open cells and closed balls in the maximum norm. Let $\eps\downarrow0$ and use monotonicity. Normalization changes no exponent.
+
+For an exact dimensional law of dimension $d$, every positive-mass set has Hausdorff dimension at least $d$. Indeed for $t<d$ restrict to a positive part where all sufficiently small balls at the centres have mass at most $r^t$ with a common threshold. Sum this estimate over covers, doubling the radii as needed. For a merely measurable time set take a compact positive-length subset before projecting. Conversely there is a Borel set of full mass of dimension at most $d$. For each $t>d$ the points where $\mu(B(z,2^{-n}))\ge 2^{-nt}$ for all $n\ge m$ have upper box dimension at most $t$, by a maximal disjoint ball selection. Take a union over $m$ and intersect over a sequence $t\downarrow d$. Pulling these two full-mass sets back to time gives simultaneous minima on a full-length set, hence on a compact positive-length subset $K$ by inner regularity.
+
+For any $s\in[d_V,1]$ adjoin to $K$ the compact inverse image of a compact height set of dimension $s$. Such sets are supplied for $0<s<1$ by the two end intervals of relative length $2^{-1/s}$ repeated independently at each level. The level covers and equal masses give the dimension. Use a singleton and the whole interval at the endpoints. Surjectivity gives the desired image dimension.
+
+For the graph endpoints take $K$ and $[0,1]$. If $d_G<s<D$, we have $a>1/2$. By \eqref{supremum} choose a block law with graph dimension larger than $s$. For fixed block length this dimension is continuous in the law, including zero probabilities. Indeed $I_*=\sup_j f(2^{-j})$ is lower semicontinuous by the uniform approximation at each fixed mesh. By Theorem~\ref{rate} it is also the infimum of $Y$ and continuous finite entropy quotients, hence upper semicontinuous. Interpolate linearly to a point mass. At dimension $s$ take a compact positive-mass part of the full-mass set of dimension $s$ constructed above. Its horizontal projection adjoined to $K$ gives the required compact time set, since the graph is single valued.
+
+Finally, take a compact null set $C$ of dimension one carrying a probability giving zero mass to every set of dimension below one. For example fix the binary digits at square positions to zero and choose all remaining bits fairly. The depth-$n$ cylinders have mass at most $2^{-n+\lfloor\sqrt n\rfloor}$ and their union has length at most $2^{-\lfloor\sqrt n\rfloor}$. Averaging translates against length gives a translate with positive probability on $K$, since the integral of this probability over translations is $|K|$. Its intersection with $K$ is a compact null set of dimension one and graph dimension at most $d_G$. If $d_G=1$ this suffices. Otherwise take $s_j\uparrow d_G$ with $1<s_j<d_G$. Interpolating from the uniform law to a point mass as above supplies compact graph pieces of dimension $s_j$. Their time projections must have length zero by the lower bound already proved. Insert one such piece into each all-left column of depth $j$ by its invertible affine copy and include the origin. Every sequence drawn from pieces with indices tending to infinity converges to the origin. Adjoining their time projections and zero to the preceding intersection gives the result by countable stability.
+\end{proof}
+
+\subsection{Strict dimension growth above one}
+\begin{thm}\label{growth}
+For every $1/2<a<1$, $\HH G_a>1$. In particular the interval graph dimension exceeds $d_G$ throughout the range $a^2(2a-1)\le1/27$ with $a>1/2$.
+\end{thm}
+\begin{proof}
+We use only the two outer maps. Choose $1-a<b_0<b_1<a$. At height $y$ choose $b=b_0$ or $b_1$ by a fresh fair coin, and use the inverse $y/a$ for $y<b$ or $(y-1+a)/a$ otherwise. Both choices are legal. On $J=(b_0,b_1)$ the emitted outer digits are equiprobable. Start at a uniform height $Y$ and call the successive heights $Y_j$, with $Y_0=Y$ in this proof only. We first show
+\begin{equation}\label{visits}
+ \liminf_n n^{-1}\sum_{j=0}^{n-1}\Pr(Y_j\in J)>0.
+\end{equation}
+
+Here are elementary details of the density argument. The transfer of a density by one of the two piecewise affine inverses sums the restrictions to its branches, rescaled on their image intervals with factor $a$. Denote the average of the two transfers by $P$. It contracts the $L^1$ norm weakly, preserves nonnegativity and preserves integrals. For a composition of $l$ chosen inverses, each nonempty open branch $I$ has slope $a^{-l}$ and contributes at most
+\[
+ a^l\left(3\operatorname{Var}_I h+2|I|^{-1}\int_I |h|\right)
+\]
+to the variation of the transferred density. Indeed extension by zero adds at most twice the supremum, bounded using the mean and variation. Values at interval endpoints may be taken by one-sided limits. Summing and averaging gives
+$\operatorname{Var}(P^l h)\le3a^l\operatorname{Var}(h)+C_l\|h\|_1$ since only finitely many branches occur for fixed $l$. Choose $3a^l<1$. Iteration gives uniformly bounded variation of $P^j1$ and their Ces\`aro averages.
+
+If \eqref{visits} fails, take a subsequence of averages with integral over $J$ tending to zero. A further subsequence converges in $L^1$ to a probability density $h$ of bounded variation. For completeness, the variation and the integrals bound the suprema. Decompose each function as the difference of two uniformly bounded nondecreasing functions using its cumulative variation. Select converging values on the rationals for both and squeeze at every continuity point of the limiting monotone functions. Bounded convergence then gives the claim. Telescoping the averages gives $Ph=h$, and $\int_Jh=0$. Some open interval has $h$ bounded below by a positive constant almost everywhere, by continuity at some point of positive value. It avoids $J$. On its interior both inverses agree, so stationarity propagates a positive lower bound to its image. This interval must again avoid $J$ and has length increased by $1/a$. Indefinite expansion in $[0,1]$ is impossible.
+
+Write $W$ for the first $n$ outer digits. The chain rule conditional on $Y$ gives
+$H(W\mid Y)\ge\log2\sum_{j<n}\Pr(Y_j\in J)$
+by integrating finite word entropies over $Y$. Given $W$, the initial height belongs to an interval of length $a^n$. Thus $H(W)-H(W\mid Y)\ge n\log(1/a)-O(1)$ by observing the initial height on a grid of mesh $a^n$ and using that at most three cells are possible given $W$. Likewise each row in the type $k=0$ has probability at most $2a^n$, so its entropy is at least $n\log(1/a)-\log2$. Substitute into \eqref{gibbs} and use \eqref{visits}. If $\xi$ is the positive lower limit in \eqref{visits}, Theorem~\ref{main} gives $\HH G_a\ge 1+\xi\log2/\log3>1$.
+\end{proof}
+
+
+\subsection{Prescribing three dimensions at once}
+Write $\underline d_{\rm B},\overline d_{\rm B}$ for lower and upper box dimension.
+\begin{thm}\label{boxrange}
+For compact $E$ of positive length, the attainable triples
+$(\HH,\underline d_{\rm B},\overline d_{\rm B})$ of $G(E)$ are precisely
+\[
+ d_G\le s\le D,\qquad s\le t\le u\le\BB G_a.
+\]
+For $V(E)$ the corresponding triples are exactly $d_V\le s\le t\le u\le1$.
+These are separate prescriptions for the two sets.
+\end{thm}
+\begin{proof}
+Necessity follows from Theorem~\ref{ranges} and the dimension inequalities. In the full-mass argument there, we can retain a compact positive-mass piece with upper box dimension at most $d$. For each $i\ge1$ choose the common threshold for $t=d+1/i$ losing mass less than $2^{-i-2}$, intersect the retained sets and take a compact positive-mass subset. This also applies simultaneously to the two laws from length by pulling the sets back to time, with total lost length at most $2\sum_{i\ge1}2^{-i-2}=1/2$. Use this strengthened choice of $K$.
+
+For the graph the case $a\le1/2$ is immediate. First attain $(s,s,s)$. For $s=d_G$ take $K$. If $s>d_G$ choose $d_G<s_j\uparrow s$ strictly from below. Take compact graph pieces of dimension and upper box dimension $s_j$ by the block laws in Theorem~\ref{ranges} and the preceding observation. For the $j$th piece the covering number is bounded by $C_j r^{-s}$ for $0<r\le1$. Insert it in an all-left column of depth $k_j$ with the $k_j$ strictly increasing and $C_j a^{k_js}\le 2^{-j}$. At $r\le a^{k_j}$ the new cost is at most $2^{-j}r^{-s}$ by the maximum norm contraction. All smaller copies together lie in a square of side $r$ at the origin. Include the origin and $G(K)$. This compact union has the desired three dimensions.
+
+To raise the two box dimensions without affecting Hausdorff dimension, put $B=\BB G_a$. For $1\le v<B$ let
+\[
+ \tau_v=\frac{(B-v)\log3}{\log(Z/a)},\qquad 0<\tau_v<1.
+\]
+For each $n$ take a finite maximal $3^{-n}$-separated set in the all-left column of depth $k=\lceil\tau_v n\rceil$. Its size is comparable to $3^{vn}$. Indeed at scale $3^{-n}$ the column covering number is comparable to
+\[
+ 3^{n-k}+3^n a^k Z^{n-k}\asymp 3^{vn}
+\]
+by the same oscillation count as in \eqref{box}. A maximal separated set gives the same estimate up to an absolute factor by covering and packing squares. For $v=B$ use instead $k=\lceil\sqrt n\rceil$, giving $3^{Bn-o(n)}$ points and the upper bound $O(3^{Bn})$. In either case these finite sets accumulate only at the origin. At scale $3^{-n}$ all sets with index at least $n$ lie in the same depth-$k(n)$ column, and all previous ones cost at most $O(3^{vn})$ in total by cardinality. Hence using every $n$ gives box dimension $v$ and a countable compact set after including the origin.
+
+Use every index for $v=t$. If $u>t$, add sets for $v=u$ on a sparse subsequence $n_i$. To check the lower box dimension choose $m_i=i n_i$ and then choose $n_{i+1}>m_i$ so large that $a^{k(n_{i+1})}\le 3^{-m_i}$. At mesh $3^{-m_i}$ the sparse additions cost $O(3^{u n_i}+1)$, a subexponential factor in $m_i$. At mesh $3^{-n_i}$ they force the upper exponent $u$. This proves the graph assertion by projecting the compact union back to time.
+
+For heights, first adjoin to $K$ the inverse image of the compact height set of dimension $s$ in Theorem~\ref{ranges}, which has both box dimensions $s$. For $0<v<1$ put a grid of mesh $2^{-n}$ in $[0,2^{-\lceil(1-v)n\rceil}]$. For $v=1$ use $[0,2^{-\lceil\sqrt n\rceil}]$. The sizes are $2^{vn+o(n)}$, bounded above by $2\cdot 2^{vn}$, and the intervals are nested and shrink to zero. The same all-index and sparse-index construction, now at binary scales, gives a countable compact set with exponents $t,u$. Omit the all-index part if $t=0$. Adjoin the inverse image of this compact set as well. Surjectivity completes the proof.
+\end{proof}
+
+\subsection{Arbitrary permutations of the ternary branches}\label{sec:perm}
+An analogue of a prescribed sequence of choices at the different scales is available without a stationarity assumption. Fix any permutations $\sigma_j$ of $\{0,1,2\}$, one per level. Consider the compact set
+\[
+ K_\sigma=\left\{\left(\sum_{j\ge1}d_j3^{-j},
+ \lim_n V_{\sigma_1(d_1)}\circ\cdots\circ V_{\sigma_n(d_n)}(0)\right):
+                 d_j\in\{0,1,2\}\right\}.
+\]
+It can have jumps when viewed as a function. Both endpoint codes are kept here. Choosing one expansion at each ambiguous time removes at most countably many points, leaving a dense subset by approximation of each code by unambiguous ones.
+\begin{thm}\label{perms}
+For any such sequence, $K_\sigma$ has the same Hausdorff, packing, box and Assouad dimensions on every nondegenerate interval as $G_a$. The uniform coding law has the same two exact dimensions $d_G,d_V$. For $a>1/2$ the maximal horizontal slice dimension of the compact coding set is unchanged.
+\end{thm}
+\begin{proof}
+The vertical intervals at each depth, counted with repetitions and grouped by type, are unchanged as a list. Every suffix still covers $[0,1]$ in height. Hence the square counts and both local estimates of Theorem~\ref{assouad} apply when $a>1/2$, using a prefix with all vertical letters zero for the lower bound. The slice proof uses only the same list and the uniform bound on the number of descendants. For $a\le1/2$ the vertical intervals at any fixed depth have disjoint interiors, discarding zero lengths. Their intersections with a height window have total length at most the window length. This proves the local upper bound of one by the same column count. Projection gives the converse.
+
+For $a>1/2$ apply the upper argument of Section~\ref{planar} directly to the prefix rectangles, since the argument uses only their counts, nested addresses and bounded exponent increments. In the notation of \eqref{eq:finite}, if $Y>X$ each slow horizontal row contains just one fast index. For $Y=X$, $\theta=1$ and $\sum_j N_j\le3^n$ in either ordering. Both give a quotient at most one. For the lower bound at fixed block length select the rows and columns anew at each block position. Their counts, gaps and contraction factors have the same bounds, so the mass estimate is identical. The dimension-one case follows by projection. All arguments apply after any finite prefix. Invertible copies of these suffix sets give the assertion on every interval for $a\ne1/2$. For packing dimension use the Baire argument on the compact set, since any relatively open patch contains a prefix copy. At $a=1/2$ apply projection and the box bound. Countable deletions do not change the positive Hausdorff or packing dimensions, and taking a dense subset preserves box and Assouad dimensions on intervals by restricting first to interior columns for the lower bound.
+
+Uniform horizontal digits become independent uniform vertical digits. The vertical calculation is unchanged, and the graph proof uses the horizontal digits only for the prefix probability and the exponentially small boundary event. When $a=1/2$ a first vertical middle digit again produces a constant column almost surely.
+\end{proof}
+
+
+\section*{\color{navy}Computations and scope}
+The numerical certificates at the golden parameter use integer interval arithmetic. The source package contains four checks and a separate demonstration. Use Python 3.9 or newer with assertions enabled.
+Run the following commands in the \texttt{checks} directory.
+\begin{verbatim}
+python3 certificate.py
+python3 crosscheck.py
+python3 measure_bounds.py
+python3 audit.py
+python3 counts.py golden 9
+python3 counts.py 2/3 9
+\end{verbatim}
+The first program certifies the numerical inequalities in Theorem~\ref{num}. The second verifies all the interval masses in that computation against the original signed recursion. The third gives Corollary~\ref{natgold}. The fourth independently checks the cylinder masses at both additional probabilities, the terminal-state updates on basis vectors and the slice counts through depth 11. For example $m_3(1/2)=7$ and $L_3=9$. Maximal slice dimension does not require a finite-depth maximum at each step. The final two commands illustrate \eqref{eq:finite}, using exact row indices and floating point for the final powers and logarithms. They play no role in the proofs.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity at $g$ & Outward enclosure\\ \midrule
+Natural height dimension & $[0.9288099611,0.9288113144]$\\
+Natural graph dimension & $[1.2507510117,1.2507513772]$\\
+Graph measure for $p=53/125$ & $[1.3427964336,1.3427965066]$\\
+Graph upper bound from types & $[1.3479070179,1.3479070180]$\\
+Graph upper bound from affinity & $[1.3486975788,1.3486975789]$\\
+Box dimension & $[1.3520025952,1.3520025953]$\\ \bottomrule
+\end{tabular}
+\end{center}
+The two upper bounds apply to complementary frequency ranges, so the larger one is used. The lower bound from the biased measure is a bound for the full graph.
+
+\hdr{What is effective.}
+Theorem~\ref{crit} characterizes the exceptional set by a union of strict finite tests. At an algebraic input, a strict drop has a finite witness detectable by increasing lengths and precision together. In particular all exceptional parameters can be enumerated. Enumerate the monic integer polynomials and all lengths in parallel, isolate the real roots $2a\in(1,2)$, and output $a$ whenever a strict witness is certified. Repetitions can be removed by exact comparison of algebraic numbers. Equality need not be certified by that search. Theorem~\ref{main} gives a limit everywhere. Theorems~\ref{num} and~\ref{pisot} give explicit two-sided errors at $g$ and throughout the stated Pisot family. Theorem~\ref{split} gives a further effective class without requiring a common base for the contractions. We do not obtain a general two-sided rate for the counting limit. In fact no procedure using only successively more accurate approximations to an arbitrary real input can always return the graph dimension with prescribed error. At $g$ finitely many strict-accuracy answers to such queries also fit nearby rationals. By Corollary~\ref{topology} their dimensions stay a fixed distance away. This observation leaves open algorithms supplied with additional exact algebraic data.
+
+\hdr{Verification and use of AI.}
+The Lean 4 project in the repository verifies the Okamoto counting limit, its one-sided error bound, lower semicontinuity and the strict golden example. The additional results are proved in this article. The author used GPT (OpenAI) to test conjectures, derive and check formulas, draft arguments and develop the Lean formalization.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{A} P. C. Allaart, \emph{The infinite derivatives of Okamoto's self-affine functions: an application of $\beta$-expansions}, \href{https://arxiv.org/abs/1502.03374}{arXiv:1502.03374}, pp.~4--5.
+\bibitem{M} R. Ma{\l}ysz, \emph{Dimensions of graphs of vector-valued affine fractal interpolation functions and of their linear images}, \href{https://arxiv.org/abs/2611.33516v2}{arXiv:2611.33516v2}.
+\bibitem{Mc} J. McCollum, \emph{Further notes on a family of continuous, non-differentiable functions}, \href{https://arxiv.org/abs/1012.4228v4}{arXiv:1012.4228v4}.
+\bibitem{O} H. Okamoto, \emph{A remark on continuous, nowhere differentiable functions}, Proc. Japan Acad. Ser. A Math. Sci. \textbf{81} (2005), 47--50. \href{https://doi.org/10.3792/pjaa.81.47}{doi:10.3792/pjaa.81.47}.
+\bibitem{PB} R. D. Prokaj and B. B\'ar\'any, \emph{On the dimension theory of Okamoto's function}, Proc. Roy. Soc. Edinburgh Sect. A, published online 14 November 2025. \href{https://doi.org/10.1017/prm.2025.10094}{doi:10.1017/prm.2025.10094}.
+\bibitem{BD} B. B\'ar\'any and L. David, \emph{Weakly separated self-affine carpets}, \href{https://arxiv.org/abs/2506.06851}{arXiv:2506.06851}.
+\bibitem{R} A. Rapaport, \emph{The exact overlaps conjecture for diagonal self-affine sets}, \href{https://arxiv.org/abs/2612.02048}{arXiv:2612.02048}.
+\bibitem{OA} OpenAI, \emph{The entropy-rate dimension formula for self-similar measures on the line}, 24 September 2026, \href{https://github.com/openai/math/tree/main/preprints/The-entropy-rate-dimension-formula-for-self-similar-measures-on-the-line-September-24-2026}{OpenAI math preprints, paper 148}.
+\bibitem{KK} S. Kittle and C. Kogler, \emph{The exact overlaps conjecture for self-similar measures on the real line}, \href{https://arxiv.org/abs/2610.10511}{arXiv:2610.10511}.
+\bibitem{FH} D.-J. Feng and H. Hu, \emph{Dimension theory of iterated function systems}, \href{https://doi.org/10.1002/cpa.20276}{doi:10.1002/cpa.20276}.
+\bibitem{T} T. Iuzhakov, \emph{Hausdorff dimension of Takagi graphs for real bases}, \href{https://doi.org/10.5281/zenodo.24990650}{doi:10.5281/zenodo.24990650}.
+\bibitem{CW} T. Iuzhakov, \emph{Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases}, \href{https://doi.org/10.5281/zenodo.25134079}{doi:10.5281/zenodo.25134079}.
+\end{thebibliography}
+\end{document}

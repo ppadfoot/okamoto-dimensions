@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimensions of Okamoto graphs, their natural measures and level sets · Timofei Iuzhakov</title>
+<meta name="author" content="Timofei Iuzhakov">
+<meta name="description" content="A formula for the Hausdorff dimension of every Okamoto graph, an infinite family of strict drops and the dimensions of natural measures and level sets.">
+<meta name="citation_title" content="Dimensions of Okamoto graphs, their natural measures and level sets">
+<meta name="citation_author" content="Iuzhakov, Timofei">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_pdf_url" content="https://ppadfoot.github.io/okamoto-dimensions/iuzhakov-okamoto-dimensions.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dimensions of Okamoto graphs, their natural measures and level sets">
+<meta property="og:description" content="The Hausdorff and box dimensions differ at countably infinitely many parameters.">
+<meta property="og:image" content="https://ppadfoot.github.io/okamoto-dimensions/preview.png">
+<meta property="og:url" content="https://ppadfoot.github.io/okamoto-dimensions/">
+<link rel="canonical" href="https://ppadfoot.github.io/okamoto-dimensions/">
+<link rel="stylesheet" href="paper.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Dimensions of Okamoto graphs, their natural measures and level sets",
+  "headline": "Dimensions of Okamoto graphs, their natural measures and level sets",
+  "author": {
+    "@type": "Person",
+    "name": "Timofei Iuzhakov",
+    "url": "https://ppadfoot.github.io/"
+  },
+  "datePublished": "2026-12-14",
+  "version": "1.0.0",
+  "url": "https://ppadfoot.github.io/okamoto-dimensions/",
+  "abstract": "We determine the Hausdorff dimension of Okamoto’s graph for every parameter by a limit of finite counts. Equality with the box dimension is equivalent to a family of finite entropy inequalities. The set of strict drops is countably infinite. It contains the golden parameter and every root in (1/2, 1) of a + a² + ⋯ + aᵐ = 1 for m ≥ 2. We determine the exact dimensions of the natural graph and height measures, the largest level set dimension in the nonmonotone range and the dimension spectra of restrictions to compact sets of positive length.",
+  "image": "https://ppadfoot.github.io/okamoto-dimensions/preview.png",
+  "inLanguage": "en",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://ppadfoot.github.io/okamoto-dimensions/iuzhakov-okamoto-dimensions.pdf"
+  },
+  "isBasedOn": "https://github.com/ppadfoot/okamoto-dimensions"
+}</script>
+</head>
+<body>
+<header class="mast"><a href="https://ppadfoot.github.io/">Timofei Iuzhakov</a><a href="https://ppadfoot.github.io/weierstrass-real-bases/papers/">All papers</a><a href="https://github.com/ppadfoot/okamoto-dimensions">GitHub</a></header>
+<main>
+<article>
+  <div class="paperhead">
+    <div>
+      <p class="kicker">Fractal geometry · Preprint 1.0.0</p>
+      <h1>Dimensions of Okamoto graphs, their natural measures and level sets</h1>
+      <p class="byline"><a href="https://ppadfoot.github.io/">Timofei Iuzhakov</a></p>
+      <p class="date"><time datetime="2026-12-14">14 December 2026</time></p>
+    </div>
+    <figure><img src="curve.svg" alt="Golden Okamoto graph with a horizontal line at height one half"><figcaption>Golden parameter · Eighth approximation</figcaption></figure>
+  </div>
+  <nav aria-label="Paper and proofs">
+    <a class="pdf" href="iuzhakov-okamoto-dimensions.pdf">Read the PDF</a>
+    <a href="iuzhakov-okamoto-dimensions.tex">LaTeX</a>
+    <a href="https://github.com/ppadfoot/okamoto-dimensions/tree/main/formalization">Lean 4 proofs</a>
+    <a href="https://github.com/ppadfoot/okamoto-dimensions/tree/main/checks">Computations</a>
+    <a href="CITATION.bib">BibTeX</a>
+  </nav>
+  <div class="prose">
+    <h2>Abstract</h2>
+    <p>We determine the Hausdorff dimension of Okamoto’s graph for every parameter by a limit of finite counts. Equality with the box dimension is equivalent to a family of finite entropy inequalities. The set of strict drops is countably infinite. It contains the golden parameter and every root in (1/2, 1) of a + a² + ⋯ + aᵐ = 1 for m ≥ 2. We determine the exact dimensions of the natural graph and height measures, the largest level set dimension in the nonmonotone range and the dimension spectra of restrictions to compact sets of positive length.</p>
+    <h2>When do the two dimensions differ?</h2>
+    <p>For a ≤ 1/2 the graph has dimension one. For a &gt; 1/2 its box dimension is 1 + log(4a − 1)/log 3. Every rational and transcendental parameter in this range gives the same Hausdorff dimension. Theorem 6 characterizes all exceptions using the entropy of compositions of the three vertical maps.</p>
+    <p>At the golden parameter g = (√5 − 1)/2 the certified estimates give</p>
+    <div class="formula">1.342796 &lt; dim<sub>H</sub> G<sub>g</sub> &lt; 1.3487 &lt; 1.3520 &lt; dim<sub>B</sub> G<sub>g</sub>.</div>
+    <p>The natural graph measure has dimension between 1.2507510 and 1.2507514. A largest level set occurs at height 1/2. Its Hausdorff dimension is log u/log 3, where u &gt; 1 solves u³ = u² + 2.</p>
+    <h2>What has been verified in Lean?</h2>
+    <p>The formalization covers the all-parameter counting formula, its one-sided error bound, box dimension, lower semicontinuity and the strict golden example. The <a href="https://github.com/ppadfoot/okamoto-dimensions/blob/main/formalization/README.md">proof guide</a> explains the scope. The additional results are proved in the paper. The <a href="https://github.com/ppadfoot/okamoto-dimensions/tree/main/checks">numerical certificates</a> use integer interval arithmetic.</p>
+    <h2>How to cite</h2>
+    <p>Iuzhakov, Timofei (2026). <cite>Dimensions of Okamoto graphs, their natural measures and level sets</cite>. Preprint, version 1.0.0. <a href="https://github.com/ppadfoot/okamoto-dimensions">GitHub</a>.</p>
+  </div>
+</article>
+<aside aria-label="Companion papers"><h2>Related papers</h2><ul><li><a href="https://ppadfoot.github.io/weierstrass-real-bases/">Hausdorff dimension of Weierstrass cosine graphs for real bases</a> · <a href="https://doi.org/10.5281/zenodo.24395193">DOI 10.5281/zenodo.24395193</a></li>
+<li><a href="https://ppadfoot.github.io/takagi-real-bases/">Hausdorff dimension of Takagi graphs for real bases</a> · <a href="https://doi.org/10.5281/zenodo.24990650">DOI 10.5281/zenodo.24990650</a></li>
+<li><a href="https://ppadfoot.github.io/riemann-curve-dimension/">Hausdorff dimensions of the complex Riemann curve and its graphs</a> · <a href="https://doi.org/10.5281/zenodo.25130248">DOI 10.5281/zenodo.25130248</a></li><li><a href="https://ppadfoot.github.io/complex-weierstrass-real-bases/">Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases</a> · <a href="https://doi.org/10.5281/zenodo.25134079">DOI 10.5281/zenodo.25134079</a></li></ul></aside>
+</main>
+<footer><a href="https://ppadfoot.github.io/">Timofei Iuzhakov · Fractal geometry</a><a href="mailto:yuzhakovtimofei@gmail.com">Contact the author</a><a href="sitemap.xml">Sitemap</a></footer>
+</body>
+</html>
