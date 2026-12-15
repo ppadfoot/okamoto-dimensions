@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 215 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 222 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 215 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 222 audited declarations.
 
 ## Correspondence with the paper
 
@@ -57,6 +57,7 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | **Theorem 11**, the family `a_m + ⋯ + a_m^m = 1`: `a_m ∈ (1/2,1)` is unique, `2a_m - 1 = a_m^{m+1}`, the `a_m` decrease strictly to `1/2`; every root `z ≠ 1` of `z^{m+1} - 2z^m + 1` with `|z| ≥ 1` is `β_m = 1/a_m`, so `β_m` is Pisot in `ℚ(β_m)` and the two-sided error holds at every `a_m` | [PisotFamily](Okamoto/PisotFamily.lean) |
 | **Lemma 3** (finite tree): dyadic node weights `min(2^{-ns}, Σ children)` are costs of covers, so the root weights stay bounded below when `s < dim_H K`; distributing the root mass downwards gives finitely supported probabilities on `K` with `μ(B(z,r)) ≤ C r^s` for `2^{-D} ≤ r ≤ 1`, `C` independent of `D` | [TreeLemma](Okamoto/TreeLemma.lean) |
 | **Theorem 18**, intervals: for every interval `J` with `[c,d] ⊆ J ⊆ [0,1]`, `c < d`, the graph over `J` has the Hausdorff, upper box, packing and Assouad dimensions and the box-counting limit of the full graph, and `f_a(J)` is a nondegenerate interval unless `a = 1/2` and `f_a` is constant on `J` (the affine copy `(x,y) ↦ (H_w x, V_w y)` over a ternary subinterval and a Baire argument) | [Ranges](Okamoto/Ranges.lean) |
+| **Theorem 18**, measures (`restrG_exact`, `restrV_exact`, `dimH_ge_natural`, `minima_attained`): normalized length on a measurable `E ⊆ [0,1]` of positive length induces exact dimensional measures of dimensions `d_G`, `d_V` on graph and image (Besicovitch differentiation); `dim_H G(E) ≥ d_G` and `dim_H V(E) ≥ d_V` (mass distribution with a uniform threshold); both minima are attained on a full-length set and on a compact set of positive length (maximal separated sets bound a full-mass set) | [Range1](Okamoto/Range1.lean)–[Range3](Okamoto/Range3.lean) |
 | **Theorem 19**: `1 < dim_H G_a` for every `1/2 < a < 1` (a Lasota–Yorke inequality for the random threshold map with a fair coin on a switching window, a uniform variation bound, frequent visits to the window via a positive interval that would otherwise expand forever, linear growth of the mean logarithmic count of outer words, and the weighted AM–GM bound on the row pressure in the counting limit of Theorem 1) | [Growth1](Okamoto/Growth1.lean)–[Growth6](Okamoto/Growth6.lean) |
 | Theorem 13, foundations: the law of independent letters (`Measure.infinitePi`), the coded output and the stationary measure `ν`, shift invariance and the cylinder product formula, strong laws for windows with linearly moving starts, and the upper bound `limsup -log ν(B(T_{j+1}, e^{-nu}))/n ≤ u I_*/Y` a.s. (light grid cells by Borel–Cantelli, groups of letters with the observed exact maps) | [Meas1](Okamoto/Meas1.lean)–[Meas3](Okamoto/Meas3.lean) |
 | Theorem 13, lower tail: `liminf -log ν(B(T_{j+1}, e^{-nu}))/n ≥ u I_*/Y` a.s. A prediction rule built from finite-block laws only (no boundary-null assumption) splits cells by the predicted next letter; its cost is compared with the window costs, light cells and heavy neighbours are excluded by Borel–Cantelli, and the strong laws give the rate | [Meas4](Okamoto/Meas4.lean)–[Meas7](Okamoto/Meas7.lean) |
