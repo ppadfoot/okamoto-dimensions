@@ -333,3 +333,19 @@ import Okamoto
 #print axioms Okamoto.Kmeas_exact
 #check Okamoto.Kmeas_exact
 #print axioms Okamoto.Kmeas_heights_exact
+#print axioms Okamoto.Carpet.PSys.isCompact_K
+#print axioms Okamoto.Carpet.PSys.wmap_lin
+#print axioms Okamoto.Carpet.PSys.card_tys
+#print axioms Okamoto.Carpet.PSys.one_le_Zt
+#print axioms Okamoto.Carpet.select
+#print axioms Okamoto.Carpet.tree_count
+#print axioms Okamoto.Carpet.bern_le
+#print axioms Okamoto.Carpet.dimH_ge_of_ball
+#print axioms Okamoto.Carpet.DSys.gap_list
+#print axioms Okamoto.Carpet.DSys.ball_le
+#print axioms Okamoto.Carpet.DSys.dimH_ge
+#print axioms Okamoto.Carpet.PSys.K_sub_of_maps
+#print axioms Okamoto.Carpet.PSys.tvec_append
+#print axioms Okamoto.Carpet.PSys.exists_dsys
+#print axioms Okamoto.Carpet.PSys.Pn_sub_Er_le
+#check Okamoto.Carpet.PSys.Pn_sub_Er_le

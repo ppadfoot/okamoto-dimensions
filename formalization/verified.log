@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3665 jobs).
+Build completed successfully (3674 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -526,3 +526,20 @@ Okamoto.perm_interval {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (pm : ℕ → Equiv.
 Okamoto.Kmeas_exact {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (pm : ℕ → Equiv.Perm Okamoto.Digit) {dG : ℝ}
   (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG) : Okamoto.ExactDim (Okamoto.Kmeas a pm) dG
 'Okamoto.Kmeas_heights_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.isCompact_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.wmap_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.card_tys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.one_le_Zt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.tree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.bern_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.dimH_ge_of_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.DSys.gap_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.DSys.ball_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.DSys.dimH_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.K_sub_of_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.tvec_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.exists_dsys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.Pn_sub_Er_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Carpet.PSys.Pn_sub_Er_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  (S : Okamoto.Carpet.PSys ι) {n : ℕ} (hn : 1 ≤ n) : ENNReal.ofReal (S.Pn n - S.Er n) ≤ dimH S.K

@@ -67,3 +67,12 @@ import Okamoto.Perm3
 import Okamoto.Perm4
 import Okamoto.Perm5
 import Okamoto.Perm6
+import Okamoto.Carpet1
+import Okamoto.Carpet2
+import Okamoto.Carpet3
+import Okamoto.Carpet4
+import Okamoto.Carpet5
+import Okamoto.Carpet6
+import Okamoto.Carpet7
+import Okamoto.Carpet8
+import Okamoto.Carpet9
