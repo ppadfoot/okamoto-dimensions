@@ -228,3 +228,11 @@ import Okamoto
 #print axioms Okamoto.Info.AffSys.neighbours
 #print axioms Okamoto.Info.AffSys.pred_event
 #print axioms Okamoto.Info.AffSys.tail_lower
+#print axioms Okamoto.Info.exact_of_seq
+#print axioms Okamoto.Info.AffSys.nu_exact
+#check Okamoto.Info.AffSys.nu_exact
+#print axioms Okamoto.fn_tcode
+#print axioms Okamoto.gmeas_ball_lower
+#print axioms Okamoto.gmeas_ball_upper
+#print axioms Okamoto.graph_measure_exact
+#check Okamoto.graph_measure_exact

@@ -35,3 +35,8 @@ import Okamoto.Meas4
 import Okamoto.Meas5
 import Okamoto.Meas6
 import Okamoto.Meas7
+import Okamoto.MeasG1
+import Okamoto.MeasG2
+import Okamoto.MeasG3
+import Okamoto.MeasG4
+import Okamoto.MeasG5

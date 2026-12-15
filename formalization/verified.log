@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3632 jobs).
+Build completed successfully (3637 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -322,3 +322,22 @@ Okamoto.Growth.growth {a : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) : 1 < dimH (Okamo
 'Okamoto.Info.AffSys.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Info.AffSys.pred_event' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Info.AffSys.tail_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.exact_of_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.nu_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Info.AffSys.nu_exact.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Okamoto.Info.AffSys ι)
+  [MeasurableSpace ι] [MeasurableSingletonClass ι] :
+  ∀ᵐ (x : ℝ) ∂S.nu,
+    Filter.Tendsto (fun r => Real.log (S.nu.real (Metric.closedBall x r)) / Real.log r) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (S.Istar / S.chi))
+'Okamoto.fn_tcode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gmeas_ball_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gmeas_ball_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_measure_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.graph_measure_exact {a : ℝ} {N : ℕ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hN : 1 ≤ N)
+  {P : (Fin N → Okamoto.Digit) → ℝ} (hP : ∀ (ω : Fin N → Okamoto.Digit), 0 ≤ P ω) (h1 : ∑ ω, P ω = 1) :
+  ∀ᵐ (z : ℝ × ℝ) ∂Okamoto.gmeas ha12 ha1 hN hP h1,
+    Filter.Tendsto (fun r => Real.log ((Okamoto.gmeas ha12 ha1 hN hP h1).real (Metric.closedBall z r)) / Real.log r)
+      (nhdsWithin 0 (Set.Ioi 0))
+      (nhds
+        (Okamoto.Ffun N (Okamoto.Info.ent P id) (Okamoto.blockSys ha12 ha1 hN P hP h1).chi
+          (Okamoto.blockSys ha12 ha1 hN P hP h1).Istar))
