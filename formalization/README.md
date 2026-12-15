@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 370 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 384 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 370 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 384 audited declarations.
 
 ## Correspondence with the paper
 
@@ -81,10 +81,12 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | **Theorem 13** (`theorem13`, and `graph_measure_exact` for every `0 < a < 1`, `a ≠ 1/2`): the image of independent `N`-blocks of law `P` under ternary coding and `x ↦ (x, f_a(x))` is exact dimensional, `log μ(B(z,r))/log r → F(P, I_*)` for μ-a.e. `z`. Also the stationary measure `ν` is exact dimensional of dimension `I_*/Y` (`nu_exact`). The proof passes from radii `e^{-nX}` to all radii by monotonicity, uses the cylinder of the first `n` blocks for the lower mass bound, and for the upper bound the `⌊bn⌋`-prefix interval outside the summable event of long runs of the zero block or the block of twos | [VSys](Okamoto/VSys.lean), [MeasG1](Okamoto/MeasG1.lean)–[MeasG5](Okamoto/MeasG5.lean) |
 | **Corollary 14** (`natural_dims`, `h0_eq_log3`, `natural_half`): normalized length on `[0,1]` is the law of the ternary coding of uniform digits (`lebesgue_eq`); for `0 < a < 1`, `a ≠ 1/2`, its images under `f_a` and `x ↦ (x, f_a(x))` are exact dimensional with `d_V = min(1, h_0/Y_0)` and `d_G = 1 + (1 - Y_0/log 3)_+ d_V`; `h_0 = log 3` below `1/2` and above `1/2` when `2a` is not an algebraic integer; at `a = 1/2`, `(d_V, d_G) = (0, 1)` | [Natural1](Okamoto/Natural1.lean)–[Natural3](Okamoto/Natural3.lean) |
 | **Corollary 14, threshold** (`natural_threshold`) and **Theorem 19, in particular** (`growth_natural`): `h_0 > 0` for every `a ≠ 1/2` (`h0_pos`, from two words `0^L`, `2^L` with disjoint images, which add `P(u)log((P(u)+P(v))/P(u)) + P(v)log((P(u)+P(v))/P(v))` of exact-map entropy per block); for `1/2 < a < 1`, `d_G(a) > 1` exactly when `a²(2a-1) > 1/27`, and when `a²(2a-1) ≤ 1/27` every interval graph has Hausdorff dimension above `d_G(a)` | [HZero](Okamoto/HZero.lean) |
+| **Corollary 15**, upper bound for `I_*`: at large depth the joint masses of the first letter and the clamped grid label are uniformly close to those of the coded output, so `I_* ≤ H(p) - X` whenever `X` bounds the limit conditional entropies at every mesh and offset (`Istar_le_grid`); the unnormalized entropy of a column is homogeneous and superadditive, so conditioning on hidden states lowers the conditional entropy (`Φc_mix`); inside each stopping cell the grid cuts out images of consecutive intervals (`cell_grid_iff`), whose letter masses are seven-state mixtures (`letter_mass`), giving `I_* ≤ H - Σ_{v,ℓ} E(p m_ℓ (A_v e_ℓ)_0, q m_ℓ (A_v e_ℓ)_1, p m_ℓ (A_v e_ℓ)_2)` (`glim_Φc_ge`, `gsys_Istar_le`) | [LowU1](Okamoto/LowU1.lean)–[LowU4](Okamoto/LowU4.lean) |
+| **Corollary 15**, computation: rows of the word matrices propagated along the stopping tree and lower logarithm bounds by partial `2 artanh` sums (`logL_sound`, `sumL_sound`, `lower_total`), evaluated by the kernel; at `p = 1/3`, `log 3 - 0.35368839445 ≤ I_* ≤ log 3 - 0.35368730908` (`u_Istar`), so `0.9288099 < d_V(g) < 0.9288114` and `1.2507510 < d_G(g) < 1.2507514` (`natural_golden`); at `p = 53/125` Lemma 5 gives `1.342796 < dim_H G_g` (`golden_lower_measure`, `corollary15`) | [LCert4](Okamoto/LCert4.lean)–[LCert6](Okamoto/LCert6.lean) |
 | **Theorem 16** for `0 < a ≤ 1/2`: a staircase count gives `dim_A G_a = 1`; below `1/2` the function is strictly increasing and every level set is a point, at `1/2` the middle third is a level set of dimension one | [AssouadLow](Okamoto/AssouadLow.lean) |
 | **Corollary 17**: the three-branch multiplicity recursion, `L_n ≤ 20uⁿ`, `m_n(1/2) ≥ u^{n-2}` with `u³ = u² + 2`, so `dim_H f_g^{-1}(1/2) = max_y dim_H f_g^{-1}(y) = log u/log 3` and `dim_A G_g = 1 + log u/log 3` | [GoldA](Okamoto/GoldA.lean) |
 
-The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates `1.34257 < dim_H G_g < 1.3487 < 1.3520 < D_B(g)` of Theorem 10 are kernel-checked.
+The declarations `Okamoto.okamoto_dimension`, `Okamoto.golden_exception` and `Okamoto.assouad_slices` are the main results. They use Mathlib's `dimH`. At the golden parameter the formal result establishes a strict gap. The numerical estimates `1.34257 < dim_H G_g < 1.3487 < 1.3520 < D_B(g)` of Theorem 10 (`theorem10`) and the enclosures of Corollary 15 (`corollary15`) are kernel-checked.
 
 ## Proof strategy and scope
 
@@ -92,4 +94,4 @@ The Lean proof specializes to the Okamoto system. For the upper bound it constru
 
 For Theorem 16 the Assouad dimension is defined by covering numbers with closed squares, as in the paper. The upper bound covers a ball by at most four columns and uses the multiplicity bound `L_n`; the lower bound counts squares over the `L_n` descendants of an all-left column. A slice of largest dimension is obtained from record lengths of `L_n e^{-sn}` and a limit height, using the mass distribution principle with finite samples.
 
-The entropy-rate theorem (Theorem 4) is proved in full for an arbitrary affine system with positive probabilities. The formalization of the remaining result (the enclosures of Corollary 15) is in progress; these are currently checked by the exact integer interval programs in [checks](../checks/).
+The entropy-rate theorem (Theorem 4) is proved in full for an arbitrary affine system with positive probabilities. All numbered results of the paper are formalized; the integer interval programs in [checks](../checks/) remain as independent cross-checks of the kernel computations.

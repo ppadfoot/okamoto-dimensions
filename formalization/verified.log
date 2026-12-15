@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3707 jobs).
+Build completed successfully (3714 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -640,3 +640,24 @@ Okamoto.Golden.Cert.golden_upper_bounds :
 'Okamoto.Golden.LCert.golden_Istar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Golden.LCert.golden_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.Golden.LCert.golden_lower_bound : 1.34257 < Okamoto.hdim Okamoto.Golden.Cert.gg
+'Okamoto.Info.AffSys.Istar_le_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.Φc_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.letter_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.cell_grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.glim_Φc_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gsys_Istar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.logL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.sumL_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.lower_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.u_Istar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.natural_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.golden_lower_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.theorem10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.corollary15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Golden.LCert.theorem10 :
+  1.34257 < Okamoto.hdim Okamoto.Golden.Cert.gg ∧
+    Okamoto.hdim Okamoto.Golden.Cert.gg < 1.3487 ∧ 1.3487 < 1.3520 ∧ 1.3520 < Okamoto.boxD Okamoto.Golden.Cert.gg
+Okamoto.Golden.LCert.corollary15 :
+  (∃ d, Okamoto.ExactDim (Okamoto.dVmeas Okamoto.Golden.Cert.gg) d ∧ 0.9288099 < d ∧ d < 0.9288114) ∧
+    (∃ d, Okamoto.ExactDim (Okamoto.dGmeas Okamoto.Golden.Cert.gg) d ∧ 1.2507510 < d ∧ d < 1.2507514) ∧
+      1.342796 < Okamoto.hdim Okamoto.Golden.Cert.gg ∧ Okamoto.hdim Okamoto.Golden.Cert.gg < 1.3487

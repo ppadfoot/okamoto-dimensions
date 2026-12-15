@@ -77,7 +77,7 @@ theorem Istar_ge_cells {κ : Type*} [Fintype κ] [DecidableEq κ] (hna : ∀ x, 
         (i, n) - S.tlim cell i n| < δ := by
       intro i n
       have hmc := S.mass_close m (fun _ y => cell (((⌊(y + b) / s⌋ : ℤ) : ℝ) * s - b))
-        (fun _ z => cell z) (fun _ n => hcm n) Br (s + S.rmax ^ m) (fun i y z hyz hne => by
+        (fun _ z => cell z) (fun _ n => hcm n) Br (s + S.rmax ^ m) (fun i y z _ hyz hne => by
           obtain ⟨e, he, hle⟩ := hBr _ _ hne
           refine ⟨e, he, hle.trans ?_⟩
           calc |((⌊(y + b) / s⌋ : ℤ) : ℝ) * s - b - z|

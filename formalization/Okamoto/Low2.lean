@@ -70,7 +70,8 @@ lemma ofFn_win (m : ℕ) (ω : ℕ → ι) : List.ofFn (win m 0 ω) = pre ω m :
 /-- **Coupling of the joint masses.** -/
 theorem mass_close {κ : Type*} [DecidableEq κ] (m : ℕ) (la lb : ι → ℝ → κ)
     (hlb : ∀ i n, MeasurableSet {y | lb i y = n}) (Bs : Finset ℝ) (R : ℝ)
-    (hcl : ∀ i y z, |y - z| ≤ S.rmax ^ m → la i y ≠ lb i z → ∃ e ∈ Bs, |z - e| ≤ R)
+    (hcl : ∀ i y z, z ∈ Icc (0:ℝ) 1 → |y - z| ≤ S.rmax ^ m → la i y ≠ lb i z →
+      ∃ e ∈ Bs, |z - e| ≤ R)
     (i : ι) (n : κ) :
     |mass (prodW S.p (iidP S.p m))
         (pr (fun q => q.1) fun q => la q.1 (S.u q.1 + S.l q.1 * S.Tvar m q.2)) (i, n) -
@@ -104,8 +105,8 @@ theorem mass_close {κ : Type*} [DecidableEq κ] (m : ℕ) (la lb : ι → ℝ �
             mul_le_mul (S.l_lt i).le (S.dist_Tout ω m) (abs_nonneg _) zero_le_one
         _ = S.rmax ^ m := one_mul _
     simp only [mem_iUnion, mem_preimage, mem_ofPred_eq, exists_prop]
-  · exact hcl i _ _ hd (by rw [h1]; exact fun h => h2 h.symm)
-  · exact hcl i _ _ hd (by rw [h1]; exact fun h => h2 h)
+  · exact hcl i _ _ (S.maps i _ (S.Tout_mem ω)) hd (by rw [h1]; exact fun h => h2 h.symm)
+  · exact hcl i _ _ (S.maps i _ (S.Tout_mem ω)) hd (by rw [h1]; exact fun h => h2 h)
 
 /-- The coded output has uniformly small mass near any point, at every letter. -/
 theorem nu_affine_small (hna : ∀ x, S.nu {x} = 0) {ε : ℝ} (hε : 0 < ε) :

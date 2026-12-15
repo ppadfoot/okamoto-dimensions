@@ -428,3 +428,19 @@ import Okamoto
 #print axioms Okamoto.Golden.LCert.golden_Istar
 #print axioms Okamoto.Golden.LCert.golden_lower_bound
 #check Okamoto.Golden.LCert.golden_lower_bound
+#print axioms Okamoto.Info.AffSys.Istar_le_grid
+#print axioms Okamoto.Info.Φc_mix
+#print axioms Okamoto.letter_mass
+#print axioms Okamoto.cell_grid_iff
+#print axioms Okamoto.glim_Φc_ge
+#print axioms Okamoto.gsys_Istar_le
+#print axioms Okamoto.Golden.LCert.logL_sound
+#print axioms Okamoto.Golden.LCert.sumL_sound
+#print axioms Okamoto.Golden.LCert.lower_total
+#print axioms Okamoto.Golden.LCert.u_Istar
+#print axioms Okamoto.Golden.LCert.natural_golden
+#print axioms Okamoto.Golden.LCert.golden_lower_measure
+#print axioms Okamoto.Golden.LCert.theorem10
+#print axioms Okamoto.Golden.LCert.corollary15
+#check Okamoto.Golden.LCert.theorem10
+#check Okamoto.Golden.LCert.corollary15
