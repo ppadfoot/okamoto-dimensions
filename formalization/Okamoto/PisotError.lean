@@ -18,7 +18,7 @@ open Real Finset Filter Info NumberField NumberField.InfinitePlace
 open scoped Topology ComplexConjugate Classical
 
 /-- Points with gaps `≥ δ` in an interval of length `L` number at most `L/δ + 1`. -/
-lemma card_spaced' {T : Finset ℝ} {A L δ : ℝ} (hδ : 0 < δ) (hL : 0 ≤ L)
+lemma card_spaced_le {T : Finset ℝ} {A L δ : ℝ} (hδ : 0 < δ) (hL : 0 ≤ L)
     (hT : ∀ t ∈ T, A ≤ t ∧ t ≤ A + L) (hsp : ∀ t ∈ T, ∀ t' ∈ T, t ≠ t' → δ ≤ |t - t'|) :
     (T.card : ℝ) ≤ L / δ + 1 := by
   have h := Finset.card_le_card_of_injOn (fun t => ⌊(t - A) / δ⌋₊) (s := T)
@@ -354,7 +354,7 @@ theorem pisot_count {N : ℕ} {s : ℝ} (hs : 0 < s) (hsN : s ≤ 1 / b^(v*N)) (
   have hsl : s ≤ 1 / b^l := hsN.trans (one_div_le_one_div_of_le hbl
     (pow_le_pow_right₀ hb.le hlv))
   set A := (c:ℝ) * s - b' - max lam 0
-  have hcard := card_spaced' (T := G.image (fun e => e.2)) (A := A) (L := |lam| + s)
+  have hcard := card_spaced_le (T := G.image (fun e => e.2)) (A := A) (L := |lam| + s)
     (δ := ΔP ι β u / b^l) (by positivity) (by positivity) ?_ ?_
   · calc ((G.image (fun e => e.2)).card : ℝ) ≤ (|lam| + s) / (ΔP ι β u / b^l) + 1 := hcard
       _ ≤ (2 / b^l) / (ΔP ι β u / b^l) + 1 := by

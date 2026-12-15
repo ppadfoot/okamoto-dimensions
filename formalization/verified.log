@@ -255,7 +255,7 @@ Okamoto.split_error.{u_1} {K : Type u_1} [Field K] [NumberField K] {α : K} {a :
     Okamoto.UN a N - Okamoto.hdim a ≤
       (Real.log ((1 + 4 * T) ^ Module.finrank ℚ K) + (↑(Module.finrank ℚ K) + 1) * Real.log (2 * (↑N + 1))) /
         (↑N * Real.log (1 / a))
-'Okamoto.card_spaced'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.card_spaced_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.int_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.sP_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.pisot_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
