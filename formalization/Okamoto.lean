@@ -48,3 +48,7 @@ import Okamoto.HZero
 import Okamoto.Range1
 import Okamoto.Range2
 import Okamoto.Range3
+import Okamoto.Cont1
+import Okamoto.Cont2
+import Okamoto.Range4
+import Okamoto.Range5

@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3646 jobs).
+Build completed successfully (3650 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -398,3 +398,21 @@ Okamoto.minima_attained {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG
         K ⊆ Set.Icc 0 1 ∧
           0 < MeasureTheory.volume K ∧
             dimH (Okamoto.Gs a K) = ENNReal.ofReal dG ∧ dimH (Okamoto.fn a '' K) = ENNReal.ofReal dV
+'Okamoto.Info.AffSys.continuous_Istar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_famF_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimH_cantorSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.image_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.image_range {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) (e : ENNReal) :
+  ((∃ E, MeasurableSet E ∧ E ⊆ Set.Icc 0 1 ∧ 0 < MeasureTheory.volume E ∧ dimH (Okamoto.fn a '' E) = e) ↔
+      e ∈ Set.Icc (ENNReal.ofReal dV) 1) ∧
+    (e ∈ Set.Icc (ENNReal.ofReal dV) 1 →
+      ∃ E, IsCompact E ∧ E ⊆ Set.Icc 0 1 ∧ 0 < MeasureTheory.volume E ∧ dimH (Okamoto.fn a '' E) = e)
+'Okamoto.graph_range_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.graph_range_full {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) (e : ENNReal) :
+  ((∃ E, MeasurableSet E ∧ E ⊆ Set.Icc 0 1 ∧ 0 < MeasureTheory.volume E ∧ dimH (Okamoto.Gs a E) = e) ↔
+      e ∈ Set.Icc (ENNReal.ofReal dG) (dimH (Okamoto.graph a))) ∧
+    (e ∈ Set.Icc (ENNReal.ofReal dG) (dimH (Okamoto.graph a)) →
+      ∃ E, IsCompact E ∧ E ⊆ Set.Icc 0 1 ∧ 0 < MeasureTheory.volume E ∧ dimH (Okamoto.Gs a E) = e)

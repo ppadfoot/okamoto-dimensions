@@ -262,3 +262,11 @@ import Okamoto
 #check Okamoto.dimH_ge_natural
 #print axioms Okamoto.minima_attained
 #check Okamoto.minima_attained
+#print axioms Okamoto.Info.AffSys.continuous_Istar
+#print axioms Okamoto.exists_famF_eq
+#print axioms Okamoto.graph_range
+#print axioms Okamoto.dimH_cantorSet
+#print axioms Okamoto.image_range
+#check Okamoto.image_range
+#print axioms Okamoto.graph_range_full
+#check Okamoto.graph_range_full
