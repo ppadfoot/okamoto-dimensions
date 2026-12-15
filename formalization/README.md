@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 211 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 215 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 211 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 215 audited declarations.
 
 ## Correspondence with the paper
 
@@ -62,6 +62,7 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | Theorem 13, lower tail: `liminf -log ν(B(T_{j+1}, e^{-nu}))/n ≥ u I_*/Y` a.s. A prediction rule built from finite-block laws only (no boundary-null assumption) splits cells by the predicted next letter; its cost is compared with the window costs, light cells and heavy neighbours are excluded by Borel–Cantelli, and the strong laws give the rate | [Meas4](Okamoto/Meas4.lean)–[Meas7](Okamoto/Meas7.lean) |
 | **Theorem 13** (`theorem13`, and `graph_measure_exact` for every `0 < a < 1`, `a ≠ 1/2`): the image of independent `N`-blocks of law `P` under ternary coding and `x ↦ (x, f_a(x))` is exact dimensional, `log μ(B(z,r))/log r → F(P, I_*)` for μ-a.e. `z`. Also the stationary measure `ν` is exact dimensional of dimension `I_*/Y` (`nu_exact`). The proof passes from radii `e^{-nX}` to all radii by monotonicity, uses the cylinder of the first `n` blocks for the lower mass bound, and for the upper bound the `⌊bn⌋`-prefix interval outside the summable event of long runs of the zero block or the block of twos | [VSys](Okamoto/VSys.lean), [MeasG1](Okamoto/MeasG1.lean)–[MeasG5](Okamoto/MeasG5.lean) |
 | **Corollary 14** (`natural_dims`, `h0_eq_log3`, `natural_half`): normalized length on `[0,1]` is the law of the ternary coding of uniform digits (`lebesgue_eq`); for `0 < a < 1`, `a ≠ 1/2`, its images under `f_a` and `x ↦ (x, f_a(x))` are exact dimensional with `d_V = min(1, h_0/Y_0)` and `d_G = 1 + (1 - Y_0/log 3)_+ d_V`; `h_0 = log 3` below `1/2` and above `1/2` when `2a` is not an algebraic integer; at `a = 1/2`, `(d_V, d_G) = (0, 1)` | [Natural1](Okamoto/Natural1.lean)–[Natural3](Okamoto/Natural3.lean) |
+| **Corollary 14, threshold** (`natural_threshold`) and **Theorem 19, in particular** (`growth_natural`): `h_0 > 0` for every `a ≠ 1/2` (`h0_pos`, from two words `0^L`, `2^L` with disjoint images, which add `P(u)log((P(u)+P(v))/P(u)) + P(v)log((P(u)+P(v))/P(v))` of exact-map entropy per block); for `1/2 < a < 1`, `d_G(a) > 1` exactly when `a²(2a-1) > 1/27`, and when `a²(2a-1) ≤ 1/27` every interval graph has Hausdorff dimension above `d_G(a)` | [HZero](Okamoto/HZero.lean) |
 | **Theorem 16** for `0 < a ≤ 1/2`: a staircase count gives `dim_A G_a = 1`; below `1/2` the function is strictly increasing and every level set is a point, at `1/2` the middle third is a level set of dimension one | [AssouadLow](Okamoto/AssouadLow.lean) |
 | **Corollary 17**: the three-branch multiplicity recursion, `L_n ≤ 20uⁿ`, `m_n(1/2) ≥ u^{n-2}` with `u³ = u² + 2`, so `dim_H f_g^{-1}(1/2) = max_y dim_H f_g^{-1}(y) = log u/log 3` and `dim_A G_g = 1 + log u/log 3` | [GoldA](Okamoto/GoldA.lean) |
 

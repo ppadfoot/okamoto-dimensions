@@ -246,3 +246,9 @@ import Okamoto
 #check Okamoto.h0_eq_log3
 #print axioms Okamoto.natural_half
 #check Okamoto.natural_half
+#print axioms Okamoto.Info.AffSys.hrate_pos
+#print axioms Okamoto.h0_pos
+#print axioms Okamoto.natural_threshold
+#check Okamoto.natural_threshold
+#print axioms Okamoto.growth_natural
+#check Okamoto.growth_natural

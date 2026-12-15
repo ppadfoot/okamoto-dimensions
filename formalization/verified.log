@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3641 jobs).
+Build completed successfully (3642 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -363,3 +363,12 @@ Okamoto.h0_eq_log3 {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1 / 2)
   (hcase : a < 1 / 2 ∨ 1 / 2 < a ∧ ¬IsIntegral ℤ (2 * a)) : Okamoto.h0 ha0 ha1 hh = Real.log 3
 'Okamoto.natural_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.natural_half : Okamoto.ExactDim (Okamoto.dVmeas (1 / 2)) 0 ∧ Okamoto.ExactDim (Okamoto.dGmeas (1 / 2)) 1
+'Okamoto.Info.AffSys.hrate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.h0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.natural_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.natural_threshold {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {d : ℝ}
+  (hd : Okamoto.ExactDim (Okamoto.dGmeas a) d) : 1 < d ↔ 1 / 27 < a ^ 2 * (2 * a - 1)
+'Okamoto.growth_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.growth_natural {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hthr : a ^ 2 * (2 * a - 1) ≤ 1 / 27) {d : ℝ}
+  (hd : Okamoto.ExactDim (Okamoto.dGmeas a) d) {c e : ℝ} (hce : c < e) {J : Set ℝ} (hJ1 : Set.Icc c e ⊆ J)
+  (hJ2 : J ⊆ Okamoto.I) : ENNReal.ofReal d < dimH (Okamoto.Gs a J)
