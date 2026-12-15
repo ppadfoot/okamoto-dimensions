@@ -78,3 +78,9 @@ import Okamoto.Carpet8
 import Okamoto.Carpet9
 import Okamoto.Carpet10
 import Okamoto.Carpet11
+import Okamoto.Carpet12
+import Okamoto.Carpet13
+import Okamoto.Carpet14
+import Okamoto.Carpet15
+import Okamoto.Carpet16
+import Okamoto.Carpet17

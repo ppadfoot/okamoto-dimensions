@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3676 jobs).
+Build completed successfully (3682 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -551,3 +551,28 @@ Okamoto.Carpet.PSys.Pn_sub_Er_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq
 'Okamoto.Carpet.PSys.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.Carpet.PSys.persist.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Okamoto.Carpet.PSys ι)
   {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ (N : ℕ) in Filter.atTop, S.Pn n - S.Er n - ε ≤ S.Pn N
+'Okamoto.Carpet.PSys.fine_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.rows_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.type_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.bad_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.bad_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.bad_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.fastX_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.key_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.chain_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.dimH_le_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Carpet.PSys.dimH_le_of_eventually.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+  (S : Okamoto.Carpet.PSys ι) {s γ : ℝ} (hs : 0 < s) (hγ : 0 < γ)
+  (hP : ∀ᶠ (n : ℕ) in Filter.atTop, S.Pn n ≤ s - 2 * γ) : dimH S.K ≤ ENNReal.ofReal s
+'Okamoto.Carpet.PSys.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Carpet.PSys.theorem2.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Okamoto.Carpet.PSys ι) :
+  Filter.Tendsto S.Pn Filter.atTop (nhds (dimH S.K).toReal) ∧
+    (∃ C, ∀ (n : ℕ), 1 ≤ n → S.Pn n ≤ (dimH S.K).toReal + C * Real.log (↑n + 1) / ↑n) ∧
+      ∀ ε > 0,
+        ∃ B L,
+          ∃ (x : NeZero B) (x_1 : NeZero L),
+            ∃ T ws,
+              (∀ (v : Fin B × Fin L), T.F v = S.wmap (ws v)) ∧
+                T.K ⊆ S.K ∧ ∀ (E : Set Okamoto.Plane), T.mu E ≠ 0 → ENNReal.ofReal ((dimH S.K).toReal - ε) ≤ dimH E

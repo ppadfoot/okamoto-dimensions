@@ -356,3 +356,18 @@ import Okamoto
 #print axioms Okamoto.Carpet.PSys.Pn_concat
 #print axioms Okamoto.Carpet.PSys.persist
 #check Okamoto.Carpet.PSys.persist
+#print axioms Okamoto.Carpet.PSys.fine_markov
+#print axioms Okamoto.Carpet.PSys.rows_mult
+#print axioms Okamoto.Carpet.PSys.type_mass
+#print axioms Okamoto.Carpet.PSys.bad_fine
+#print axioms Okamoto.Carpet.PSys.bad_coarse
+#print axioms Okamoto.Carpet.PSys.bad_axis
+#print axioms Okamoto.Carpet.PSys.exists_good
+#print axioms Okamoto.Carpet.PSys.fastX_succ
+#print axioms Okamoto.Carpet.PSys.key_step
+#print axioms Okamoto.Carpet.PSys.step
+#print axioms Okamoto.Carpet.PSys.chain_false
+#print axioms Okamoto.Carpet.PSys.dimH_le_of_eventually
+#check Okamoto.Carpet.PSys.dimH_le_of_eventually
+#print axioms Okamoto.Carpet.PSys.theorem2
+#check Okamoto.Carpet.PSys.theorem2
