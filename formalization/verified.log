@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3650 jobs).
+Build completed successfully (3653 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -416,3 +416,13 @@ Okamoto.graph_range_full {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hd
       e ∈ Set.Icc (ENNReal.ofReal dG) (dimH (Okamoto.graph a))) ∧
     (e ∈ Set.Icc (ENNReal.ofReal dG) (dimH (Okamoto.graph a)) →
       ∃ E, IsCompact E ∧ E ⊆ Set.Icc 0 1 ∧ 0 < MeasureTheory.volume E ∧ dimH (Okamoto.Gs a E) = e)
+'Okamoto.dimH_Gb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.dimH_Gb {b : ℝ → ℝ} {K : NNReal} (hb : LipschitzWith K b) (a : ℝ) (E : Set ℝ) :
+  dimH (Okamoto.Gb a b E) = dimH (Okamoto.Gs a E)
+'Okamoto.exactDim_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_null_dim_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.null_set_dG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.null_set_dG {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) :
+  ∃ F,
+    IsCompact F ∧ F ⊆ Set.Icc 0 1 ∧ MeasureTheory.volume F = 0 ∧ dimH F = 1 ∧ dimH (Okamoto.Gs a F) = ENNReal.ofReal dG

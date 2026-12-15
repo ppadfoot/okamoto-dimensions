@@ -270,3 +270,9 @@ import Okamoto
 #check Okamoto.image_range
 #print axioms Okamoto.graph_range_full
 #check Okamoto.graph_range_full
+#print axioms Okamoto.dimH_Gb
+#check Okamoto.dimH_Gb
+#print axioms Okamoto.exactDim_shear
+#print axioms Okamoto.exists_null_dim_one
+#print axioms Okamoto.null_set_dG
+#check Okamoto.null_set_dG

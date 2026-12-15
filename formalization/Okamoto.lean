@@ -52,3 +52,6 @@ import Okamoto.Cont1
 import Okamoto.Cont2
 import Okamoto.Range4
 import Okamoto.Range5
+import Okamoto.Range6
+import Okamoto.Range7
+import Okamoto.Range8
