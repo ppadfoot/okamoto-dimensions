@@ -43,11 +43,12 @@ lemma chi_eq_Yb (ha12 : 1/2 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N)
     (blockSys ha12 ha1 hN P hP h1).chi = Yb a P := by
   rw [chi_blockSys]; rfl
 
-/-- **Error reduction**: a uniform bound `H_e - I_* ≤ E` gives
+/-- **Error reduction**: a uniform bound `min(H_e, Y) - I_* ≤ E` gives
 `0 ≤ U_N - dim_H G_a ≤ E / (N log (1/a))`. -/
 theorem UN_error (ha12 : 1/2 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N) {E : ℝ} (hE : 0 ≤ E)
     (h : ∀ (P : (Fin N → Digit) → ℝ) (hP : ∀ ω, 0 ≤ P ω) (h1 : ∑ ω, P ω = 1),
-      ent P (emap a) - E ≤ (blockSys ha12 ha1 hN P hP h1).Istar) :
+      min (ent P (emap a)) (blockSys ha12 ha1 hN P hP h1).chi - E ≤
+        (blockSys ha12 ha1 hN P hP h1).Istar) :
     0 ≤ UN a N - hdim a ∧ UN a N - hdim a ≤ E / (N * log (1/a)) := by
   obtain ⟨P, hPs, hmax, hup⟩ := lemma5_upper ha12 ha1 hN
   have hUN : UN a N = max 1 (FP a N P) := by
@@ -68,6 +69,7 @@ theorem UN_error (ha12 : 1/2 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N) {E : �
   have hlow := (lemma5_lower ha12 ha1 hN hPs.1 hPs.2).2
   rw [chi_eq_Yb] at hlow
   have hI := h P hPs.1 hPs.2
+  rw [chi_eq_Yb] at hI
   set I := (blockSys ha12 ha1 hN P hPs.1 hPs.2).Istar
   have hY := (Yb_bounds ha12 ha1 hPs).1
   have hY0 : 0 < Yb a P := hNl.trans_le hY
@@ -79,7 +81,8 @@ theorem UN_error (ha12 : 1/2 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N) {E : �
   have hc0 : 0 ≤ c := le_max_left _ _
   have hcY : c ≤ 1 / Y := max_le (by positivity) (by have := one_div_pos.mpr hX0; linarith)
   have hmin : min (ent P (emap a)) Y - min I Y ≤ E := by
-    have h2 : min (ent P (emap a)) Y ≤ min (I + E) Y := min_le_min_right _ (by linarith)
+    have h2 : min (ent P (emap a)) Y ≤ min (I + E) Y :=
+      le_min (by linarith) (min_le_right _ _)
     have h3 : min (I + E) Y ≤ min I Y + E := by
       rcases le_total I Y with h | h
       · rw [min_eq_left h]; exact min_le_left _ _
@@ -427,6 +430,7 @@ theorem gold_error {N : ℕ} (hN : 1 ≤ N) :
   have hfr := frate_ge_emap ha12 ha1 hN hP h1 hs hK
     (fun b c => gold_count hg he hs le_rfl b c)
   have := (blockSys ha12 ha1 hN P hP h1).frate_le_Istar hs
+  have hm := min_le_left (ent P (emap g)) (blockSys ha12 ha1 hN P hP h1).chi
   push_cast at hfr
   linarith
 

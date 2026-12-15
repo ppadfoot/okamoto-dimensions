@@ -173,3 +173,13 @@ import Okamoto
 #print axioms Okamoto.gold_count
 #print axioms Okamoto.gold_error
 #check Okamoto.gold_error
+#print axioms Okamoto.card_le_of_places_le
+#print axioms Okamoto.one_le_abs_norm
+#print axioms Okamoto.Info.AffSys.hS_add_le
+#print axioms Okamoto.Info.AffSys.tendsto_hS
+#print axioms Okamoto.Info.AffSys.hS_double
+#print axioms Okamoto.Info.AffSys.hrate_ge_of_double
+#print axioms Okamoto.pair_count
+#print axioms Okamoto.hrate_split
+#print axioms Okamoto.split_error
+#check Okamoto.split_error

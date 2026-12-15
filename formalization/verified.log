@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (2890 jobs).
+Build completed successfully (3405 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -238,3 +238,20 @@ Okamoto.hdim_isLUB {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) :
 Okamoto.gold_error {g : ℝ} (hg : 0 < g) (he : g ^ 2 + g = 1) {N : ℕ} (hN : 1 ≤ N) :
   0 ≤ Okamoto.UN g N - Okamoto.hdim g ∧
     Okamoto.UN g N - Okamoto.hdim g ≤ Real.log (9 * (↑N + 1)) / (↑N * Real.log (1 / g))
+'Okamoto.card_le_of_places_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.one_le_abs_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.hS_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tendsto_hS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.hS_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.hrate_ge_of_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.hrate_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.split_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.split_error.{u_1} {K : Type u_1} [Field K] [NumberField K] {α : K} {a : ℝ} (ι : K →+* ℝ) (hια : ι α = a)
+  (hint : IsIntegral ℤ α) {T : ℝ} (hT0 : 0 ≤ T) (hT : ∀ (σ : K →+* ℂ), ‖σ α‖ ≤ T ∧ ‖σ (1 - α)‖ ≤ T)
+  (hemb : ∀ (σ : K →+* ℂ), ‖σ α‖ ≤ 1 ∧ ‖σ (1 - 2 * α)‖ ≤ 1 ∨ 1 ≤ ‖σ α‖ ∧ 1 ≤ ‖σ (1 - 2 * α)‖) (ha12 : 1 / 2 < a)
+  (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N) :
+  0 ≤ Okamoto.UN a N - Okamoto.hdim a ∧
+    Okamoto.UN a N - Okamoto.hdim a ≤
+      (Real.log ((1 + 4 * T) ^ Module.finrank ℚ K) + (↑(Module.finrank ℚ K) + 1) * Real.log (2 * (↑N + 1))) /
+        (↑N * Real.log (1 / a))

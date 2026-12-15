@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 151 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 160 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 151 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 160 audited declarations.
 
 ## Correspondence with the paper
 
@@ -52,6 +52,7 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | **Corollary 8**, packing dimension: upper box dimension by closed squares, packing dimension by countable covers; closures keep covering numbers, Baire's theorem gives a ternary copy in one closure, and `dim_P G_a = \overline{dim}_B G_a = D_B(a)` (one for `a ≤ 1/2`) | [Packing](Okamoto/Packing.lean) |
 | (supremum): `dim_H G_a = sup_{N,P} F(P, I_*)`; the uniform law on a selection has `f(R) ≥ log|S| - log(6L)`, and `I_*` may be replaced by the exact-map entropy rate | [Supremum](Okamoto/Supremum.lean) |
 | **Theorem 10**, error bound: `H_e - I_* ≤ E` gives `0 ≤ U_N - dim_H G_a ≤ E/(N log(1/a))`; at the golden parameter translations lie in `ℤ[g]`, conjugates are bounded by `β^{ℓ+3}`, the norm `x² - xy - y²` separates them, a cell sees at most `9(N+1)` exact maps, and `0 ≤ U_N - dim_H G_g ≤ log(9(N+1))/(Nλ)` | [GoldError](Okamoto/GoldError.lean) |
+| **Theorem 12**: counting algebraic integers with bounded conjugates by volume in the mixed embedding, `(2R+1)^d`; at most `(L+1)(1+4LT)^d` pairs of exact maps compose to a given map; doubling the exact entropy gives `H_e - h ≤ log(1+4T)^d + (d+1) log(2(N+1))`, hence the two-sided error. Stated for `a = ι α` with `α` integral in any number field `K` of degree `d` (for `K = ℚ(a)` this is the paper's statement) | [NumCount](Okamoto/NumCount.lean), [SplitRate](Okamoto/SplitRate.lean), [Split](Okamoto/Split.lean) |
 | **Theorem 16** for `0 < a ≤ 1/2`: a staircase count gives `dim_A G_a = 1`; below `1/2` the function is strictly increasing and every level set is a point, at `1/2` the middle third is a level set of dimension one | [AssouadLow](Okamoto/AssouadLow.lean) |
 | **Corollary 17**: the three-branch multiplicity recursion, `L_n ≤ 20uⁿ`, `m_n(1/2) ≥ u^{n-2}` with `u³ = u² + 2`, so `dim_H f_g^{-1}(1/2) = max_y dim_H f_g^{-1}(y) = log u/log 3` and `dim_A G_g = 1 + log u/log 3` | [GoldA](Okamoto/GoldA.lean) |
 
