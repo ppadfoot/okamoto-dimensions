@@ -55,3 +55,9 @@ import Okamoto.Range5
 import Okamoto.Range6
 import Okamoto.Range7
 import Okamoto.Range8
+import Okamoto.BoxR1
+import Okamoto.BoxR2
+import Okamoto.BoxR3
+import Okamoto.BoxR4
+import Okamoto.BoxR5
+import Okamoto.BoxR6

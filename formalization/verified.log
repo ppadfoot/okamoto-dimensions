@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3653 jobs).
+Build completed successfully (3659 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -426,3 +426,72 @@ Okamoto.null_set_dG {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : O
   (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) :
   ∃ F,
     IsCompact F ∧ F ⊆ Set.Icc 0 1 ∧ MeasureTheory.volume F = 0 ∧ dimH F = 1 ∧ dimH (Okamoto.Gs a F) = ENNReal.ofReal dG
+'Okamoto.lbox_le_ubox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimH_le_lbox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ubox_le_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.le_lbox_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.lbox_le_of_frequently' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ubox_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.heavy_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ubox_le_of_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_heavy_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_K_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.exists_K_box {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) :
+  ∃ K,
+    IsCompact K ∧
+      K ⊆ Set.Icc 0 1 ∧
+        0 < MeasureTheory.volume K ∧
+          dimH (Okamoto.Gs a K) = ENNReal.ofReal dG ∧
+            Okamoto.ubox (Okamoto.Gs a K) ≤ ENNReal.ofReal dG ∧
+              dimH (Okamoto.fn a '' K) = ENNReal.ofReal dV ∧ Okamoto.ubox1 (Okamoto.fn a '' K) ≤ ENNReal.ofReal dV
+'Okamoto.exists_piece_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_cantor_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_max_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.sepU_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.lbox_sepU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.le_ubox_sepW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.sepW_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.family_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.rects_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.col_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.col_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.stack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.graph_sss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.boxrange_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.boxrange_graph {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) (s t u : ENNReal) :
+  ((∃ E,
+        MeasurableSet E ∧
+          E ⊆ Set.Icc 0 1 ∧
+            0 < MeasureTheory.volume E ∧
+              dimH (Okamoto.Gs a E) = s ∧ Okamoto.lbox (Okamoto.Gs a E) = t ∧ Okamoto.ubox (Okamoto.Gs a E) = u) ↔
+      ENNReal.ofReal dG ≤ s ∧ s ≤ dimH (Okamoto.graph a) ∧ s ≤ t ∧ t ≤ u ∧ u ≤ ENNReal.ofReal (Okamoto.fullBox a)) ∧
+    (ENNReal.ofReal dG ≤ s ∧ s ≤ dimH (Okamoto.graph a) ∧ s ≤ t ∧ t ≤ u ∧ u ≤ ENNReal.ofReal (Okamoto.fullBox a) →
+      ∃ E,
+        IsCompact E ∧
+          E ⊆ Set.Icc 0 1 ∧
+            0 < MeasureTheory.volume E ∧
+              dimH (Okamoto.Gs a E) = s ∧ Okamoto.lbox (Okamoto.Gs a E) = t ∧ Okamoto.ubox (Okamoto.Gs a E) = u)
+'Okamoto.height_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.height_sss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.boxrange_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.boxrange_height {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) (s t u : ENNReal) :
+  ((∃ E,
+        MeasurableSet E ∧
+          E ⊆ Set.Icc 0 1 ∧
+            0 < MeasureTheory.volume E ∧
+              dimH (Okamoto.fn a '' E) = s ∧
+                Okamoto.lbox1 (Okamoto.fn a '' E) = t ∧ Okamoto.ubox1 (Okamoto.fn a '' E) = u) ↔
+      ENNReal.ofReal dV ≤ s ∧ s ≤ t ∧ t ≤ u ∧ u ≤ 1) ∧
+    (ENNReal.ofReal dV ≤ s ∧ s ≤ t ∧ t ≤ u ∧ u ≤ 1 →
+      ∃ E,
+        IsCompact E ∧
+          E ⊆ Set.Icc 0 1 ∧
+            0 < MeasureTheory.volume E ∧
+              dimH (Okamoto.fn a '' E) = s ∧
+                Okamoto.lbox1 (Okamoto.fn a '' E) = t ∧ Okamoto.ubox1 (Okamoto.fn a '' E) = u)

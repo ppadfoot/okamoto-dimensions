@@ -276,3 +276,36 @@ import Okamoto
 #print axioms Okamoto.exists_null_dim_one
 #print axioms Okamoto.null_set_dG
 #check Okamoto.null_set_dG
+#print axioms Okamoto.lbox_le_ubox
+#print axioms Okamoto.dimH_le_lbox
+#print axioms Okamoto.ubox_le_of_bound
+#print axioms Okamoto.le_lbox_of_bound
+#print axioms Okamoto.lbox_le_of_frequently
+#print axioms Okamoto.ubox_union_le
+#print axioms Okamoto.heavy_good
+#print axioms Okamoto.ubox_le_of_heavy
+#print axioms Okamoto.exists_heavy_piece
+#print axioms Okamoto.exists_K_box
+#check Okamoto.exists_K_box
+#print axioms Okamoto.exists_piece_box
+#print axioms Okamoto.exists_cantor_box
+#print axioms Okamoto.exists_max_sep
+#print axioms Okamoto.sepU_upper
+#print axioms Okamoto.lbox_sepU
+#print axioms Okamoto.le_ubox_sepW
+#print axioms Okamoto.sepW_small
+#print axioms Okamoto.exists_sparse
+#print axioms Okamoto.assemble
+#print axioms Okamoto.family_pack
+#print axioms Okamoto.rects_lower
+#print axioms Okamoto.col_upper
+#print axioms Okamoto.col_lower
+#print axioms Okamoto.graph_family
+#print axioms Okamoto.stack_bound
+#print axioms Okamoto.graph_sss
+#print axioms Okamoto.boxrange_graph
+#check Okamoto.boxrange_graph
+#print axioms Okamoto.height_family
+#print axioms Okamoto.height_sss
+#print axioms Okamoto.boxrange_height
+#check Okamoto.boxrange_height
