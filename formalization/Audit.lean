@@ -212,3 +212,10 @@ import Okamoto
 #print axioms Okamoto.assouadDim_Gs
 #print axioms Okamoto.image_Gs
 #check Okamoto.assouadDim_Gs
+#print axioms Okamoto.Growth.Thr.var_iter
+#print axioms Okamoto.Growth.Thr.var_hseq_bdd
+#print axioms Okamoto.Growth.exists_good_interval
+#print axioms Okamoto.Growth.Thr.visits
+#print axioms Okamoto.Growth.Thr.mean_log_count
+#print axioms Okamoto.Growth.growth
+#check Okamoto.Growth.growth

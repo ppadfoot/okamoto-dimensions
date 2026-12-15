@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 185 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 191 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 185 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 191 audited declarations.
 
 ## Correspondence with the paper
 
@@ -57,6 +57,7 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | **Theorem 11**, the family `a_m + ⋯ + a_m^m = 1`: `a_m ∈ (1/2,1)` is unique, `2a_m - 1 = a_m^{m+1}`, the `a_m` decrease strictly to `1/2`; every root `z ≠ 1` of `z^{m+1} - 2z^m + 1` with `|z| ≥ 1` is `β_m = 1/a_m`, so `β_m` is Pisot in `ℚ(β_m)` and the two-sided error holds at every `a_m` | [PisotFamily](Okamoto/PisotFamily.lean) |
 | **Lemma 3** (finite tree): dyadic node weights `min(2^{-ns}, Σ children)` are costs of covers, so the root weights stay bounded below when `s < dim_H K`; distributing the root mass downwards gives finitely supported probabilities on `K` with `μ(B(z,r)) ≤ C r^s` for `2^{-D} ≤ r ≤ 1`, `C` independent of `D` | [TreeLemma](Okamoto/TreeLemma.lean) |
 | **Theorem 18**, intervals: for every interval `J` with `[c,d] ⊆ J ⊆ [0,1]`, `c < d`, the graph over `J` has the Hausdorff, upper box, packing and Assouad dimensions and the box-counting limit of the full graph, and `f_a(J)` is a nondegenerate interval unless `a = 1/2` and `f_a` is constant on `J` (the affine copy `(x,y) ↦ (H_w x, V_w y)` over a ternary subinterval and a Baire argument) | [Ranges](Okamoto/Ranges.lean) |
+| **Theorem 19**: `1 < dim_H G_a` for every `1/2 < a < 1` (a Lasota–Yorke inequality for the random threshold map with a fair coin on a switching window, a uniform variation bound, frequent visits to the window via a positive interval that would otherwise expand forever, linear growth of the mean logarithmic count of outer words, and the weighted AM–GM bound on the row pressure in the counting limit of Theorem 1) | [Growth1](Okamoto/Growth1.lean)–[Growth6](Okamoto/Growth6.lean) |
 | **Theorem 16** for `0 < a ≤ 1/2`: a staircase count gives `dim_A G_a = 1`; below `1/2` the function is strictly increasing and every level set is a point, at `1/2` the middle third is a level set of dimension one | [AssouadLow](Okamoto/AssouadLow.lean) |
 | **Corollary 17**: the three-branch multiplicity recursion, `L_n ≤ 20uⁿ`, `m_n(1/2) ≥ u^{n-2}` with `u³ = u² + 2`, so `dim_H f_g^{-1}(1/2) = max_y dim_H f_g^{-1}(y) = log u/log 3` and `dim_A G_g = 1 + log u/log 3` | [GoldA](Okamoto/GoldA.lean) |
 
