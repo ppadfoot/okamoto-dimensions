@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3697 jobs).
+Build completed successfully (3707 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -623,3 +623,20 @@ Okamoto.discontinuities_infinite :
 'Okamoto.Golden.Cert.golden_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.Golden.Cert.golden_upper_bounds :
   Okamoto.hdim Okamoto.Golden.Cert.gg < 1.3487 ∧ 1.3487 < 1.3520 ∧ 1.3520 < Okamoto.boxD Okamoto.Golden.Cert.gg
+'Okamoto.Info.ent_pr_sub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.ball_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.mass_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.Istar_ge_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.nu_noatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.nu_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.col_wordI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gsys_Istar_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Gcdf_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.cellW_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.gsys_Istar_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.logU_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.sumE_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.golden_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.golden_Istar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.LCert.golden_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Golden.LCert.golden_lower_bound : 1.34257 < Okamoto.hdim Okamoto.Golden.Cert.gg

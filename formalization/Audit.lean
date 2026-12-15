@@ -411,3 +411,20 @@ import Okamoto
 #print axioms Okamoto.Golden.Cert.golden_cert
 #print axioms Okamoto.Golden.Cert.golden_upper_bounds
 #check Okamoto.Golden.Cert.golden_upper_bounds
+#print axioms Okamoto.Info.ent_pr_sub_eq
+#print axioms Okamoto.Info.ball_unif
+#print axioms Okamoto.Info.AffSys.mass_close
+#print axioms Okamoto.Info.AffSys.Istar_ge_cells
+#print axioms Okamoto.Info.AffSys.nu_noatom
+#print axioms Okamoto.Info.AffSys.nu_reflect
+#print axioms Okamoto.Golden.col_wordI
+#print axioms Okamoto.gsys_Istar_pos
+#print axioms Okamoto.Gcdf_fixed
+#print axioms Okamoto.Golden.cellW_iff
+#print axioms Okamoto.gsys_Istar_ge
+#print axioms Okamoto.Golden.LCert.logU_sound
+#print axioms Okamoto.Golden.LCert.sumE_sound
+#print axioms Okamoto.Golden.LCert.golden_E
+#print axioms Okamoto.Golden.LCert.golden_Istar
+#print axioms Okamoto.Golden.LCert.golden_lower_bound
+#check Okamoto.Golden.LCert.golden_lower_bound
