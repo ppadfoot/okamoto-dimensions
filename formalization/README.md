@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 195 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 200 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 195 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 200 audited declarations.
 
 ## Correspondence with the paper
 
@@ -59,6 +59,7 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | **Theorem 18**, intervals: for every interval `J` with `[c,d] ⊆ J ⊆ [0,1]`, `c < d`, the graph over `J` has the Hausdorff, upper box, packing and Assouad dimensions and the box-counting limit of the full graph, and `f_a(J)` is a nondegenerate interval unless `a = 1/2` and `f_a` is constant on `J` (the affine copy `(x,y) ↦ (H_w x, V_w y)` over a ternary subinterval and a Baire argument) | [Ranges](Okamoto/Ranges.lean) |
 | **Theorem 19**: `1 < dim_H G_a` for every `1/2 < a < 1` (a Lasota–Yorke inequality for the random threshold map with a fair coin on a switching window, a uniform variation bound, frequent visits to the window via a positive interval that would otherwise expand forever, linear growth of the mean logarithmic count of outer words, and the weighted AM–GM bound on the row pressure in the counting limit of Theorem 1) | [Growth1](Okamoto/Growth1.lean)–[Growth6](Okamoto/Growth6.lean) |
 | Theorem 13, foundations: the law of independent letters (`Measure.infinitePi`), the coded output and the stationary measure `ν`, shift invariance and the cylinder product formula, strong laws for windows with linearly moving starts, and the upper bound `limsup -log ν(B(T_{j+1}, e^{-nu}))/n ≤ u I_*/Y` a.s. (light grid cells by Borel–Cantelli, groups of letters with the observed exact maps) | [Meas1](Okamoto/Meas1.lean)–[Meas3](Okamoto/Meas3.lean) |
+| Theorem 13, lower tail: `liminf -log ν(B(T_{j+1}, e^{-nu}))/n ≥ u I_*/Y` a.s. A prediction rule built from finite-block laws only (no boundary-null assumption) splits cells by the predicted next letter; its cost is compared with the window costs, light cells and heavy neighbours are excluded by Borel–Cantelli, and the strong laws give the rate | [Meas4](Okamoto/Meas4.lean)–[Meas7](Okamoto/Meas7.lean) |
 | **Theorem 16** for `0 < a ≤ 1/2`: a staircase count gives `dim_A G_a = 1`; below `1/2` the function is strictly increasing and every level set is a point, at `1/2` the middle third is a level set of dimension one | [AssouadLow](Okamoto/AssouadLow.lean) |
 | **Corollary 17**: the three-branch multiplicity recursion, `L_n ≤ 20uⁿ`, `m_n(1/2) ≥ u^{n-2}` with `u³ = u² + 2`, so `dim_H f_g^{-1}(1/2) = max_y dim_H f_g^{-1}(y) = log u/log 3` and `dim_A G_g = 1 + log u/log 3` | [GoldA](Okamoto/GoldA.lean) |
 

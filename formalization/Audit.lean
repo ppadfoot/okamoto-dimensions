@@ -223,3 +223,8 @@ import Okamoto
 #print axioms Okamoto.Info.AffSys.slln_move
 #print axioms Okamoto.Info.AffSys.slln_slide
 #print axioms Okamoto.Info.AffSys.tail_upper
+#print axioms Okamoto.Info.AffSys.exists_pred
+#print axioms Okamoto.Info.AffSys.cost_compare
+#print axioms Okamoto.Info.AffSys.neighbours
+#print axioms Okamoto.Info.AffSys.pred_event
+#print axioms Okamoto.Info.AffSys.tail_lower

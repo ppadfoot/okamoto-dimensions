@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3628 jobs).
+Build completed successfully (3632 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -317,3 +317,8 @@ Okamoto.Growth.growth {a : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) : 1 < dimH (Okamo
 'Okamoto.Info.AffSys.slln_move' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Info.AffSys.slln_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.Info.AffSys.tail_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.exists_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.cost_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.pred_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.tail_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
