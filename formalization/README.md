@@ -1,13 +1,13 @@
 # Lean 4 proof guide
 
-The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 166 declarations and displays selected theorem statements.
+The formalization uses Lean 4.33.1 and Mathlib `0df444a` (see [lake-manifest.json](lake-manifest.json)), the same toolchain as the companion formalization `ppadfoot/riemann-curve-dimension`. The entry point [Okamoto.lean](Okamoto.lean) imports the project. [Audit.lean](Audit.lean) prints the axioms of 174 declarations and displays selected theorem statements.
 
 ~~~sh
 lake exe cache get
 bash verify.sh
 ~~~
 
-The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 166 audited declarations.
+The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Quot.sound` as dependencies for the 174 audited declarations.
 
 ## Correspondence with the paper
 
@@ -54,6 +54,7 @@ The [recorded run](verified.log) lists only `propext`, `Classical.choice` and `Q
 | **Theorem 10**, error bound: `H_e - I_* ≤ E` gives `0 ≤ U_N - dim_H G_a ≤ E/(N log(1/a))`; at the golden parameter translations lie in `ℤ[g]`, conjugates are bounded by `β^{ℓ+3}`, the norm `x² - xy - y²` separates them, a cell sees at most `9(N+1)` exact maps, and `0 ≤ U_N - dim_H G_g ≤ log(9(N+1))/(Nλ)` | [GoldError](Okamoto/GoldError.lean) |
 | **Theorem 12**: counting algebraic integers with bounded conjugates by volume in the mixed embedding, `(2R+1)^d`; at most `(L+1)(1+4LT)^d` pairs of exact maps compose to a given map; doubling the exact entropy gives `H_e - h ≤ log(1+4T)^d + (d+1) log(2(N+1))`, hence the two-sided error. Stated for `a = ι α` with `α` integral in any number field `K` of degree `d` (for `K = ℚ(a)` this is the paper's statement) | [NumCount](Okamoto/NumCount.lean), [SplitRate](Okamoto/SplitRate.lean), [Split](Okamoto/Split.lean) |
 | **Theorem 11**, error bound: for `β` Pisot (real under `ι`, all other conjugates `< 1`) with `a = β^{-u}`, `2a-1 = β^{-v}`, `0<u<v`: `β^ℓ t_w ∈ ℤ[β]` with conjugates `≤ B_σ`, translations of cost `ℓ` are `Δβ^{-ℓ}` apart, a cell meets `≤ C_β(N+1)` exact maps, `C_β = 1 + 2/Δ`, and `0 ≤ U_N - dim_H G_a ≤ log(C_β(N+1))/(Nu log β)` | [PisotError](Okamoto/PisotError.lean) |
+| **Theorem 11**, the family `a_m + ⋯ + a_m^m = 1`: `a_m ∈ (1/2,1)` is unique, `2a_m - 1 = a_m^{m+1}`, the `a_m` decrease strictly to `1/2`; every root `z ≠ 1` of `z^{m+1} - 2z^m + 1` with `|z| ≥ 1` is `β_m = 1/a_m`, so `β_m` is Pisot in `ℚ(β_m)` and the two-sided error holds at every `a_m` | [PisotFamily](Okamoto/PisotFamily.lean) |
 | **Theorem 16** for `0 < a ≤ 1/2`: a staircase count gives `dim_A G_a = 1`; below `1/2` the function is strictly increasing and every level set is a point, at `1/2` the middle third is a level set of dimension one | [AssouadLow](Okamoto/AssouadLow.lean) |
 | **Corollary 17**: the three-branch multiplicity recursion, `L_n ≤ 20uⁿ`, `m_n(1/2) ≥ u^{n-2}` with `u³ = u² + 2`, so `dim_H f_g^{-1}(1/2) = max_y dim_H f_g^{-1}(y) = log u/log 3` and `dim_A G_g = 1 + log u/log 3` | [GoldA](Okamoto/GoldA.lean) |
 

@@ -190,3 +190,12 @@ import Okamoto
 #print axioms Okamoto.pisot_count
 #print axioms Okamoto.pisot_error
 #check Okamoto.pisot_error
+#print axioms Okamoto.root_eq_beta
+#print axioms Okamoto.am_sum
+#print axioms Okamoto.am_unique
+#print axioms Okamoto.am_rel
+#print axioms Okamoto.am_strictAnti
+#print axioms Okamoto.am_tendsto
+#print axioms Okamoto.βK_pisot
+#print axioms Okamoto.am_error
+#check Okamoto.am_error

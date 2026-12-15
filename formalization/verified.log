@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3406 jobs).
+Build completed successfully (3407 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -266,3 +266,19 @@ Okamoto.pisot_error.{u_1} {K : Type u_1} [Field K] [NumberField K] {β : K} (ι 
   (hu : 0 < u) (huv : u < v) {a : ℝ} (hau : a * b ^ u = 1) (hav : (2 * a - 1) * b ^ v = 1) {N : ℕ} (hN : 1 ≤ N) :
   0 ≤ Okamoto.UN a N - Okamoto.hdim a ∧
     Okamoto.UN a N - Okamoto.hdim a ≤ Real.log (Okamoto.CP ι β u * (↑N + 1)) / (↑N * ↑u * Real.log b)
+'Okamoto.root_eq_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.am_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.am_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.am_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.am_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.am_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.βK_pisot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.am_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.am_error {m : ℕ} (hm : 2 ≤ m) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (N : ℕ),
+        1 ≤ N →
+          0 ≤ Okamoto.UN (Okamoto.am m) N - Okamoto.hdim (Okamoto.am m) ∧
+            Okamoto.UN (Okamoto.am m) N - Okamoto.hdim (Okamoto.am m) ≤
+              Real.log (C * (↑N + 1)) / (↑N * Real.log (1 / Okamoto.am m))
