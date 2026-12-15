@@ -324,3 +324,12 @@ import Okamoto
 #check Okamoto.perm_interval
 #print axioms Okamoto.perm_slice
 #print axioms Okamoto.perm_max_slice
+#print axioms Okamoto.unifC_pact
+#print axioms Okamoto.unifC_tv
+#print axioms Okamoto.Kmeas_heights
+#print axioms Okamoto.cpre_eq_of_close
+#print axioms Okamoto.ae_eventually_good
+#print axioms Okamoto.seq_sandwich
+#print axioms Okamoto.Kmeas_exact
+#check Okamoto.Kmeas_exact
+#print axioms Okamoto.Kmeas_heights_exact

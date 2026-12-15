@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3662 jobs).
+Build completed successfully (3665 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -516,3 +516,13 @@ Okamoto.perm_interval {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (pm : ℕ → Equiv.
           Okamoto.assouadDim (Okamoto.Kperm a pm ∩ J ×ˢ Set.univ) = Okamoto.assouadDim (Okamoto.graph a)
 'Okamoto.perm_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.perm_max_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.unifC_pact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.unifC_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Kmeas_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.cpre_eq_of_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ae_eventually_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.seq_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Kmeas_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Kmeas_exact {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (pm : ℕ → Equiv.Perm Okamoto.Digit) {dG : ℝ}
+  (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG) : Okamoto.ExactDim (Okamoto.Kmeas a pm) dG
+'Okamoto.Kmeas_heights_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

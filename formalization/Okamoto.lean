@@ -64,3 +64,6 @@ import Okamoto.BoxR6
 import Okamoto.Perm1
 import Okamoto.Perm2
 import Okamoto.Perm3
+import Okamoto.Perm4
+import Okamoto.Perm5
+import Okamoto.Perm6
