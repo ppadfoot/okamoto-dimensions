@@ -395,3 +395,19 @@ import Okamoto
 #check Okamoto.am_strict_drop
 #print axioms Okamoto.discontinuities_infinite
 #check Okamoto.discontinuities_infinite
+#print axioms Okamoto.Golden.grid_nested
+#print axioms Okamoto.Golden.stop_step
+#print axioms Okamoto.Golden.row_affinity_stop
+#print axioms Okamoto.Golden.holder2
+#print axioms Okamoto.Golden.pressure_affinity
+#print axioms Okamoto.Golden.card_W_le
+#print axioms Okamoto.Golden.pressure_count
+#print axioms Okamoto.Golden.hdim_le_cert
+#print axioms Okamoto.Golden.Cert.sumT_total
+#print axioms Okamoto.Golden.Cert.sumT_sound
+#print axioms Okamoto.LogNum.log3_bounds
+#print axioms Okamoto.LogNum.lam_bounds
+#print axioms Okamoto.LogNum.logZ_bounds
+#print axioms Okamoto.Golden.Cert.golden_cert
+#print axioms Okamoto.Golden.Cert.golden_upper_bounds
+#check Okamoto.Golden.Cert.golden_upper_bounds

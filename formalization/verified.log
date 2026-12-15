@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3690 jobs).
+Build completed successfully (3697 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -606,3 +606,20 @@ Okamoto.discontinuities_infinite :
   {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a}.Countable ∧
     {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a}.Infinite ∧
       AccPt (1 / 2) (Filter.principal {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a})
+'Okamoto.Golden.grid_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.stop_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.row_affinity_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.holder2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.pressure_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.card_W_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.pressure_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.hdim_le_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.Cert.sumT_total' depends on axioms: [propext]
+'Okamoto.Golden.Cert.sumT_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.LogNum.log3_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.LogNum.lam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.LogNum.logZ_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.Cert.golden_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Golden.Cert.golden_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Golden.Cert.golden_upper_bounds :
+  Okamoto.hdim Okamoto.Golden.Cert.gg < 1.3487 ∧ 1.3487 < 1.3520 ∧ 1.3520 < Okamoto.boxD Okamoto.Golden.Cert.gg
