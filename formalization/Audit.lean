@@ -252,3 +252,13 @@ import Okamoto
 #check Okamoto.natural_threshold
 #print axioms Okamoto.growth_natural
 #check Okamoto.growth_natural
+#print axioms Okamoto.exactDim_of_ac
+#print axioms Okamoto.dimH_ge_of_exact
+#print axioms Okamoto.exists_full_dimH_le
+#print axioms Okamoto.restrG_exact
+#check Okamoto.restrG_exact
+#print axioms Okamoto.restrV_exact
+#print axioms Okamoto.dimH_ge_natural
+#check Okamoto.dimH_ge_natural
+#print axioms Okamoto.minima_attained
+#check Okamoto.minima_attained

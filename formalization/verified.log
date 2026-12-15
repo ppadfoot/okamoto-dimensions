@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3642 jobs).
+Build completed successfully (3646 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -372,3 +372,29 @@ Okamoto.natural_threshold {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {d : ℝ}
 Okamoto.growth_natural {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hthr : a ^ 2 * (2 * a - 1) ≤ 1 / 27) {d : ℝ}
   (hd : Okamoto.ExactDim (Okamoto.dGmeas a) d) {c e : ℝ} (hce : c < e) {J : Set ℝ} (hJ1 : Set.Icc c e ⊆ J)
   (hJ2 : J ⊆ Okamoto.I) : ENNReal.ofReal d < dimH (Okamoto.Gs a J)
+'Okamoto.exactDim_of_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimH_ge_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_full_dimH_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.restrG_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.restrG_exact {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {E : Set ℝ} (hE : MeasurableSet E) (hE1 : E ⊆ Set.Icc 0 1)
+  (hpos : 0 < MeasureTheory.volume E) {d : ℝ} (hd : Okamoto.ExactDim (Okamoto.dGmeas a) d) :
+  Okamoto.ExactDim ((MeasureTheory.volume E)⁻¹ • Okamoto.restrG a E) d
+'Okamoto.restrV_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimH_ge_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.dimH_ge_natural {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {E : Set ℝ} (hE : MeasurableSet E) (hE1 : E ⊆ Set.Icc 0 1)
+  (hpos : 0 < MeasureTheory.volume E) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) :
+  ENNReal.ofReal dG ≤ dimH (Okamoto.Gs a E) ∧ ENNReal.ofReal dV ≤ dimH (Okamoto.fn a '' E)
+'Okamoto.minima_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.minima_attained {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG : Okamoto.ExactDim (Okamoto.dGmeas a) dG)
+  (hdV : Okamoto.ExactDim (Okamoto.dVmeas a) dV) :
+  (∃ E,
+      MeasurableSet E ∧
+        E ⊆ Set.Icc 0 1 ∧
+          MeasureTheory.volume E = 1 ∧
+            dimH (Okamoto.Gs a E) = ENNReal.ofReal dG ∧ dimH (Okamoto.fn a '' E) = ENNReal.ofReal dV) ∧
+    ∃ K,
+      IsCompact K ∧
+        K ⊆ Set.Icc 0 1 ∧
+          0 < MeasureTheory.volume K ∧
+            dimH (Okamoto.Gs a K) = ENNReal.ofReal dG ∧ dimH (Okamoto.fn a '' K) = ENNReal.ofReal dV
