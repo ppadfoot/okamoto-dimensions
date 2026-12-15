@@ -309,3 +309,18 @@ import Okamoto
 #print axioms Okamoto.height_sss
 #print axioms Okamoto.boxrange_height
 #check Okamoto.boxrange_height
+#print axioms Okamoto.range_tv
+#print axioms Okamoto.tv_pre
+#print axioms Okamoto.coverNum_Ys_le
+#print axioms Okamoto.box_Ys_le
+#print axioms Okamoto.packDim_Ys_le
+#print axioms Okamoto.assouad_Ys
+#print axioms Okamoto.assouadDim_Ys_le
+#print axioms Okamoto.hausdorff_Ys_zero
+#print axioms Okamoto.dimH_Ys_le
+#print axioms Okamoto.dims_Xs_Ys
+#print axioms Okamoto.Kperm_height
+#print axioms Okamoto.perm_interval
+#check Okamoto.perm_interval
+#print axioms Okamoto.perm_slice
+#print axioms Okamoto.perm_max_slice

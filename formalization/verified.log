@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3659 jobs).
+Build completed successfully (3662 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -495,3 +495,24 @@ Okamoto.boxrange_height {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) {dG dV : ℝ} (hdG
             0 < MeasureTheory.volume E ∧
               dimH (Okamoto.fn a '' E) = s ∧
                 Okamoto.lbox1 (Okamoto.fn a '' E) = t ∧ Okamoto.ubox1 (Okamoto.fn a '' E) = u)
+'Okamoto.range_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.tv_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.coverNum_Ys_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.box_Ys_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.packDim_Ys_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouad_Ys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouadDim_Ys_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.hausdorff_Ys_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimH_Ys_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dims_Xs_Ys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Kperm_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.perm_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.perm_interval {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (pm : ℕ → Equiv.Perm Okamoto.Digit) {c d : ℝ} (hcd : c < d)
+  {J : Set ℝ} (hJ1 : Set.Icc c d ⊆ J) (hJ2 : J ⊆ Okamoto.I) :
+  dimH (Okamoto.Kperm a pm ∩ J ×ˢ Set.univ) = dimH (Okamoto.graph a) ∧
+    Okamoto.ubox (Okamoto.Kperm a pm ∩ J ×ˢ Set.univ) = ENNReal.ofReal (Okamoto.fullBox a) ∧
+      Okamoto.lbox (Okamoto.Kperm a pm ∩ J ×ˢ Set.univ) = ENNReal.ofReal (Okamoto.fullBox a) ∧
+        Okamoto.packDim (Okamoto.Kperm a pm ∩ J ×ˢ Set.univ) = ENNReal.ofReal (Okamoto.fullBox a) ∧
+          Okamoto.assouadDim (Okamoto.Kperm a pm ∩ J ×ˢ Set.univ) = Okamoto.assouadDim (Okamoto.graph a)
+'Okamoto.perm_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.perm_max_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
