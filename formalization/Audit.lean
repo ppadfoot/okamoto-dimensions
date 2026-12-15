@@ -204,3 +204,11 @@ import Okamoto
 #print axioms Okamoto.distribute
 #print axioms Okamoto.tree_lemma
 #check Okamoto.tree_lemma
+#print axioms Okamoto.coverNum_le_phiW
+#print axioms Okamoto.ubox_Gs
+#print axioms Okamoto.box_Gs
+#print axioms Okamoto.dimH_Gs
+#print axioms Okamoto.packDim_Gs
+#print axioms Okamoto.assouadDim_Gs
+#print axioms Okamoto.image_Gs
+#check Okamoto.assouadDim_Gs

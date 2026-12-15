@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3408 jobs).
+Build completed successfully (3409 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -297,3 +297,12 @@ Okamoto.tree_lemma {K : Set Okamoto.Plane} {s : ℝ} (hK : K ⊆ Okamoto.USq) (h
               Okamoto.fmass μ Set.univ = 1 ∧
                 ∀ (z : Okamoto.Plane) (r : ℝ),
                   Okamoto.side D ≤ r → r ≤ 1 → Okamoto.fmass μ (Metric.closedBall z r) ≤ C * r ^ s
+'Okamoto.coverNum_le_phiW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.ubox_Gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.box_Gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.dimH_Gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.packDim_Gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.assouadDim_Gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.image_Gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.assouadDim_Gs {a : ℝ} (ha : 0 < a) (ha1 : a < 1) {c d : ℝ} (hcd : c < d) {J : Set ℝ} (hJ1 : Set.Icc c d ⊆ J)
+  (hJ2 : J ⊆ Okamoto.I) : Okamoto.assouadDim (Okamoto.Gs a J) = Okamoto.assouadDim (Okamoto.graph a)
