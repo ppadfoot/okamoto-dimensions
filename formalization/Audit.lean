@@ -371,3 +371,27 @@ import Okamoto
 #check Okamoto.Carpet.PSys.dimH_le_of_eventually
 #print axioms Okamoto.Carpet.PSys.theorem2
 #check Okamoto.Carpet.PSys.theorem2
+#print axioms Okamoto.Info.AffSys.nu_stop
+#print axioms Okamoto.Info.AffSys.PData.reach_finite
+#print axioms Okamoto.Info.AffSys.PData.G_card_le
+#print axioms Okamoto.Info.AffSys.PData.ball_rec
+#print axioms Okamoto.summable_powers
+#print axioms Okamoto.Info.AffSys.PData.det_ne
+#print axioms Okamoto.Info.AffSys.PData.density_zero
+#print axioms Okamoto.sum_KLc
+#print axioms Okamoto.KLc_mono
+#print axioms Okamoto.Hd_ge_eventually
+#print axioms Okamoto.exists_flat_parent
+#print axioms Okamoto.tvc_le
+#print axioms Okamoto.interval_bound
+#print axioms Okamoto.flat_interval
+#print axioms Okamoto.Info.AffSys.PData.zoom
+#print axioms Okamoto.no_flat_combination
+#print axioms Okamoto.Info.AffSys.PData.not_full_dim
+#print axioms Okamoto.strict_drop_of_PData
+#print axioms Okamoto.pisot_strict_drop
+#check Okamoto.pisot_strict_drop
+#print axioms Okamoto.am_strict_drop
+#check Okamoto.am_strict_drop
+#print axioms Okamoto.discontinuities_infinite
+#check Okamoto.discontinuities_infinite

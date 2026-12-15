@@ -84,3 +84,11 @@ import Okamoto.Carpet14
 import Okamoto.Carpet15
 import Okamoto.Carpet16
 import Okamoto.Carpet17
+import Okamoto.Pis1
+import Okamoto.Pis2
+import Okamoto.Pis3
+import Okamoto.Pis4
+import Okamoto.Pis5
+import Okamoto.Pis6
+import Okamoto.Pis7
+import Okamoto.Pis8

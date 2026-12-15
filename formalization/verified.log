@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3682 jobs).
+Build completed successfully (3690 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -576,3 +576,33 @@ Okamoto.Carpet.PSys.theorem2.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
             ∃ T ws,
               (∀ (v : Fin B × Fin L), T.F v = S.wmap (ws v)) ∧
                 T.K ⊆ S.K ∧ ∀ (E : Set Okamoto.Plane), T.mu E ≠ 0 → ENNReal.ofReal ((dimH S.K).toReal - ε) ≤ dimH E
+'Okamoto.Info.AffSys.nu_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.PData.reach_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.PData.G_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.PData.ball_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.summable_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.PData.det_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.PData.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.sum_KLc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.KLc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Hd_ge_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.exists_flat_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.tvc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.flat_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.PData.zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.no_flat_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Info.AffSys.PData.not_full_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.strict_drop_of_PData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.pisot_strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.pisot_strict_drop.{u_1} {K : Type u_1} [Field K] [NumberField K] {β : K} (ι : K →+* ℝ) {b : ℝ} (hιβ : ι β = b)
+  (hint : IsIntegral ℤ β) (hb : 1 < b) (hpisot : ∀ (σ : K →+* ℂ), σ ≠ Complex.ofRealHom.comp ι → ‖σ β‖ < 1) {u v : ℕ}
+  (hu : 0 < u) (huv : u < v) {a : ℝ} (hau : a * b ^ u = 1) (hav : (2 * a - 1) * b ^ v = 1) :
+  Okamoto.hdim a < Okamoto.boxD a
+'Okamoto.am_strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.am_strict_drop {m : ℕ} (hm : 2 ≤ m) : Okamoto.hdim (Okamoto.am m) < Okamoto.boxD (Okamoto.am m)
+'Okamoto.discontinuities_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.discontinuities_infinite :
+  {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a}.Countable ∧
+    {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a}.Infinite ∧
+      AccPt (1 / 2) (Filter.principal {a | a ∈ Set.Ioo 0 1 ∧ ¬ContinuousAt Okamoto.hdim a})
