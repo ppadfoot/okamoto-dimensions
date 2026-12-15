@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3407 jobs).
+Build completed successfully (3408 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -282,3 +282,18 @@ Okamoto.am_error {m : ℕ} (hm : 2 ≤ m) :
           0 ≤ Okamoto.UN (Okamoto.am m) N - Okamoto.hdim (Okamoto.am m) ∧
             Okamoto.UN (Okamoto.am m) N - Okamoto.hdim (Okamoto.am m) ≤
               Real.log (C * (↑N + 1)) / (↑N * Real.log (1 / Okamoto.am m))
+'Okamoto.Wt_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.root_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.tree_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.tree_lemma {K : Set Okamoto.Plane} {s : ℝ} (hK : K ⊆ Okamoto.USq) (hs : 0 < s)
+  (hdim : ENNReal.ofReal s < dimH K) :
+  ∃ C,
+    0 < C ∧
+      ∀ (D : ℕ),
+        ∃ μ,
+          (∀ (x : Okamoto.Plane), 0 ≤ μ x) ∧
+            (∀ x ∈ μ.support, x ∈ K) ∧
+              Okamoto.fmass μ Set.univ = 1 ∧
+                ∀ (z : Okamoto.Plane) (r : ℝ),
+                  Okamoto.side D ≤ r → r ≤ 1 → Okamoto.fmass μ (Metric.closedBall z r) ≤ C * r ^ s

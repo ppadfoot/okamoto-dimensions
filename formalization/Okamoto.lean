@@ -20,3 +20,4 @@ import Okamoto.GoldError
 import Okamoto.Split
 import Okamoto.PisotError
 import Okamoto.PisotFamily
+import Okamoto.TreeLemma

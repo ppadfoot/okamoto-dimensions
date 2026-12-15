@@ -199,3 +199,8 @@ import Okamoto
 #print axioms Okamoto.βK_pisot
 #print axioms Okamoto.am_error
 #check Okamoto.am_error
+#print axioms Okamoto.Wt_cover
+#print axioms Okamoto.root_lower
+#print axioms Okamoto.distribute
+#print axioms Okamoto.tree_lemma
+#check Okamoto.tree_lemma
