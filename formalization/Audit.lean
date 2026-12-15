@@ -219,3 +219,7 @@ import Okamoto
 #print axioms Okamoto.Growth.Thr.mean_log_count
 #print axioms Okamoto.Growth.growth
 #check Okamoto.Growth.growth
+#print axioms Okamoto.Info.AffSys.cyl_prod
+#print axioms Okamoto.Info.AffSys.slln_move
+#print axioms Okamoto.Info.AffSys.slln_slide
+#print axioms Okamoto.Info.AffSys.tail_upper
