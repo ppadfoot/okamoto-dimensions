@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3405 jobs).
+Build completed successfully (3406 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -255,3 +255,14 @@ Okamoto.split_error.{u_1} {K : Type u_1} [Field K] [NumberField K] {α : K} {a :
     Okamoto.UN a N - Okamoto.hdim a ≤
       (Real.log ((1 + 4 * T) ^ Module.finrank ℚ K) + (↑(Module.finrank ℚ K) + 1) * Real.log (2 * (↑N + 1))) /
         (↑N * Real.log (1 / a))
+'Okamoto.card_spaced'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.int_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.sP_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.pisot_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.pisot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.pisot_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.pisot_error.{u_1} {K : Type u_1} [Field K] [NumberField K] {β : K} (ι : K →+* ℝ) {b : ℝ} (hιβ : ι β = b)
+  (hint : IsIntegral ℤ β) (hb : 1 < b) (hpisot : ∀ (σ : K →+* ℂ), σ ≠ Complex.ofRealHom.comp ι → ‖σ β‖ < 1) {u v : ℕ}
+  (hu : 0 < u) (huv : u < v) {a : ℝ} (hau : a * b ^ u = 1) (hav : (2 * a - 1) * b ^ v = 1) {N : ℕ} (hN : 1 ≤ N) :
+  0 ≤ Okamoto.UN a N - Okamoto.hdim a ∧
+    Okamoto.UN a N - Okamoto.hdim a ≤ Real.log (Okamoto.CP ι β u * (↑N + 1)) / (↑N * ↑u * Real.log b)

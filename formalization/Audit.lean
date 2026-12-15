@@ -183,3 +183,10 @@ import Okamoto
 #print axioms Okamoto.hrate_split
 #print axioms Okamoto.split_error
 #check Okamoto.split_error
+#print axioms Okamoto.card_spaced'
+#print axioms Okamoto.int_inv
+#print axioms Okamoto.sP_bound
+#print axioms Okamoto.pisot_spacing
+#print axioms Okamoto.pisot_count
+#print axioms Okamoto.pisot_error
+#check Okamoto.pisot_error
