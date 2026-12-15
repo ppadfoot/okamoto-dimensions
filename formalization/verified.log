@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3674 jobs).
+Build completed successfully (3676 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -543,3 +543,11 @@ Okamoto.Kmeas_exact {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (pm : ℕ → Equiv.Pe
 'Okamoto.Carpet.PSys.Pn_sub_Er_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 Okamoto.Carpet.PSys.Pn_sub_Er_le.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
   (S : Okamoto.Carpet.PSys ι) {n : ℕ} (hn : 1 ≤ n) : ENNReal.ofReal (S.Pn n - S.Er n) ≤ dimH S.K
+'Okamoto.Carpet.sum_rpow_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.Zt_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.Wd_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.Wd_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.Pn_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Okamoto.Carpet.PSys.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.Carpet.PSys.persist.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : Okamoto.Carpet.PSys ι)
+  {n : ℕ} (hn : 1 ≤ n) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ (N : ℕ) in Filter.atTop, S.Pn n - S.Er n - ε ≤ S.Pn N

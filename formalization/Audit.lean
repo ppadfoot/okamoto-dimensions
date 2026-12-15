@@ -349,3 +349,10 @@ import Okamoto
 #print axioms Okamoto.Carpet.PSys.exists_dsys
 #print axioms Okamoto.Carpet.PSys.Pn_sub_Er_le
 #check Okamoto.Carpet.PSys.Pn_sub_Er_le
+#print axioms Okamoto.Carpet.sum_rpow_ge
+#print axioms Okamoto.Carpet.PSys.Zt_ge
+#print axioms Okamoto.Carpet.PSys.Wd_cells
+#print axioms Okamoto.Carpet.PSys.Wd_row
+#print axioms Okamoto.Carpet.PSys.Pn_concat
+#print axioms Okamoto.Carpet.PSys.persist
+#check Okamoto.Carpet.PSys.persist
