@@ -19,25 +19,25 @@ lemma mesh_exp (n N : ℕ) : mesh (n * N) = exp (-(n * X N)) := by
   rw [mesh, X, exp_neg, show (n:ℝ) * (N * log 3) = ((n * N : ℕ) : ℝ) * log 3 by push_cast; ring,
     exp_nat_mul, exp_log (by norm_num : (0:ℝ) < 3), one_div]
 
-variable (ha12 : 1/2 < a) (ha1 : a < 1) (hN : 1 ≤ N) {P : (Fin N → Digit) → ℝ}
+variable (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1/2) (hN : 1 ≤ N) {P : (Fin N → Digit) → ℝ}
   (hP : ∀ ω, 0 ≤ P ω) (h1 : ∑ ω, P ω = 1)
 
 lemma gmeas_apply [Nonempty (BAlph P)] {A : Set (ℝ × ℝ)} (hA : MeasurableSet A) :
-    gmeas ha12 ha1 hN hP h1 A = (blockSys ha12 ha1 hN P hP h1).seqM (gpt (a := a) ⁻¹' A) := by
+    gmeas ha0 ha1 hh hN hP h1 A = (vsys ha0 ha1 hh hN P hP h1).seqM (gpt (a := a) ⁻¹' A) := by
   unfold gmeas
-  exact Measure.map_apply (measurable_gpt ha12 ha1 hN hP h1) hA
+  exact Measure.map_apply (measurable_gpt ha0 ha1 hh hN hP h1) hA
 
-lemma isProb_gmeas : IsProbabilityMeasure (gmeas ha12 ha1 hN hP h1) := by
+lemma isProb_gmeas : IsProbabilityMeasure (gmeas ha0 ha1 hh hN hP h1) := by
   haveI := nonempty_BAlph h1
   unfold gmeas
-  exact Measure.isProbabilityMeasure_map (measurable_gpt ha12 ha1 hN hP h1).aemeasurable
+  exact Measure.isProbabilityMeasure_map (measurable_gpt ha0 ha1 hh hN hP h1).aemeasurable
 
 /-- Strong law for the negative log probabilities of the blocks. -/
 lemma slln_neglog [Nonempty (BAlph P)] :
-    ∀ᵐ ω ∂(blockSys ha12 ha1 hN P hP h1).seqM, Tendsto
-      (fun n : ℕ => (∑ k ∈ Finset.range n, -log ((blockSys ha12 ha1 hN P hP h1).p (ω k))) / n)
-      atTop (𝓝 (blockSys ha12 ha1 hN P hP h1).Hp) := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+    ∀ᵐ ω ∂(vsys ha0 ha1 hh hN P hP h1).seqM, Tendsto
+      (fun n : ℕ => (∑ k ∈ Finset.range n, -log ((vsys ha0 ha1 hh hN P hP h1).p (ω k))) / n)
+      atTop (𝓝 (vsys ha0 ha1 hh hN P hP h1).Hp) := by
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   have hj0 : ∀ n : ℕ, 0 < n → (((fun _ : ℕ => (0:ℕ)) n : ℕ) : ℝ) ≤ 0 * n := fun n _ => by simp
   have hK : Tendsto (fun n : ℕ => (((fun n : ℕ => n) n : ℕ) : ℝ) / n) atTop (𝓝 1) := by
     refine tendsto_const_nhds.congr' ?_
@@ -53,10 +53,10 @@ lemma slln_neglog [Nonempty (BAlph P)] :
 /-- Strong law for the contraction sums. -/
 lemma slln_slp [Nonempty (BAlph P)] {j K : ℕ → ℕ} {b c : ℝ}
     (hj : ∀ n, 0 < n → (j n : ℝ) ≤ b * n) (hK : Tendsto (fun n : ℕ => (K n : ℝ) / n) atTop (𝓝 c)) :
-    ∀ᵐ ω ∂(blockSys ha12 ha1 hN P hP h1).seqM, Tendsto
-      (fun n : ℕ => log (1 / |(blockSys ha12 ha1 hN P hP h1).slp (pre (sh (j n) ω) (K n))|) / n)
-      atTop (𝓝 (c * (blockSys ha12 ha1 hN P hP h1).chi)) := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+    ∀ᵐ ω ∂(vsys ha0 ha1 hh hN P hP h1).seqM, Tendsto
+      (fun n : ℕ => log (1 / |(vsys ha0 ha1 hh hN P hP h1).slp (pre (sh (j n) ω) (K n))|) / n)
+      atTop (𝓝 (c * (vsys ha0 ha1 hh hN P hP h1).chi)) := by
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   have hD := Bs.slln_move 1 one_pos (fun v => log (1 / |Bs.slp (List.ofFn v)|)) hj hK
   rw [show ∑ v, iidP Bs.p 1 v * log (1 / |Bs.slp (List.ofFn v)|) = Bs.chi by
     have := Bs.mean_log_slp 1; rw [Nat.cast_one, one_mul] at this; exact this] at hD
@@ -70,10 +70,10 @@ lemma slln_slp [Nonempty (BAlph P)] {j K : ℕ → ℕ} {b c : ℝ}
 /-- Strong law for the negative log probabilities of moving segments of blocks. -/
 lemma slln_neglog_move [Nonempty (BAlph P)] {K : ℕ → ℕ} {c : ℝ}
     (hK : Tendsto (fun n : ℕ => (K n : ℝ) / n) atTop (𝓝 c)) :
-    ∀ᵐ ω ∂(blockSys ha12 ha1 hN P hP h1).seqM, Tendsto
-      (fun n : ℕ => (∑ k ∈ Finset.range (K n), -log ((blockSys ha12 ha1 hN P hP h1).p (ω k))) / n)
-      atTop (𝓝 (c * (blockSys ha12 ha1 hN P hP h1).Hp)) := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+    ∀ᵐ ω ∂(vsys ha0 ha1 hh hN P hP h1).seqM, Tendsto
+      (fun n : ℕ => (∑ k ∈ Finset.range (K n), -log ((vsys ha0 ha1 hh hN P hP h1).p (ω k))) / n)
+      atTop (𝓝 (c * (vsys ha0 ha1 hh hN P hP h1).Hp)) := by
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   have hj0 : ∀ n : ℕ, 0 < n → (((fun _ : ℕ => (0:ℕ)) n : ℕ) : ℝ) ≤ 0 * n := fun n _ => by simp
   have hA := Bs.slln_move 1 one_pos (fun v => -log (Bs.p (v 0))) hj0 hK
   rw [Bs.mean_neglog_p] at hA
@@ -83,29 +83,29 @@ lemma slln_neglog_move [Nonempty (BAlph P)] {K : ℕ → ℕ} {c : ℝ}
 
 /-- Product of the block probabilities of a prefix. -/
 lemma prod_p_pre [Nonempty (BAlph P)] (ω : ℕ → BAlph P) (n : ℕ) :
-    ∏ k : Fin n, (blockSys ha12 ha1 hN P hP h1).p (ω k) =
-      exp (-∑ k ∈ Finset.range n, -log ((blockSys ha12 ha1 hN P hP h1).p (ω k))) := by
-  rw [Fin.prod_univ_eq_prod_range (fun k => (blockSys ha12 ha1 hN P hP h1).p (ω k)), neg_neg_sum',
+    ∏ k : Fin n, (vsys ha0 ha1 hh hN P hP h1).p (ω k) =
+      exp (-∑ k ∈ Finset.range n, -log ((vsys ha0 ha1 hh hN P hP h1).p (ω k))) := by
+  rw [Fin.prod_univ_eq_prod_range (fun k => (vsys ha0 ha1 hh hN P hP h1).p (ω k)), neg_neg_sum',
     exp_sum]
   refine Finset.prod_congr rfl fun k _ => ?_
-  rw [exp_log ((blockSys ha12 ha1 hN P hP h1).p_pos _)]
+  rw [exp_log ((vsys ha0 ha1 hh hN P hP h1).p_pos _)]
 where
-  neg_neg_sum' : -∑ k ∈ Finset.range n, -log ((blockSys ha12 ha1 hN P hP h1).p (ω k)) =
-      ∑ k ∈ Finset.range n, log ((blockSys ha12 ha1 hN P hP h1).p (ω k)) := by
+  neg_neg_sum' : -∑ k ∈ Finset.range n, -log ((vsys ha0 ha1 hh hN P hP h1).p (ω k)) =
+      ∑ k ∈ Finset.range n, log ((vsys ha0 ha1 hh hN P hP h1).p (ω k)) := by
     rw [Finset.sum_neg_distrib, neg_neg]
 
 /-- The cylinder of the first `n` blocks, with the tail within `ρ`, lies in the square. -/
 lemma cyl_sub_square [Nonempty (BAlph P)] (ω : ℕ → BAlph P) (n : ℕ) :
-    {ω' | (∀ k : Fin n, ω' k = ω k) ∧ sh n ω' ∈ (blockSys ha12 ha1 hN P hP h1).Tout ⁻¹'
-      closedBall ((blockSys ha12 ha1 hN P hP h1).Tout (sh n ω))
-        (exp (-(n * X N)) / |(blockSys ha12 ha1 hN P hP h1).slp (pre ω n)|)} ⊆
+    {ω' | (∀ k : Fin n, ω' k = ω k) ∧ sh n ω' ∈ (vsys ha0 ha1 hh hN P hP h1).Tout ⁻¹'
+      closedBall ((vsys ha0 ha1 hh hN P hP h1).Tout (sh n ω))
+        (exp (-(n * X N)) / |(vsys ha0 ha1 hh hN P hP h1).slp (pre ω n)|)} ⊆
       gpt (a := a) ⁻¹' closedBall (gpt (a := a) ω) (exp (-(n * X N))) := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   set Hs := horSys hN P hP h1
   rintro ω' ⟨hc, hA⟩
   have hpre : pre ω' n = pre ω n := by
     unfold pre; congr 1; funext k; exact hc k
-  rw [mem_preimage, gpt_eq ha12 ha1 hN hP h1, mem_closedBall, Prod.dist_eq, max_le_iff]
+  rw [mem_preimage, gpt_eq ha0 ha1 hh hN hP h1, mem_closedBall, Prod.dist_eq, max_le_iff]
   constructor
   · simp only
     rw [Hs.Tout_eq ω' n, Hs.Tout_eq ω n, hpre, Real.dist_eq, add_sub_add_left_eq_sub, ← mul_sub,
@@ -129,14 +129,14 @@ lemma cyl_sub_square [Nonempty (BAlph P)] (ω : ℕ → BAlph P) (n : ℕ) :
 
 /-- **Lower bound for the mass of squares** (upper bound on the local exponent). -/
 theorem gmeas_ball_lower [Nonempty (BAlph P)] :
-    ∀ᵐ ω ∂(blockSys ha12 ha1 hN P hP h1).seqM, ∀ m : ℕ, ∀ᶠ n : ℕ in atTop,
-      ENNReal.ofReal (exp (-(n * ((blockSys ha12 ha1 hN P hP h1).Hp +
-        max 0 (X N - (blockSys ha12 ha1 hN P hP h1).chi) * (blockSys ha12 ha1 hN P hP h1).Istar /
-          (blockSys ha12 ha1 hN P hP h1).chi +
-        (2 + (blockSys ha12 ha1 hN P hP h1).Istar / (blockSys ha12 ha1 hN P hP h1).chi) /
+    ∀ᵐ ω ∂(vsys ha0 ha1 hh hN P hP h1).seqM, ∀ m : ℕ, ∀ᶠ n : ℕ in atTop,
+      ENNReal.ofReal (exp (-(n * ((vsys ha0 ha1 hh hN P hP h1).Hp +
+        max 0 (X N - (vsys ha0 ha1 hh hN P hP h1).chi) * (vsys ha0 ha1 hh hN P hP h1).Istar /
+          (vsys ha0 ha1 hh hN P hP h1).chi +
+        (2 + (vsys ha0 ha1 hh hN P hP h1).Istar / (vsys ha0 ha1 hh hN P hP h1).chi) /
           (m + 1))))) ≤
-      gmeas ha12 ha1 hN hP h1 (closedBall (gpt (a := a) ω) (exp (-(n * X N)))) := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+      gmeas ha0 ha1 hh hN hP h1 (closedBall (gpt (a := a) ω) (exp (-(n * X N)))) := by
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   have hχ := Bs.chi_pos
   have hI0 := Bs.Istar_nonneg
   have hK : Tendsto (fun n : ℕ => (((fun n : ℕ => n) n : ℕ) : ℝ) / n) atTop (𝓝 1) := by
@@ -145,8 +145,8 @@ theorem gmeas_ball_lower [Nonempty (BAlph P)] :
     have : (n:ℝ) ≠ 0 := by positivity
     simp [this]
   have hj0 : ∀ n : ℕ, 0 < n → (((fun _ : ℕ => (0:ℕ)) n : ℕ) : ℝ) ≤ 0 * n := fun n _ => by simp
-  have hA := slln_neglog ha12 ha1 hN hP h1
-  have hD := slln_slp ha12 ha1 hN hP h1 hj0 hK
+  have hA := slln_neglog ha0 ha1 hh hN hP h1
+  have hD := slln_slp ha0 ha1 hh hN hP h1 hj0 hK
   have hjn : ∀ n : ℕ, 0 < n → (((fun n : ℕ => n) n : ℕ) : ℝ) ≤ 1 * n := fun n _ => by simp
   have hT := ae_all_iff.mpr fun m : ℕ =>
     Bs.tail_upper (u := max 0 (X N - Bs.chi) + 1 / (m + 1))
@@ -176,12 +176,12 @@ theorem gmeas_ball_lower [Nonempty (BAlph P)] :
   -- the measure of the cylinder event
   have hcyl := Bs.cyl_prod n (fun k => ω k)
     (A := Bs.Tout ⁻¹' closedBall (Bs.Tout (sh n ω)) ρ) (Bs.measurable_Tout measurableSet_closedBall)
-  have hsub := cyl_sub_square ha12 ha1 hN hP h1 ω n
-  rw [gmeas_apply ha12 ha1 hN hP h1 measurableSet_closedBall]
+  have hsub := cyl_sub_square ha0 ha1 hh hN hP h1 ω n
+  rw [gmeas_apply ha0 ha1 hh hN hP h1 measurableSet_closedBall]
   refine le_trans ?_ (measure_mono hsub)
   rw [hcyl, ← Bs.nu_apply measurableSet_closedBall]
   have hprod : (∏ k : Fin n, ENNReal.ofReal (Bs.p (ω k))) = ENNReal.ofReal (exp (-E)) := by
-    rw [← ENNReal.ofReal_prod_of_nonneg (fun k _ => Bs.p_nonneg _), prod_p_pre ha12 ha1 hN hP h1]
+    rw [← ENNReal.ofReal_prod_of_nonneg (fun k _ => Bs.p_nonneg _), prod_p_pre ha0 ha1 hh hN hP h1]
   rw [hprod]
   calc ENNReal.ofReal (exp (-(n * (Bs.Hp + max 0 (X N - Bs.chi) * Bs.Istar / Bs.chi +
         (2 + Bs.Istar / Bs.chi) / (m + 1)))))

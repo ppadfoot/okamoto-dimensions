@@ -1,5 +1,5 @@
 import Okamoto.MeasG1
-import Okamoto.BlockSys
+import Okamoto.VSys
 /-!
 # Theorem 13: the ternary coding and the graph measure
 
@@ -41,7 +41,7 @@ def horSys (hN : 1 ≤ N) (P : (Fin N → Digit) → ℝ) (hP : ∀ ω, 0 ≤ P 
     simp only [mul_one] at this
     rw [this, h1]
 
-variable (ha12 : 1/2 < a) (ha1 : a < 1) (hN : 1 ≤ N) {P : (Fin N → Digit) → ℝ}
+variable (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1/2) (hN : 1 ≤ N) {P : (Fin N → Digit) → ℝ}
   (hP : ∀ ω, 0 ≤ P ω) (h1 : ∑ ω, P ω = 1)
 
 lemma horSys_map (L : List (BAlph P)) (x : ℝ) :
@@ -71,16 +71,15 @@ lemma tcode_eq [Nonempty (BAlph P)] (ω : ℕ → BAlph P) : tcode ω = (horSys 
 
 /-- The vertical output is `f_a` of the horizontal output. -/
 theorem fn_tcode [Nonempty (BAlph P)] (ω : ℕ → BAlph P) :
-    fn a (tcode ω) = (blockSys ha12 ha1 hN P hP h1).Tout ω := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+    fn a (tcode ω) = (vsys ha0 ha1 hh hN P hP h1).Tout ω := by
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   set Hs := horSys hN P hP h1
-  have ha0 : 0 < a := by linarith
   have key : ∀ n, |fn a (tcode ω) - Bs.trn (pre ω n)| ≤ Bs.rmax ^ n := by
     intro n
     have hT := Hs.Tout_eq ω n
     rw [horSys_map] at hT
     have hy := Hs.Tout_mem (sh n ω)
-    rw [tcode_eq hN hP h1, hT, fn_word ha0 ha1 _ hy, V_affine, trn_blockSys, ← slp_blockSys ha12 ha1 hN hP h1]
+    rw [tcode_eq hN hP h1, hT, fn_word ha0 ha1 _ hy, V_affine, trn_vsys, ← slp_vsys ha0 ha1 hh hN hP h1]
     rw [add_sub_cancel_left, abs_mul]
     have hf := fn_mem ha0 ha1 hy
     calc |Bs.slp (pre ω n)| * |fn a (Hs.Tout (sh n ω))| ≤ Bs.rmax ^ n * 1 :=
@@ -99,23 +98,23 @@ def gpt (ω : ℕ → BAlph P) : ℝ × ℝ := (tcode ω, fn a (tcode ω))
 
 lemma gpt_eq [Nonempty (BAlph P)] :
     (gpt (a := a) : (ℕ → BAlph P) → ℝ × ℝ) =
-      fun ω => ((horSys hN P hP h1).Tout ω, (blockSys ha12 ha1 hN P hP h1).Tout ω) := by
+      fun ω => ((horSys hN P hP h1).Tout ω, (vsys ha0 ha1 hh hN P hP h1).Tout ω) := by
   funext ω
-  rw [gpt, fn_tcode ha12 ha1 hN hP h1, tcode_eq hN hP h1]
+  rw [gpt, fn_tcode ha0 ha1 hh hN hP h1, tcode_eq hN hP h1]
 
-include ha12 ha1 hN hP h1 in
+include ha0 ha1 hh hN hP h1 in
 lemma measurable_gpt [Nonempty (BAlph P)] : Measurable (gpt (a := a) : (ℕ → BAlph P) → ℝ × ℝ) := by
-  rw [gpt_eq ha12 ha1 hN hP h1]
-  exact (horSys hN P hP h1).measurable_Tout.prodMk (blockSys ha12 ha1 hN P hP h1).measurable_Tout
+  rw [gpt_eq ha0 ha1 hh hN hP h1]
+  exact (horSys hN P hP h1).measurable_Tout.prodMk (vsys ha0 ha1 hh hN P hP h1).measurable_Tout
 
 /-- **The graph measure**: independent `N`-blocks of law `P`, ternary coding, then
 `x ↦ (x, f_a(x))`. -/
 def gmeas : Measure (ℝ × ℝ) :=
   haveI := nonempty_BAlph h1
-  (blockSys ha12 ha1 hN P hP h1).seqM.map (gpt (a := a))
+  (vsys ha0 ha1 hh hN P hP h1).seqM.map (gpt (a := a))
 
 lemma seqM_horSys [Nonempty (BAlph P)] :
-    (horSys hN P hP h1).seqM = (blockSys ha12 ha1 hN P hP h1).seqM := rfl
+    (horSys hN P hP h1).seqM = (vsys ha0 ha1 hh hN P hP h1).seqM := rfl
 
 end
 end Okamoto

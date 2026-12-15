@@ -40,3 +40,7 @@ import Okamoto.MeasG2
 import Okamoto.MeasG3
 import Okamoto.MeasG4
 import Okamoto.MeasG5
+import Okamoto.VSys
+import Okamoto.Natural1
+import Okamoto.Natural2
+import Okamoto.Natural3

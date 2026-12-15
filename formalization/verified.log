@@ -1,6 +1,6 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Build completed successfully (3637 jobs).
+Build completed successfully (3641 jobs).
 'Okamoto.finite_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.swap_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.uniform_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -333,11 +333,33 @@ Okamoto.Info.AffSys.nu_exact.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
 'Okamoto.gmeas_ball_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.gmeas_ball_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Okamoto.graph_measure_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-Okamoto.graph_measure_exact {a : ℝ} {N : ℕ} (ha12 : 1 / 2 < a) (ha1 : a < 1) (hN : 1 ≤ N)
+Okamoto.graph_measure_exact {a : ℝ} {N : ℕ} (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1 / 2) (hN : 1 ≤ N)
   {P : (Fin N → Okamoto.Digit) → ℝ} (hP : ∀ (ω : Fin N → Okamoto.Digit), 0 ≤ P ω) (h1 : ∑ ω, P ω = 1) :
-  ∀ᵐ (z : ℝ × ℝ) ∂Okamoto.gmeas ha12 ha1 hN hP h1,
-    Filter.Tendsto (fun r => Real.log ((Okamoto.gmeas ha12 ha1 hN hP h1).real (Metric.closedBall z r)) / Real.log r)
+  ∀ᵐ (z : ℝ × ℝ) ∂Okamoto.gmeas ha0 ha1 hh hN hP h1,
+    Filter.Tendsto (fun r => Real.log ((Okamoto.gmeas ha0 ha1 hh hN hP h1).real (Metric.closedBall z r)) / Real.log r)
+      (nhdsWithin 0 (Set.Ioi 0))
+      (nhds
+        (Okamoto.Ffun N (Okamoto.Info.ent P id) (Okamoto.vsys ha0 ha1 hh hN P hP h1).chi
+          (Okamoto.vsys ha0 ha1 hh hN P hP h1).Istar))
+'Okamoto.theorem13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.theorem13 {a : ℝ} (ha12 : 1 / 2 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N) {P : (Fin N → Okamoto.Digit) → ℝ}
+  (hP : ∀ (ω : Fin N → Okamoto.Digit), 0 ≤ P ω) (h1 : ∑ ω, P ω = 1) :
+  ∀ᵐ (z : ℝ × ℝ) ∂Okamoto.gmeas ⋯ ha1 ⋯ hN hP h1,
+    Filter.Tendsto (fun r => Real.log ((Okamoto.gmeas ⋯ ha1 ⋯ hN hP h1).real (Metric.closedBall z r)) / Real.log r)
       (nhdsWithin 0 (Set.Ioi 0))
       (nhds
         (Okamoto.Ffun N (Okamoto.Info.ent P id) (Okamoto.blockSys ha12 ha1 hN P hP h1).chi
           (Okamoto.blockSys ha12 ha1 hN P hP h1).Istar))
+'Okamoto.lebesgue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.lebesgue_eq :
+  MeasureTheory.Measure.map Okamoto.tcode Okamoto.hunif.seqM = MeasureTheory.volume.restrict (Set.Icc 0 1)
+'Okamoto.natural_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.natural_dims {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1 / 2) :
+  Okamoto.ExactDim (Okamoto.dVmeas a) (min 1 (Okamoto.h0 ha0 ha1 hh / Okamoto.Y0 a)) ∧
+    Okamoto.ExactDim (Okamoto.dGmeas a)
+      (1 + max 0 (1 - Okamoto.Y0 a / Real.log 3) * min 1 (Okamoto.h0 ha0 ha1 hh / Okamoto.Y0 a))
+'Okamoto.h0_eq_log3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.h0_eq_log3 {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1 / 2)
+  (hcase : a < 1 / 2 ∨ 1 / 2 < a ∧ ¬IsIntegral ℤ (2 * a)) : Okamoto.h0 ha0 ha1 hh = Real.log 3
+'Okamoto.natural_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Okamoto.natural_half : Okamoto.ExactDim (Okamoto.dVmeas (1 / 2)) 0 ∧ Okamoto.ExactDim (Okamoto.dGmeas (1 / 2)) 1

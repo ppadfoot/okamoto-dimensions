@@ -82,7 +82,7 @@ lemma mesh_lt_mesh {m n : ℕ} (h : m < n) : mesh n < mesh m := by
   unfold mesh
   exact one_div_lt_one_div_of_lt (by positivity) (pow_lt_pow_right₀ (by norm_num) h)
 
-variable (ha12 : 1/2 < a) (ha1 : a < 1) (hN : 1 ≤ N)
+variable (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1/2) (hN : 1 ≤ N)
   (hP : ∀ ω, 0 ≤ P ω) (h1 : ∑ ω, P ω = 1)
 
 /-- The horizontal output splits into the prefix index and the tail output. -/
@@ -160,13 +160,13 @@ lemma pre_eq_of_close [Nonempty (BAlph P)] {ω ω' : ℕ → BAlph P} {j n : ℕ
 lemma square_sub_cyl [Nonempty (BAlph P)] (ω : ℕ → BAlph P) {n j M : ℕ} (hjM : j + M < n)
     (h0 : ω ∉ run 0 j M) (h2 : ω ∉ run (fun _ => 2) j M) :
     gpt (a := a) ⁻¹' closedBall (gpt (a := a) ω) (exp (-(n * X N))) ⊆
-      {ω' | (∀ k : Fin j, ω' k = ω k) ∧ sh j ω' ∈ (blockSys ha12 ha1 hN P hP h1).Tout ⁻¹'
-        closedBall ((blockSys ha12 ha1 hN P hP h1).Tout (sh j ω))
-          (exp (-(n * X N)) / |(blockSys ha12 ha1 hN P hP h1).slp (pre ω j)|)} := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+      {ω' | (∀ k : Fin j, ω' k = ω k) ∧ sh j ω' ∈ (vsys ha0 ha1 hh hN P hP h1).Tout ⁻¹'
+        closedBall ((vsys ha0 ha1 hh hN P hP h1).Tout (sh j ω))
+          (exp (-(n * X N)) / |(vsys ha0 ha1 hh hN P hP h1).slp (pre ω j)|)} := by
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   set Hs := horSys hN P hP h1
   intro ω' hω'
-  rw [mem_preimage, gpt_eq ha12 ha1 hN hP h1, mem_closedBall, Prod.dist_eq, max_le_iff] at hω'
+  rw [mem_preimage, gpt_eq ha0 ha1 hh hN hP h1, mem_closedBall, Prod.dist_eq, max_le_iff] at hω'
   obtain ⟨hx, hy⟩ := hω'
   simp only at hx hy
   rw [Real.dist_eq, ← mesh_exp] at hx
@@ -182,8 +182,8 @@ lemma square_sub_cyl [Nonempty (BAlph P)] (ω : ℕ → BAlph P) {n j M : ℕ} (
 
 /-- Probability of a run. -/
 lemma seqM_run_le [Nonempty (BAlph P)] (c : Fin N → Digit) (j M : ℕ) :
-    (blockSys ha12 ha1 hN P hP h1).seqM (run c j M) ≤ ENNReal.ofReal (P c) ^ M := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+    (vsys ha0 ha1 hh hN P hP h1).seqM (run c j M) ≤ ENNReal.ofReal (P c) ^ M := by
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   by_cases hc : 0 < P c
   · set z : BAlph P := ⟨c, mem_bsupp.mpr hc⟩
     have hset : run c j M = sh j ⁻¹' {ω | (∀ k : Fin M, ω k = (fun _ => z) k) ∧ sh M ω ∈ univ} := by
@@ -211,14 +211,14 @@ lemma seqM_run_le [Nonempty (BAlph P)] (c : Fin N → Digit) (j M : ℕ) :
 /-- Runs of length growing linearly are summable. -/
 lemma tsum_run_ne_top [Nonempty (BAlph P)] (c : Fin N → Digit) (hq : P c < 1) {k : ℝ} (hk : 0 < k)
     (j M : ℕ → ℕ) (hM : ∀ n : ℕ, (n:ℝ) / k - 1 ≤ M n) :
-    ∑' n, (blockSys ha12 ha1 hN P hP h1).seqM (run c (j n) (M n)) ≠ ⊤ := by
+    ∑' n, (vsys ha0 ha1 hh hN P hP h1).seqM (run c (j n) (M n)) ≠ ⊤ := by
   set q' := max (P c) (1/2)
   have hq'0 : 0 < q' := lt_max_of_lt_right (by norm_num)
   have hq'1 : q' < 1 := max_lt hq (by norm_num)
   have hlog : log q' < 0 := log_neg hq'0 hq'1
   have hε : 0 < -log q' / k := div_pos (by linarith) hk
   refine ne_top_of_le_ne_top (summable_exp_neg hε (1 / q')) (ENNReal.tsum_le_tsum fun n => ?_)
-  refine (seqM_run_le ha12 ha1 hN hP h1 c (j n) (M n)).trans ?_
+  refine (seqM_run_le ha0 ha1 hh hN hP h1 c (j n) (M n)).trans ?_
   rw [← ENNReal.ofReal_pow (hP c)]
   refine ENNReal.ofReal_le_ofReal ?_
   calc P c ^ M n ≤ q' ^ M n := pow_le_pow_left₀ (hP c) (le_max_left _ _) _
@@ -238,15 +238,15 @@ lemma Hp_nonneg' {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] (S : A
 /-- **Upper bound for the mass of squares** (lower bound on the local exponent), when neither
 the zero block nor the block of twos is certain. -/
 theorem gmeas_ball_upper [Nonempty (BAlph P)] (hq0 : P 0 < 1) (hq2 : P (fun _ => 2) < 1) :
-    ∀ᵐ ω ∂(blockSys ha12 ha1 hN P hP h1).seqM, ∀ m : ℕ, ∀ᶠ n : ℕ in atTop,
-      gmeas ha12 ha1 hN hP h1 (closedBall (gpt (a := a) ω) (exp (-(n * X N)))) ≤
-      ENNReal.ofReal (exp (-(n * ((blockSys ha12 ha1 hN P hP h1).Hp +
-        max 0 (X N - (blockSys ha12 ha1 hN P hP h1).chi) * (blockSys ha12 ha1 hN P hP h1).Istar /
-          (blockSys ha12 ha1 hN P hP h1).chi -
-        ((blockSys ha12 ha1 hN P hP h1).Hp +
-          (blockSys ha12 ha1 hN P hP h1).Istar / (blockSys ha12 ha1 hN P hP h1).chi + 2) /
+    ∀ᵐ ω ∂(vsys ha0 ha1 hh hN P hP h1).seqM, ∀ m : ℕ, ∀ᶠ n : ℕ in atTop,
+      gmeas ha0 ha1 hh hN hP h1 (closedBall (gpt (a := a) ω) (exp (-(n * X N)))) ≤
+      ENNReal.ofReal (exp (-(n * ((vsys ha0 ha1 hh hN P hP h1).Hp +
+        max 0 (X N - (vsys ha0 ha1 hh hN P hP h1).chi) * (vsys ha0 ha1 hh hN P hP h1).Istar /
+          (vsys ha0 ha1 hh hN P hP h1).chi -
+        ((vsys ha0 ha1 hh hN P hP h1).Hp +
+          (vsys ha0 ha1 hh hN P hP h1).Istar / (vsys ha0 ha1 hh hN P hP h1).chi + 2) /
           (m + 1))))) := by
-  set Bs := blockSys ha12 ha1 hN P hP h1
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   have hχ := Bs.chi_pos
   have hI0 := Bs.Istar_nonneg
   have hH0 := Hp_nonneg' Bs
@@ -279,11 +279,11 @@ theorem gmeas_ball_upper [Nonempty (BAlph P)] (hq0 : P 0 < 1) (hq2 : P (fun _ =>
       have := hj n hpos
       have e : b * n = n - n / k := by simp only [b]; ring
       linarith
-  have hbad0 := ae_eventually_notMem (tsum_run_ne_top ha12 ha1 hN hP h1 0 hq0 hk jf Mf hM)
-  have hbad2 := ae_eventually_notMem (tsum_run_ne_top ha12 ha1 hN hP h1 (fun _ => 2) hq2 hk jf Mf hM)
-  have hA := slln_neglog_move ha12 ha1 hN hP h1 hjK
+  have hbad0 := ae_eventually_notMem (tsum_run_ne_top ha0 ha1 hh hN hP h1 0 hq0 hk jf Mf hM)
+  have hbad2 := ae_eventually_notMem (tsum_run_ne_top ha0 ha1 hh hN hP h1 (fun _ => 2) hq2 hk jf Mf hM)
+  have hA := slln_neglog_move ha0 ha1 hh hN hP h1 hjK
   have hj0 : ∀ n : ℕ, 0 < n → (((fun _ : ℕ => (0:ℕ)) n : ℕ) : ℝ) ≤ 0 * n := fun n _ => by simp
-  have hD := slln_slp ha12 ha1 hN hP h1 hj0 hjK
+  have hD := slln_slp ha0 ha1 hh hN hP h1 hj0 hjK
   set u : ℝ := X N - b * Bs.chi - ε
   have hV : ∀ᵐ ω ∂Bs.seqM, ∀ᶠ n : ℕ in atTop,
       Bs.nu (closedBall (Bs.Tout (sh (jf n) ω)) (exp (-(n * u)))) ≤
@@ -316,15 +316,15 @@ theorem gmeas_ball_upper [Nonempty (BAlph P)] (hq0 : P 0 < 1) (hq2 : P (fun _ =>
       simp only [ρ, S]; rw [exp_add, exp_log (by positivity), div_eq_mul_one_div]
     rw [e]; refine exp_le_exp.mpr ?_
     simp only [u]; nlinarith
-  have hsub := square_sub_cyl ha12 ha1 hN hP h1 ω (n := n) (j := j) (M := Mf n)
+  have hsub := square_sub_cyl ha0 ha1 hh hN hP h1 ω (n := n) (j := j) (M := Mf n)
     (by simp only [Mf, j]; omega) hn0 hn2
   have hcyl := Bs.cyl_prod j (fun k => ω k)
     (A := Bs.Tout ⁻¹' closedBall (Bs.Tout (sh j ω)) ρ) (Bs.measurable_Tout measurableSet_closedBall)
-  rw [gmeas_apply ha12 ha1 hN hP h1 measurableSet_closedBall]
+  rw [gmeas_apply ha0 ha1 hh hN hP h1 measurableSet_closedBall]
   refine (measure_mono hsub).trans ?_
   rw [hcyl, ← Bs.nu_apply measurableSet_closedBall]
   have hprod : (∏ k : Fin j, ENNReal.ofReal (Bs.p (ω k))) = ENNReal.ofReal (exp (-E)) := by
-    rw [← ENNReal.ofReal_prod_of_nonneg (fun k _ => Bs.p_nonneg _), prod_p_pre ha12 ha1 hN hP h1]
+    rw [← ENNReal.ofReal_prod_of_nonneg (fun k _ => Bs.p_nonneg _), prod_p_pre ha0 ha1 hh hN hP h1]
   rw [hprod]
   calc ENNReal.ofReal (exp (-E)) * Bs.nu (closedBall (Bs.Tout (sh j ω)) ρ)
       ≤ ENNReal.ofReal (exp (-E)) * ENNReal.ofReal (exp (-(n * (max 0 u * Bs.Istar / Bs.chi - ε)))) := by

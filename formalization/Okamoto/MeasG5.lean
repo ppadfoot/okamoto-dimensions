@@ -3,9 +3,9 @@ import Okamoto.InfoLemma5
 /-!
 # Theorem 13: exact dimension of the graph measure
 
-For `1/2 < a < 1`, the image of independent `N`-blocks of law `P` under ternary coding
-followed by `x ↦ (x, f_a(x))` is exact dimensional with dimension
-`F(P, I_*) = H/X + (1/Y - 1/X)_+ min(I_*, Y)`.
+For `1/2 < a < 1` (and in fact for every `0 < a < 1` with `a ≠ 1/2`), the image of
+independent `N`-blocks of law `P` under ternary coding followed by `x ↦ (x, f_a(x))` is
+exact dimensional with dimension `F(P, I_*) = H/X + (1/Y - 1/X)_+ min(I_*, Y)`.
 -/
 namespace Okamoto
 noncomputable section
@@ -26,11 +26,11 @@ lemma X_mul_Ffun {H Y I : ℝ} (hN : 0 < N) (hY : 0 < Y) (hIY : I ≤ Y) :
   · rw [max_eq_left (sub_nonpos.mpr h), max_eq_left (sub_nonpos.mpr (one_div_le_one_div_of_le hX h))]
     field_simp; ring
 
-variable (ha12 : 1/2 < a) (ha1 : a < 1) (hN : 1 ≤ N) {P : (Fin N → Digit) → ℝ}
+variable (ha0 : 0 < a) (ha1 : a < 1) (hh : a ≠ 1/2) (hN : 1 ≤ N) {P : (Fin N → Digit) → ℝ}
   (hP : ∀ ω, 0 ≤ P ω) (h1 : ∑ ω, P ω = 1)
 
-lemma Hp_blockSys [Nonempty (BAlph P)] : (blockSys ha12 ha1 hN P hP h1).Hp = ent P id := by
-  rw [← ent_blockSys_id ha12 ha1 hN hP h1, ent_id_eq]; rfl
+lemma Hp_vsys [Nonempty (BAlph P)] : (vsys ha0 ha1 hh hN P hP h1).Hp = ent P id := by
+  rw [← ent_vsys_id ha0 ha1 hh hN hP h1, ent_id_eq]; rfl
 
 include hP h1 in
 lemma ent_eq_zero_of_one {c : Fin N → Digit} (hc : P c = 1) : ent P id = 0 := by
@@ -45,15 +45,15 @@ lemma ent_eq_zero_of_one {c : Fin N → Digit} (hc : P c = 1) : ent P id = 0 := 
   · rw [h, hc, negMulLog_one]
   · rw [hz ω (Finset.mem_erase.mpr ⟨h, Finset.mem_univ _⟩), negMulLog_zero]
 
-/-- **Theorem 13.** For `1/2 < a < 1`, the graph measure of a block law `P` is exact
-dimensional, of dimension `F(P, I_*)`. -/
+/-- **Theorem 13**, for every `0 < a < 1` with `a ≠ 1/2`: the graph measure of a block law `P`
+is exact dimensional, of dimension `F(P, I_*)`. -/
 theorem graph_measure_exact :
-    ∀ᵐ z ∂(gmeas ha12 ha1 hN hP h1),
-      Tendsto (fun r => log ((gmeas ha12 ha1 hN hP h1).real (closedBall z r)) / log r) (𝓝[>] 0)
-        (𝓝 (Ffun N (ent P id) (blockSys ha12 ha1 hN P hP h1).chi
-          (blockSys ha12 ha1 hN P hP h1).Istar)) := by
+    ∀ᵐ z ∂(gmeas ha0 ha1 hh hN hP h1),
+      Tendsto (fun r => log ((gmeas ha0 ha1 hh hN hP h1).real (closedBall z r)) / log r) (𝓝[>] 0)
+        (𝓝 (Ffun N (ent P id) (vsys ha0 ha1 hh hN P hP h1).chi
+          (vsys ha0 ha1 hh hN P hP h1).Istar)) := by
   haveI := nonempty_BAlph h1
-  set Bs := blockSys ha12 ha1 hN P hP h1
+  set Bs := vsys ha0 ha1 hh hN P hP h1
   have hχ := Bs.chi_pos
   have hI0 := Bs.Istar_nonneg
   have hH0 := Hp_nonneg' Bs
@@ -62,13 +62,13 @@ theorem graph_measure_exact :
   set L := Bs.Hp + max 0 (X N - Bs.chi) * Bs.Istar / Bs.chi
   set C := Bs.Hp + Bs.Istar / Bs.chi + 2
   have hcd : X N * Ffun N (ent P id) Bs.chi Bs.Istar = L := by
-    rw [X_mul_Ffun (show 0 < N by omega) hχ hIc, ← Hp_blockSys ha12 ha1 hN hP h1]
-  have hgm : gmeas ha12 ha1 hN hP h1 = Bs.seqM.map (gpt (a := a)) := rfl
-  have : IsProbabilityMeasure (gmeas ha12 ha1 hN hP h1) := isProb_gmeas ha12 ha1 hN hP h1
+    rw [X_mul_Ffun (show 0 < N by omega) hχ hIc, ← Hp_vsys ha0 ha1 hh hN hP h1]
+  have hgm : gmeas ha0 ha1 hh hN hP h1 = Bs.seqM.map (gpt (a := a)) := rfl
+  have : IsProbabilityMeasure (gmeas ha0 ha1 hh hN hP h1) := isProb_gmeas ha0 ha1 hh hN hP h1
   have : IsProbabilityMeasure (Bs.seqM.map (gpt (a := a))) := by
-    rw [← hgm]; exact isProb_gmeas ha12 ha1 hN hP h1
+    rw [← hgm]; exact isProb_gmeas ha0 ha1 hh hN hP h1
   rw [hgm]
-  have hlow := gmeas_ball_lower ha12 ha1 hN hP h1
+  have hlow := gmeas_ball_lower ha0 ha1 hh hN hP h1
   have hpos : ∀ᵐ ω ∂Bs.seqM, ∀ n : ℕ,
       0 < (Bs.seqM.map (gpt (a := a))) (closedBall (gpt (a := a) ω) (exp (-(n * X N)))) := by
     filter_upwards [hlow] with ω hω n
@@ -84,7 +84,7 @@ theorem graph_measure_exact :
       L - C / (m + 1) ≤
         -log ((Bs.seqM.map (gpt (a := a))).real (closedBall (gpt (a := a) ω) (exp (-(n * X N))))) / n := by
     by_cases hq : P 0 < 1 ∧ P (fun _ => 2) < 1
-    · filter_upwards [gmeas_ball_upper ha12 ha1 hN hP h1 hq.1 hq.2, hpos] with ω hω hp m
+    · filter_upwards [gmeas_ball_upper ha0 ha1 hh hN hP h1 hq.1 hq.2, hpos] with ω hω hp m
       filter_upwards [hω m, eventually_ge_atTop 1] with n hn hn1
       rw [← hgm] at hp ⊢
       exact exponent_ge (hp n).ne' (measure_ne_top _ _) hn1 hn
@@ -99,7 +99,7 @@ theorem graph_measure_exact :
         · exact ⟨_, le_antisymm (hle _) h⟩
       obtain ⟨c, hc⟩ := hc
       have hH : Bs.Hp = 0 := by
-        rw [Hp_blockSys ha12 ha1 hN hP h1]; exact ent_eq_zero_of_one hP h1 hc
+        rw [Hp_vsys ha0 ha1 hh hN hP h1]; exact ent_eq_zero_of_one hP h1 hc
       have hI : Bs.Istar = 0 := le_antisymm (Bs.Istar_le_Hp.trans hH.le) hI0
       have hL : L = 0 := by simp only [L, hH, hI]; ring
       refine Eventually.of_forall fun ω m => Eventually.of_forall fun n => ?_
@@ -110,7 +110,7 @@ theorem graph_measure_exact :
         rw [neg_nonneg]
         exact log_nonpos measureReal_nonneg measureReal_le_one
       rw [hL]; linarith
-  refine exact_of_seq Bs.seqM (measurable_gpt ha12 ha1 hN hP h1) hXN hpos ?_
+  refine exact_of_seq Bs.seqM (measurable_gpt ha0 ha1 hh hN hP h1) hXN hpos ?_
   rw [hcd]
   filter_upwards [hlow, hup] with ω hlo hhi
   refine tendsto_of_bounds (C := C) (fun m => ?_) hhi
@@ -120,6 +120,17 @@ theorem graph_measure_exact :
   have hle : (2 + Bs.Istar / Bs.chi) / (m + 1) ≤ C / (m + 1) := by
     gcongr; simp only [C]; linarith
   exact this.trans (by simp only [L] at *; linarith)
+
+/-- **Theorem 13.** For `1/2 < a < 1`, the graph measure of a block law `P` is exact
+dimensional, of dimension `F(P, I_*)`. -/
+theorem theorem13 {a : ℝ} (ha12 : 1/2 < a) (ha1 : a < 1) {N : ℕ} (hN : 1 ≤ N)
+    {P : (Fin N → Digit) → ℝ} (hP : ∀ ω, 0 ≤ P ω) (h1 : ∑ ω, P ω = 1) :
+    ∀ᵐ z ∂(gmeas (by linarith) ha1 (by intro h; linarith) hN hP h1),
+      Tendsto (fun r => log ((gmeas (by linarith) ha1 (by intro h; linarith) hN hP h1).real
+          (closedBall z r)) / log r) (𝓝[>] 0)
+        (𝓝 (Ffun N (ent P id) (blockSys ha12 ha1 hN P hP h1).chi
+          (blockSys ha12 ha1 hN P hP h1).Istar)) :=
+  graph_measure_exact (by linarith) ha1 (by intro h; linarith) hN hP h1
 
 end
 end Okamoto

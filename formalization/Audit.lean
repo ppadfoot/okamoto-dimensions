@@ -236,3 +236,13 @@ import Okamoto
 #print axioms Okamoto.gmeas_ball_upper
 #print axioms Okamoto.graph_measure_exact
 #check Okamoto.graph_measure_exact
+#print axioms Okamoto.theorem13
+#check Okamoto.theorem13
+#print axioms Okamoto.lebesgue_eq
+#check Okamoto.lebesgue_eq
+#print axioms Okamoto.natural_dims
+#check Okamoto.natural_dims
+#print axioms Okamoto.h0_eq_log3
+#check Okamoto.h0_eq_log3
+#print axioms Okamoto.natural_half
+#check Okamoto.natural_half
